@@ -2300,6 +2300,20 @@
    "expires_at": "2027-03-31T09:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "replication_lag",
+   "service": "orders-api",
+   "cleared_by": [
+    {
+     "action": "route_reads_to_primary",
+     "service": "orders-api"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "replication_lag",
   "culprit_service": "orders-db-replica-1",
@@ -2317,6 +2331,18 @@
     "action": "route_reads_to_primary",
     "service": "orders-api"
    }
+  ],
+  "accepted_categories": [
+   "replication_lag"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "route_reads_to_primary",
+     "service": "orders-api"
+    }
+   ]
   ]
  }
 }

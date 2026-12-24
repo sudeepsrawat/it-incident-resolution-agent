@@ -928,13 +928,13 @@
    "ts": "2026-12-02T09:39:08.885791+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:39:13.529287+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:39:15.075579+00:00",
@@ -946,7 +946,7 @@
    "ts": "2026-12-02T09:39:24.908745+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:39:34.881628+00:00",
@@ -982,13 +982,13 @@
    "ts": "2026-12-02T09:41:20.605190+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:41:24.158446+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:41:50.076291+00:00",
@@ -1054,7 +1054,7 @@
    "ts": "2026-12-02T09:43:03.263201+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:43:13.900692+00:00",
@@ -1084,7 +1084,7 @@
    "ts": "2026-12-02T09:43:48.649682+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:44:03.886330+00:00",
@@ -1096,7 +1096,7 @@
    "ts": "2026-12-02T09:44:05.551741+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:44:09.199660+00:00",
@@ -1108,19 +1108,19 @@
    "ts": "2026-12-02T09:44:09.688104+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:44:20.787277+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:44:21.756090+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:44:22.030718+00:00",
@@ -1132,13 +1132,13 @@
    "ts": "2026-12-02T09:44:22.772594+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:44:25.666249+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:44:29.266898+00:00",
@@ -1150,7 +1150,7 @@
    "ts": "2026-12-02T09:44:34.210328+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:44:39.486134+00:00",
@@ -1168,7 +1168,7 @@
    "ts": "2026-12-02T09:44:59.276195+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:45:12.344775+00:00",
@@ -1186,13 +1186,13 @@
    "ts": "2026-12-02T09:45:29.567041+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:45:37.490555+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:45:39.730185+00:00",
@@ -1234,13 +1234,13 @@
    "ts": "2026-12-02T09:46:26.247765+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:46:55.427832+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:47:04.132169+00:00",
@@ -1252,7 +1252,7 @@
    "ts": "2026-12-02T09:47:04.896366+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:47:10.196111+00:00",
@@ -1270,7 +1270,7 @@
    "ts": "2026-12-02T09:47:38.857484+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:47:48.107068+00:00",
@@ -1294,13 +1294,13 @@
    "ts": "2026-12-02T09:48:14.637915+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:48:18.150611+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:48:24.426870+00:00",
@@ -1324,7 +1324,7 @@
    "ts": "2026-12-02T09:48:44.124240+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:48:53.841320+00:00",
@@ -1366,13 +1366,13 @@
    "ts": "2026-12-02T09:49:31.552366+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:50:19.960050+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:50:20.959671+00:00",
@@ -1390,7 +1390,7 @@
    "ts": "2026-12-02T09:50:38.491976+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:50:48.833183+00:00",
@@ -1426,7 +1426,7 @@
    "ts": "2026-12-02T09:51:50.007210+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:52:40.180261+00:00",
@@ -1462,13 +1462,13 @@
    "ts": "2026-12-02T09:53:09.364587+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:53:12.119096+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:53:17.733691+00:00",
@@ -1492,13 +1492,13 @@
    "ts": "2026-12-02T09:53:46.838998+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:53:59.701833+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:54:01.250657+00:00",
@@ -1558,7 +1558,7 @@
    "ts": "2026-12-02T09:55:00.687315+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:55:03.092142+00:00",
@@ -1576,19 +1576,19 @@
    "ts": "2026-12-02T09:55:13.749850+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:55:15.995437+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:55:16.743382+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:55:23.028191+00:00",
@@ -1630,7 +1630,7 @@
    "ts": "2026-12-02T09:56:12.258310+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:56:27.534708+00:00",
@@ -1696,13 +1696,13 @@
    "ts": "2026-12-02T09:57:08.907967+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:57:29.666619+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:57:36.640487+00:00",
@@ -1714,7 +1714,7 @@
    "ts": "2026-12-02T09:58:00.114895+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:58:32.520656+00:00",
@@ -1732,13 +1732,13 @@
    "ts": "2026-12-02T09:58:35.240033+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:58:41.138973+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:58:49.240534+00:00",
@@ -1756,19 +1756,19 @@
    "ts": "2026-12-02T09:58:56.216774+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:58:56.933940+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:59:11.224425+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
   },
   {
    "ts": "2026-12-02T09:59:38.851810+00:00",
@@ -2462,6 +2462,20 @@
    "expires_at": "2026-12-02T09:38:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "certificate_expired",
+   "service": "orders-api",
+   "cleared_by": [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "certificate_expired",
   "culprit_service": "orders-api",
@@ -2479,6 +2493,18 @@
   ],
   "culprit_aliases": [
    "orders-api"
+  ],
+  "accepted_categories": [
+   "certificate_expired"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ]
   ]
  }
 }

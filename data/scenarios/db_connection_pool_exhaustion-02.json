@@ -694,7 +694,7 @@
    "ts": "2026-12-03T18:25:16.551503+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:25:17.749179+00:00",
@@ -718,19 +718,19 @@
    "ts": "2026-12-03T18:25:54.549526+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:25:58.163547+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:26:42.086413+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:26:44.385358+00:00",
@@ -790,7 +790,7 @@
    "ts": "2026-12-03T18:28:49.316852+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:28:52.988208+00:00",
@@ -802,7 +802,7 @@
    "ts": "2026-12-03T18:29:11.853119+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:29:13.203375+00:00",
@@ -838,13 +838,13 @@
    "ts": "2026-12-03T18:30:06.425217+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:30:10.813714+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:30:29.509266+00:00",
@@ -874,7 +874,7 @@
    "ts": "2026-12-03T18:31:07.635716+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:31:10.929999+00:00",
@@ -898,13 +898,13 @@
    "ts": "2026-12-03T18:31:51.075485+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:32:04.289283+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:32:40.299797+00:00",
@@ -928,7 +928,7 @@
    "ts": "2026-12-03T18:33:09.832228+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:33:14.362098+00:00",
@@ -952,7 +952,7 @@
    "ts": "2026-12-03T18:33:34.346519+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:33:39.785161+00:00",
@@ -982,7 +982,7 @@
    "ts": "2026-12-03T18:34:36.496088+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:34:39.058108+00:00",
@@ -1042,7 +1042,7 @@
    "ts": "2026-12-03T18:37:44.493250+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:37:57.884075+00:00",
@@ -1066,7 +1066,7 @@
    "ts": "2026-12-03T18:38:54.193344+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:39:07.098429+00:00",
@@ -1120,13 +1120,13 @@
    "ts": "2026-12-03T18:40:42.763399+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:40:43.221178+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:40:55.325748+00:00",
@@ -1144,7 +1144,7 @@
    "ts": "2026-12-03T18:41:20.337812+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:41:30.802190+00:00",
@@ -1168,7 +1168,7 @@
    "ts": "2026-12-03T18:42:18.053873+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:42:22.387377+00:00",
@@ -1186,7 +1186,7 @@
    "ts": "2026-12-03T18:42:31.899485+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:42:33.035106+00:00",
@@ -1222,13 +1222,13 @@
    "ts": "2026-12-03T18:43:12.797268+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:43:16.659890+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:43:17.207082+00:00",
@@ -1258,7 +1258,7 @@
    "ts": "2026-12-03T18:43:35.527354+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:43:35.815283+00:00",
@@ -1270,7 +1270,7 @@
    "ts": "2026-12-03T18:43:53.169125+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:43:53.533163+00:00",
@@ -1300,7 +1300,7 @@
    "ts": "2026-12-03T18:44:14.000590+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:44:18.038194+00:00",
@@ -1318,7 +1318,7 @@
    "ts": "2026-12-03T18:44:32.147799+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:44:47.246908+00:00",
@@ -1378,13 +1378,13 @@
    "ts": "2026-12-03T18:45:32.335844+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:45:36.225566+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:45:38.590108+00:00",
@@ -1438,7 +1438,7 @@
    "ts": "2026-12-03T18:46:16.558537+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:46:18.255921+00:00",
@@ -1486,7 +1486,7 @@
    "ts": "2026-12-03T18:47:03.162920+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:47:09.276844+00:00",
@@ -1516,13 +1516,13 @@
    "ts": "2026-12-03T18:47:49.000364+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:48:03.240498+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:48:07.786142+00:00",
@@ -1534,7 +1534,7 @@
    "ts": "2026-12-03T18:48:14.946343+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:48:28.620662+00:00",
@@ -1558,7 +1558,7 @@
    "ts": "2026-12-03T18:48:55.498642+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:49:04.179448+00:00",
@@ -1576,7 +1576,7 @@
    "ts": "2026-12-03T18:49:26.256803+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:49:39.907388+00:00",
@@ -1606,13 +1606,13 @@
    "ts": "2026-12-03T18:50:17.381777+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:50:24.087737+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:50:34.442697+00:00",
@@ -1648,7 +1648,7 @@
    "ts": "2026-12-03T18:51:24.109498+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:51:25.091490+00:00",
@@ -1672,13 +1672,13 @@
    "ts": "2026-12-03T18:52:00.358981+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:52:09.446051+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:52:21.029281+00:00",
@@ -1690,7 +1690,7 @@
    "ts": "2026-12-03T18:52:23.707980+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:52:28.797438+00:00",
@@ -1702,7 +1702,7 @@
    "ts": "2026-12-03T18:52:36.369333+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:52:40.465024+00:00",
@@ -1714,19 +1714,19 @@
    "ts": "2026-12-03T18:52:42.923412+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:52:48.507224+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:53:10.933899+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:53:11.836966+00:00",
@@ -1738,7 +1738,7 @@
    "ts": "2026-12-03T18:53:13.665306+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:53:24.745090+00:00",
@@ -1780,7 +1780,7 @@
    "ts": "2026-12-03T18:53:53.924498+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:54:00.545486+00:00",
@@ -1792,13 +1792,13 @@
    "ts": "2026-12-03T18:54:03.454314+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:54:11.070864+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:54:15.383634+00:00",
@@ -1810,7 +1810,7 @@
    "ts": "2026-12-03T18:54:21.007824+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:54:22.809260+00:00",
@@ -1822,7 +1822,7 @@
    "ts": "2026-12-03T18:54:46.233312+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:54:48.604585+00:00",
@@ -1852,13 +1852,13 @@
    "ts": "2026-12-03T18:55:16.101053+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:55:16.607182+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:55:25.249930+00:00",
@@ -1870,7 +1870,7 @@
    "ts": "2026-12-03T18:55:33.026116+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:55:37.359488+00:00",
@@ -1894,37 +1894,37 @@
    "ts": "2026-12-03T18:56:02.134957+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:56:03.364851+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:56:04.919403+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:56:32.700594+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:56:38.095190+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:56:44.576688+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:56:49.932603+00:00",
@@ -1936,7 +1936,7 @@
    "ts": "2026-12-03T18:57:09.118229+00:00",
    "service": "checkout-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "pgx: failed to acquire connection from pool: context deadline exceeded"
   },
   {
    "ts": "2026-12-03T18:57:36.747549+00:00",
@@ -1948,7 +1948,7 @@
    "ts": "2026-12-03T18:57:44.201945+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:57:44.694590+00:00",
@@ -1990,7 +1990,7 @@
    "ts": "2026-12-03T18:58:38.273529+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:58:50.030442+00:00",
@@ -2002,7 +2002,7 @@
    "ts": "2026-12-03T18:58:50.850777+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "FATAL: sorry, too many clients already (SQLSTATE 53300)"
   },
   {
    "ts": "2026-12-03T18:59:12.206361+00:00",
@@ -2764,6 +2764,28 @@
    "expires_at": "2027-04-02T19:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "db_connection_pool_exhaustion",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ],
+   "mitigated_by": [
+    {
+     "action": "terminate_idle_transactions"
+    },
+    {
+     "action": "restart_service",
+     "service": "checkout-api"
+    }
+   ]
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "db_connection_pool_exhaustion",
   "culprit_service": "checkout-api",
@@ -2776,19 +2798,24 @@
   ],
   "fix_actions": [
    {
-    "action": "terminate_idle_transactions"
-   },
-   {
     "action": "rollback_deployment",
-    "service": "checkout-api"
-   },
-   {
-    "action": "restart_service",
     "service": "checkout-api"
    }
   ],
   "culprit_aliases": [
    "checkout-api"
+  ],
+  "accepted_categories": [
+   "db_connection_pool_exhaustion"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ]
   ]
  }
 }

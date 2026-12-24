@@ -2528,6 +2528,20 @@
    "expires_at": "2026-12-01T09:38:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "certificate_expired",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "certificate_expired",
   "culprit_service": "checkout-api",
@@ -2545,6 +2559,18 @@
   ],
   "culprit_aliases": [
    "checkout-api"
+  ],
+  "accepted_categories": [
+   "certificate_expired"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ]
   ]
  }
 }

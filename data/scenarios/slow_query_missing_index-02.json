@@ -2325,6 +2325,20 @@
    "expires_at": "2027-04-02T14:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "slow_query_missing_index",
+   "service": "orders-api",
+   "cleared_by": [
+    {
+     "action": "create_index",
+     "table": "orders"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "slow_query_missing_index",
   "culprit_service": "orders-api",
@@ -2342,6 +2356,18 @@
   ],
   "culprit_aliases": [
    "orders-api"
+  ],
+  "accepted_categories": [
+   "slow_query_missing_index"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "create_index",
+     "table": "orders"
+    }
+   ]
   ]
  }
 }

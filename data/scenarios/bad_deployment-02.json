@@ -2619,6 +2619,20 @@
    "expires_at": "2027-04-02T12:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "bad_deployment",
+   "service": "auth-service",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "auth-service"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "bad_deployment",
   "culprit_service": "auth-service",
@@ -2636,6 +2650,18 @@
   ],
   "culprit_aliases": [
    "auth-service"
+  ],
+  "accepted_categories": [
+   "bad_deployment"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "auth-service"
+    }
+   ]
   ]
  }
 }

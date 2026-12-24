@@ -838,7 +838,7 @@
    "ts": "2026-12-03T12:36:12.985808+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:36:19.469207+00:00",
@@ -886,13 +886,13 @@
    "ts": "2026-12-03T12:37:29.714723+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:37:35.247241+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:37:35.350080+00:00",
@@ -946,7 +946,7 @@
    "ts": "2026-12-03T12:38:26.503916+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:38:29.004273+00:00",
@@ -982,7 +982,7 @@
    "ts": "2026-12-03T12:39:15.418011+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:39:20.976645+00:00",
@@ -994,7 +994,7 @@
    "ts": "2026-12-03T12:39:26.579718+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:39:43.545455+00:00",
@@ -1072,13 +1072,13 @@
    "ts": "2026-12-03T12:42:07.545639+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:42:23.851749+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:42:58.769027+00:00",
@@ -1090,7 +1090,7 @@
    "ts": "2026-12-03T12:43:13.075280+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:43:24.765854+00:00",
@@ -1156,7 +1156,7 @@
    "ts": "2026-12-03T12:45:19.535580+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:45:30.214227+00:00",
@@ -1174,7 +1174,7 @@
    "ts": "2026-12-03T12:45:37.502263+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:45:52.091402+00:00",
@@ -1210,7 +1210,7 @@
    "ts": "2026-12-03T12:46:33.661982+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:46:37.341589+00:00",
@@ -1234,13 +1234,13 @@
    "ts": "2026-12-03T12:47:39.673652+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:47:50.093376+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:47:54.973671+00:00",
@@ -1270,7 +1270,7 @@
    "ts": "2026-12-03T12:48:34.811588+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:48:35.590640+00:00",
@@ -1312,7 +1312,7 @@
    "ts": "2026-12-03T12:49:09.477252+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:49:15.607337+00:00",
@@ -1426,7 +1426,7 @@
    "ts": "2026-12-03T12:52:20.623061+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:52:21.178300+00:00",
@@ -1444,7 +1444,7 @@
    "ts": "2026-12-03T12:52:46.036311+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:53:14.504391+00:00",
@@ -1492,13 +1492,13 @@
    "ts": "2026-12-03T12:54:00.221954+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:54:01.559284+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:54:12.016538+00:00",
@@ -1534,7 +1534,7 @@
    "ts": "2026-12-03T12:55:38.976373+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:55:50.269356+00:00",
@@ -1558,13 +1558,13 @@
    "ts": "2026-12-03T12:56:27.462632+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:56:32.352184+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:56:37.777849+00:00",
@@ -1642,7 +1642,7 @@
    "ts": "2026-12-03T12:57:54.103833+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:57:55.662388+00:00",
@@ -1660,7 +1660,7 @@
    "ts": "2026-12-03T12:58:17.619759+00:00",
    "service": "inventory-svc",
    "level": "ERROR",
-   "message": "canceling statement due to lock timeout (UPDATE inventory ...)"
+   "message": "reservation update blocked > 30s waiting for row lock on inventory"
   },
   {
    "ts": "2026-12-03T12:58:39.106389+00:00",
@@ -2479,6 +2479,23 @@
    "expires_at": "2027-04-02T13:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "lock_contention",
+   "service": "inventory-svc",
+   "cleared_by": [
+    {
+     "action": "kill_db_session",
+     "pid": 61445
+    },
+    {
+     "action": "terminate_idle_transactions"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "lock_contention",
   "culprit_service": "inventory-svc",
@@ -2502,6 +2519,21 @@
    {
     "action": "terminate_idle_transactions"
    }
+  ],
+  "accepted_categories": [
+   "lock_contention"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "kill_db_session",
+     "pid": 61445
+    },
+    {
+     "action": "terminate_idle_transactions"
+    }
+   ]
   ]
  }
 }

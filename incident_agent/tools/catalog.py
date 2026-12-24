@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from incident_agent.persistence.repository import Repository
 from incident_agent.rag import Embedder, hybrid_search
 from incident_agent.simulation.environment import fix_matches, load_scenario
+from incident_agent.simulation.taxonomy import action_risk
 
 
 @dataclass
@@ -253,18 +254,38 @@ async def search_past_incidents(ctx: ToolContext, query: str, k: int = 3) -> dic
 
 # ------------------------------------------------------------------ verification (read-only)
 async def check_service_health(ctx: ToolContext, service: str) -> dict:
+    """Post-remediation observation, derived from the simulated environment state only.
+
+    The state is the scenario's *faults* (environment mechanics) plus the actions that actually
+    succeeded in this isolated environment. Evaluation labels (``ground_truth``) are never read.
+    """
     sc = load_scenario(ctx.environment_id)
     applied = [a for a in await ctx.repo.list_actions(environment_id=ctx.environment_id)
-               if a["status"] == "succeeded"]
-    fixes = sc["ground_truth"]["fix_actions"]
-    fixed = any(fix_matches(a, f) for a in applied for f in fixes)
+               if a["status"] == "succeeded" and a["action"] != "escalate"]
+    faults = sc.get("faults", [])
+    cleared, mitigated, active = [], [], []
+    for f in faults:
+        if any(fix_matches(a, x) for a in applied for x in f.get("cleared_by", [])):
+            cleared.append(f["id"])
+        elif any(fix_matches(a, x) for a in applied for x in f.get("mitigated_by", [])):
+            mitigated.append(f["id"])
+        else:
+            active.append(f["id"])
+    useful = [a for a in applied if any(fix_matches(a, x) for f in faults
+                                        for x in f.get("cleared_by", []) + f.get("mitigated_by", []))]
+    adverse = [f"{a['action']}({a.get('params')}) caused disruption without improving symptoms"
+               for a in applied if a not in useful and action_risk(a["action"]) != "low"]
     h = sc["hosts"].get(service, {})
-    if fixed:
-        return {"service": service, "healthy": True, "error_rate_pct": 0.3, "p95_latency_ms": 140,
-                "note": "metrics back to baseline after remediation"}
-    return {"service": service, "healthy": False,
-            "error_rate_pct": (h.get("error_rate_pct") or [None])[-1],
-            "p95_latency_ms": (h.get("p95_latency_ms") or [None])[-1],
+    degraded = {"error_rate_pct": (h.get("error_rate_pct") or [None])[-1],
+                "p95_latency_ms": (h.get("p95_latency_ms") or [None])[-1]}
+    if faults and not active and not mitigated:
+        return {"service": service, "healthy": True, "state": "recovered", "error_rate_pct": 0.3,
+                "p95_latency_ms": 140, "adverse_effects": adverse, "note": "metrics back to baseline"}
+    if cleared or mitigated:
+        return {"service": service, "healthy": False, "state": "partially_recovered", **degraded,
+                "adverse_effects": adverse,
+                "note": "symptoms reduced but not gone" + (" (relief may be temporary)" if mitigated else "")}
+    return {"service": service, "healthy": False, "state": "degraded", **degraded, "adverse_effects": adverse,
             "note": "symptoms persist"}
 
 

@@ -2435,6 +2435,20 @@
    "expires_at": "2027-03-31T21:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "upstream_dependency_failure",
+   "service": "payments-api",
+   "cleared_by": [
+    {
+     "action": "enable_circuit_breaker",
+     "service": "payments-api"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "upstream_dependency_failure",
   "culprit_service": "shipping-partner-api",
@@ -2451,10 +2465,19 @@
    {
     "action": "enable_circuit_breaker",
     "service": "payments-api"
-   },
-   {
-    "action": "escalate"
    }
+  ],
+  "accepted_categories": [
+   "upstream_dependency_failure"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "enable_circuit_breaker",
+     "service": "payments-api"
+    }
+   ]
   ]
  }
 }

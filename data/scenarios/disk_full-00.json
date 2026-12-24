@@ -2438,6 +2438,20 @@
    "expires_at": "2027-03-31T18:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "disk_full",
+   "service": "notification-worker",
+   "cleared_by": [
+    {
+     "action": "cleanup_disk",
+     "service": "notification-worker"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "disk_full",
   "culprit_service": "notification-worker",
@@ -2455,6 +2469,18 @@
   ],
   "culprit_aliases": [
    "notification-worker"
+  ],
+  "accepted_categories": [
+   "disk_full"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "cleanup_disk",
+     "service": "notification-worker"
+    }
+   ]
   ]
  }
 }

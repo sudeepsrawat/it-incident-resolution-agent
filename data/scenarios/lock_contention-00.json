@@ -2491,6 +2491,23 @@
    "expires_at": "2027-03-31T12:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "lock_contention",
+   "service": "inventory-svc",
+   "cleared_by": [
+    {
+     "action": "kill_db_session",
+     "pid": 61731
+    },
+    {
+     "action": "terminate_idle_transactions"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "lock_contention",
   "culprit_service": "inventory-svc",
@@ -2514,6 +2531,21 @@
    {
     "action": "terminate_idle_transactions"
    }
+  ],
+  "accepted_categories": [
+   "lock_contention"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "kill_db_session",
+     "pid": 61731
+    },
+    {
+     "action": "terminate_idle_transactions"
+    }
+   ]
   ]
  }
 }

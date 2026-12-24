@@ -2625,6 +2625,20 @@
    "expires_at": "2027-04-01T18:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "bad_deployment",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "bad_deployment",
   "culprit_service": "checkout-api",
@@ -2642,6 +2656,18 @@
   ],
   "culprit_aliases": [
    "checkout-api"
+  ],
+  "accepted_categories": [
+   "bad_deployment"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ]
   ]
  }
 }

@@ -1090,7 +1090,7 @@
    "ts": "2026-12-03T13:45:41.844924+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:45:59.715198+00:00",
@@ -1102,7 +1102,7 @@
    "ts": "2026-12-03T13:46:02.779373+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:46:09.858601+00:00",
@@ -1114,7 +1114,7 @@
    "ts": "2026-12-03T13:46:15.637689+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:46:23.095713+00:00",
@@ -1150,7 +1150,7 @@
    "ts": "2026-12-03T13:47:23.754399+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:47:39.285468+00:00",
@@ -1162,19 +1162,19 @@
    "ts": "2026-12-03T13:47:42.177658+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:47:48.724256+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:48:00.076381+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:48:02.940123+00:00",
@@ -1210,7 +1210,7 @@
    "ts": "2026-12-03T13:48:43.928295+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:48:48.995777+00:00",
@@ -1222,7 +1222,7 @@
    "ts": "2026-12-03T13:48:49.065154+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:48:49.160632+00:00",
@@ -1240,7 +1240,7 @@
    "ts": "2026-12-03T13:48:56.271302+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:49:16.540041+00:00",
@@ -1264,7 +1264,7 @@
    "ts": "2026-12-03T13:49:27.830943+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:49:38.806707+00:00",
@@ -1288,7 +1288,7 @@
    "ts": "2026-12-03T13:50:21.527654+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:50:33.302686+00:00",
@@ -1300,7 +1300,7 @@
    "ts": "2026-12-03T13:50:42.111729+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:50:43.148383+00:00",
@@ -1312,7 +1312,7 @@
    "ts": "2026-12-03T13:50:52.386938+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:50:54.100880+00:00",
@@ -1354,7 +1354,7 @@
    "ts": "2026-12-03T13:51:50.789201+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:51:52.846468+00:00",
@@ -1390,7 +1390,7 @@
    "ts": "2026-12-03T13:52:37.930012+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:52:48.292140+00:00",
@@ -1402,7 +1402,7 @@
    "ts": "2026-12-03T13:53:03.686643+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:53:11.841784+00:00",
@@ -1444,7 +1444,7 @@
    "ts": "2026-12-03T13:53:49.603469+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:53:56.029993+00:00",
@@ -1462,7 +1462,7 @@
    "ts": "2026-12-03T13:53:59.048291+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:54:02.134546+00:00",
@@ -1474,13 +1474,13 @@
    "ts": "2026-12-03T13:54:03.375541+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:54:05.423123+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:54:07.868746+00:00",
@@ -1492,13 +1492,13 @@
    "ts": "2026-12-03T13:54:17.823266+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:54:19.387003+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:54:32.980321+00:00",
@@ -1516,13 +1516,13 @@
    "ts": "2026-12-03T13:54:48.487270+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:54:53.029395+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:55:17.864786+00:00",
@@ -1534,7 +1534,7 @@
    "ts": "2026-12-03T13:55:18.957163+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:55:21.448181+00:00",
@@ -1558,7 +1558,7 @@
    "ts": "2026-12-03T13:55:27.335592+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:55:41.147864+00:00",
@@ -1582,7 +1582,7 @@
    "ts": "2026-12-03T13:55:58.468039+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:55:59.602806+00:00",
@@ -1594,7 +1594,7 @@
    "ts": "2026-12-03T13:56:00.245170+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:56:00.367363+00:00",
@@ -1654,13 +1654,13 @@
    "ts": "2026-12-03T13:57:00.830580+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:57:29.062196+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:57:41.560222+00:00",
@@ -1672,7 +1672,7 @@
    "ts": "2026-12-03T13:57:48.996086+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:57:51.331338+00:00",
@@ -1702,19 +1702,19 @@
    "ts": "2026-12-03T13:58:31.710259+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:58:41.146458+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:58:47.098970+00:00",
    "service": "search-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "write /var/log/app/requests.log: no space left on device"
   },
   {
    "ts": "2026-12-03T13:58:49.268635+00:00",
@@ -2420,6 +2420,20 @@
    "expires_at": "2027-04-02T14:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "disk_full",
+   "service": "search-api",
+   "cleared_by": [
+    {
+     "action": "cleanup_disk",
+     "service": "search-api"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "disk_full",
   "culprit_service": "search-api",
@@ -2437,6 +2451,18 @@
   ],
   "culprit_aliases": [
    "search-api"
+  ],
+  "accepted_categories": [
+   "disk_full"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "cleanup_disk",
+     "service": "search-api"
+    }
+   ]
   ]
  }
 }

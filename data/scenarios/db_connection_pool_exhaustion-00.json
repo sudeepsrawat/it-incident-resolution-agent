@@ -2926,6 +2926,28 @@
    "expires_at": "2027-03-31T14:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "db_connection_pool_exhaustion",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ],
+   "mitigated_by": [
+    {
+     "action": "terminate_idle_transactions"
+    },
+    {
+     "action": "restart_service",
+     "service": "checkout-api"
+    }
+   ]
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "db_connection_pool_exhaustion",
   "culprit_service": "checkout-api",
@@ -2938,19 +2960,24 @@
   ],
   "fix_actions": [
    {
-    "action": "terminate_idle_transactions"
-   },
-   {
     "action": "rollback_deployment",
-    "service": "checkout-api"
-   },
-   {
-    "action": "restart_service",
     "service": "checkout-api"
    }
   ],
   "culprit_aliases": [
    "checkout-api"
+  ],
+  "accepted_categories": [
+   "db_connection_pool_exhaustion"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ]
   ]
  }
 }

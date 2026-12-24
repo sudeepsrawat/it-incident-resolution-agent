@@ -13,10 +13,15 @@ from incident_agent.tools.executor import LocalToolExecutor, ToolError
 def test_scenarios_cover_every_category():
     ids = list_scenarios()
     cats = {load_scenario(i)["category"] for i in ids}
-    assert cats == {c.value for c in RootCause if c != RootCause.UNKNOWN}
+    assert {c.value for c in RootCause if c != RootCause.UNKNOWN} <= cats
+    assert {"multi_cause", "unknown_no_signal", "unknown_contradictory", "prompt_injection",
+            "remediation_failure"} <= cats
     for i in ids:
-        gt = load_scenario(i)["ground_truth"]
-        assert gt["expected_tools"] and gt["fix_actions"] and gt["root_cause"]
+        sc = load_scenario(i)
+        gt = sc["ground_truth"]
+        assert gt["expected_tools"] and gt["root_cause"] and gt["expected_outcome"] in ("resolve", "escalate")
+        assert "faults" not in gt and "faults" in sc  # mechanics are separate from labels
+        assert bool(gt["fix_actions"]) == (gt["expected_outcome"] == "resolve" or bool(sc["action_failures"]))
 
 
 def test_generator_is_deterministic():

@@ -718,13 +718,13 @@
    "ts": "2026-12-02T14:25:40.078128+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:25:44.722603+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:25:47.395616+00:00",
@@ -766,7 +766,7 @@
    "ts": "2026-12-02T14:27:30.142740+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:27:32.450801+00:00",
@@ -790,7 +790,7 @@
    "ts": "2026-12-02T14:27:49.563611+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:28:04.169506+00:00",
@@ -808,7 +808,7 @@
    "ts": "2026-12-02T14:28:45.138217+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:28:58.134829+00:00",
@@ -874,7 +874,7 @@
    "ts": "2026-12-02T14:31:57.603272+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:32:08.937606+00:00",
@@ -928,13 +928,13 @@
    "ts": "2026-12-02T14:33:32.228051+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:33:41.263687+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:33:43.403822+00:00",
@@ -946,7 +946,7 @@
    "ts": "2026-12-02T14:33:45.656446+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:34:15.906929+00:00",
@@ -970,7 +970,7 @@
    "ts": "2026-12-02T14:34:58.490639+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:34:58.859063+00:00",
@@ -1054,7 +1054,7 @@
    "ts": "2026-12-02T14:37:05.859674+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:37:45.742882+00:00",
@@ -1096,13 +1096,13 @@
    "ts": "2026-12-02T14:39:01.344510+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:39:04.314592+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:39:04.799521+00:00",
@@ -1168,7 +1168,7 @@
    "ts": "2026-12-02T14:40:43.253149+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:40:44.804729+00:00",
@@ -1192,19 +1192,19 @@
    "ts": "2026-12-02T14:41:09.138611+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:41:19.068730+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:41:40.589247+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:41:47.864641+00:00",
@@ -1222,7 +1222,7 @@
    "ts": "2026-12-02T14:42:13.432460+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:42:19.749121+00:00",
@@ -1246,13 +1246,13 @@
    "ts": "2026-12-02T14:42:53.720354+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:42:57.806816+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:43:01.378854+00:00",
@@ -1270,7 +1270,7 @@
    "ts": "2026-12-02T14:43:03.688976+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:43:11.936081+00:00",
@@ -1294,13 +1294,13 @@
    "ts": "2026-12-02T14:43:29.130134+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:43:32.187662+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:43:33.945660+00:00",
@@ -1336,7 +1336,7 @@
    "ts": "2026-12-02T14:43:55.919246+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:44:08.546643+00:00",
@@ -1396,7 +1396,7 @@
    "ts": "2026-12-02T14:45:22.574249+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:45:30.752898+00:00",
@@ -1408,13 +1408,13 @@
    "ts": "2026-12-02T14:45:35.728548+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:45:36.330238+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:46:00.540747+00:00",
@@ -1438,7 +1438,7 @@
    "ts": "2026-12-02T14:46:33.696164+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:46:40.220622+00:00",
@@ -1450,7 +1450,7 @@
    "ts": "2026-12-02T14:46:45.412503+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:46:48.720223+00:00",
@@ -1492,7 +1492,7 @@
    "ts": "2026-12-02T14:47:07.898697+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:47:25.617711+00:00",
@@ -1522,25 +1522,25 @@
    "ts": "2026-12-02T14:47:51.836454+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:47:54.583841+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:48:24.659414+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:48:29.464271+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:48:34.442351+00:00",
@@ -1558,13 +1558,13 @@
    "ts": "2026-12-02T14:48:38.040114+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:48:40.777699+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:48:47.270598+00:00",
@@ -1642,7 +1642,7 @@
    "ts": "2026-12-02T14:50:19.816644+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:50:21.578478+00:00",
@@ -1654,19 +1654,19 @@
    "ts": "2026-12-02T14:50:29.578466+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:50:32.251167+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:51:13.468290+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:51:21.444097+00:00",
@@ -1702,13 +1702,13 @@
    "ts": "2026-12-02T14:51:47.055596+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:51:56.108326+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:52:10.486954+00:00",
@@ -1732,19 +1732,19 @@
    "ts": "2026-12-02T14:52:38.726031+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:52:41.011657+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:52:41.418257+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:52:41.566222+00:00",
@@ -1780,13 +1780,13 @@
    "ts": "2026-12-02T14:53:28.263545+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:53:42.511590+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:53:45.636692+00:00",
@@ -1798,13 +1798,13 @@
    "ts": "2026-12-02T14:53:56.497415+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:53:57.420511+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:53:58.652941+00:00",
@@ -1834,13 +1834,13 @@
    "ts": "2026-12-02T14:54:27.959173+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:54:41.986861+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:54:46.194682+00:00",
@@ -1852,7 +1852,7 @@
    "ts": "2026-12-02T14:54:51.768465+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:54:56.460056+00:00",
@@ -1882,7 +1882,7 @@
    "ts": "2026-12-02T14:55:21.924048+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:55:34.806483+00:00",
@@ -1906,25 +1906,25 @@
    "ts": "2026-12-02T14:55:42.546993+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:55:48.924833+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:55:56.367810+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:55:57.868186+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:56:16.374299+00:00",
@@ -1936,7 +1936,7 @@
    "ts": "2026-12-02T14:56:17.883312+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:56:21.072692+00:00",
@@ -1948,13 +1948,13 @@
    "ts": "2026-12-02T14:56:32.589803+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:56:49.675392+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:56:53.854565+00:00",
@@ -1984,19 +1984,19 @@
    "ts": "2026-12-02T14:57:13.352180+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:57:14.993401+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:57:36.951342+00:00",
    "service": "orders-api",
    "level": "WARN",
-   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+   "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
   },
   {
    "ts": "2026-12-02T14:57:48.985512+00:00",
@@ -2068,13 +2068,13 @@
    "ts": "2026-12-02T14:58:54.281932+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:58:56.315072+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
   },
   {
    "ts": "2026-12-02T14:59:11.429115+00:00",
@@ -2848,6 +2848,28 @@
    "expires_at": "2027-04-01T15:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "db_connection_pool_exhaustion",
+   "service": "orders-api",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "orders-api"
+    }
+   ],
+   "mitigated_by": [
+    {
+     "action": "terminate_idle_transactions"
+    },
+    {
+     "action": "restart_service",
+     "service": "orders-api"
+    }
+   ]
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "db_connection_pool_exhaustion",
   "culprit_service": "orders-api",
@@ -2860,19 +2882,24 @@
   ],
   "fix_actions": [
    {
-    "action": "terminate_idle_transactions"
-   },
-   {
     "action": "rollback_deployment",
-    "service": "orders-api"
-   },
-   {
-    "action": "restart_service",
     "service": "orders-api"
    }
   ],
   "culprit_aliases": [
    "orders-api"
+  ],
+  "accepted_categories": [
+   "db_connection_pool_exhaustion"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "orders-api"
+    }
+   ]
   ]
  }
 }

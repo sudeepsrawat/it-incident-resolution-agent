@@ -2344,6 +2344,20 @@
    "expires_at": "2027-03-31T17:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "traffic_spike_cpu_saturation",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "scale_service",
+     "service": "checkout-api"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "traffic_spike_cpu_saturation",
   "culprit_service": "checkout-api",
@@ -2361,6 +2375,18 @@
   ],
   "culprit_aliases": [
    "checkout-api"
+  ],
+  "accepted_categories": [
+   "traffic_spike_cpu_saturation"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "scale_service",
+     "service": "checkout-api"
+    }
+   ]
   ]
  }
 }

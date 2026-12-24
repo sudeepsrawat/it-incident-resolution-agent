@@ -2193,6 +2193,25 @@
    "expires_at": "2027-04-01T16:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "memory_leak",
+   "service": "search-api",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "search-api"
+    }
+   ],
+   "mitigated_by": [
+    {
+     "action": "restart_service",
+     "service": "search-api"
+    }
+   ]
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "memory_leak",
   "culprit_service": "search-api",
@@ -2206,14 +2225,22 @@
    {
     "action": "rollback_deployment",
     "service": "search-api"
-   },
-   {
-    "action": "restart_service",
-    "service": "search-api"
    }
   ],
   "culprit_aliases": [
    "search-api"
+  ],
+  "accepted_categories": [
+   "memory_leak"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "search-api"
+    }
+   ]
   ]
  }
 }

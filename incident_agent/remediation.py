@@ -141,7 +141,11 @@ class RemediationExecutor:
 
 
 async def apply_simulated_action(environment_id: str, action: str, params: dict) -> dict:
-    """Simulated side effect. Validates the environment exists; real connectors would act here."""
+    """Simulated side effect. Fails when the scenario says the action cannot be applied (e.g. a
+    certificate renewal blocked by DNS). Whether it *helps* is only visible via the health check."""
     sc = load_scenario(environment_id)
+    for f in sc.get("action_failures", []):
+        if f["action"] == action:
+            return {"status": "failed", "error": f["error"], "executed_at": sc["alert"]["fired_at"]}
     return {"status": "succeeded", "message": f"{action} executed with {params}",
             "executed_at": sc["alert"]["fired_at"]}

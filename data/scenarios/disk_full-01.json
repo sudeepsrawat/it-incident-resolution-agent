@@ -1024,7 +1024,7 @@
    "ts": "2026-12-02T11:45:16.521601+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:45:25.763957+00:00",
@@ -1042,13 +1042,13 @@
    "ts": "2026-12-02T11:45:46.311862+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:45:49.498796+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:45:54.874029+00:00",
@@ -1114,7 +1114,7 @@
    "ts": "2026-12-02T11:47:07.784242+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:47:22.898048+00:00",
@@ -1174,7 +1174,7 @@
    "ts": "2026-12-02T11:47:52.532077+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:48:00.308512+00:00",
@@ -1192,7 +1192,7 @@
    "ts": "2026-12-02T11:48:09.011818+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:48:15.935039+00:00",
@@ -1204,13 +1204,13 @@
    "ts": "2026-12-02T11:48:23.400300+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:48:33.706328+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:48:39.019173+00:00",
@@ -1234,7 +1234,7 @@
    "ts": "2026-12-02T11:48:44.931968+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:48:54.869670+00:00",
@@ -1246,19 +1246,19 @@
    "ts": "2026-12-02T11:48:59.311658+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:49:29.537378+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:49:34.842301+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:49:45.096658+00:00",
@@ -1270,13 +1270,13 @@
    "ts": "2026-12-02T11:49:47.455254+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:49:52.843025+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:49:54.382762+00:00",
@@ -1294,7 +1294,7 @@
    "ts": "2026-12-02T11:50:10.407549+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:50:16.844764+00:00",
@@ -1312,7 +1312,7 @@
    "ts": "2026-12-02T11:50:51.197096+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:51:00.985011+00:00",
@@ -1348,7 +1348,7 @@
    "ts": "2026-12-02T11:51:29.767891+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:51:34.070498+00:00",
@@ -1360,7 +1360,7 @@
    "ts": "2026-12-02T11:51:35.122885+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:51:45.165099+00:00",
@@ -1384,7 +1384,7 @@
    "ts": "2026-12-02T11:51:53.642970+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:51:55.500352+00:00",
@@ -1396,13 +1396,13 @@
    "ts": "2026-12-02T11:51:58.574561+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:51:58.659907+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:51:58.718592+00:00",
@@ -1432,7 +1432,7 @@
    "ts": "2026-12-02T11:52:21.789612+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:52:28.143819+00:00",
@@ -1456,7 +1456,7 @@
    "ts": "2026-12-02T11:53:07.997928+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:53:12.097310+00:00",
@@ -1486,7 +1486,7 @@
    "ts": "2026-12-02T11:53:17.907920+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:53:21.570461+00:00",
@@ -1498,13 +1498,13 @@
    "ts": "2026-12-02T11:53:28.353490+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:53:32.917929+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:53:33.990244+00:00",
@@ -1516,7 +1516,7 @@
    "ts": "2026-12-02T11:53:51.211039+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:53:52.116421+00:00",
@@ -1564,7 +1564,7 @@
    "ts": "2026-12-02T11:55:34.832940+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:55:38.365288+00:00",
@@ -1582,7 +1582,7 @@
    "ts": "2026-12-02T11:55:59.522986+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:56:13.789636+00:00",
@@ -1600,7 +1600,7 @@
    "ts": "2026-12-02T11:56:23.950813+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:56:31.052067+00:00",
@@ -1642,7 +1642,7 @@
    "ts": "2026-12-02T11:57:25.760401+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:57:45.142505+00:00",
@@ -1666,13 +1666,13 @@
    "ts": "2026-12-02T11:57:58.930007+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:58:34.891005+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:58:44.627200+00:00",
@@ -1690,7 +1690,7 @@
    "ts": "2026-12-02T11:58:46.913599+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:58:49.549942+00:00",
@@ -1720,7 +1720,7 @@
    "ts": "2026-12-02T11:59:01.636742+00:00",
    "service": "orders-api",
    "level": "ERROR",
-   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
   },
   {
    "ts": "2026-12-02T11:59:02.813506+00:00",
@@ -2396,6 +2396,20 @@
    "expires_at": "2027-04-01T12:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "disk_full",
+   "service": "orders-api",
+   "cleared_by": [
+    {
+     "action": "cleanup_disk",
+     "service": "orders-api"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "disk_full",
   "culprit_service": "orders-api",
@@ -2413,6 +2427,18 @@
   ],
   "culprit_aliases": [
    "orders-api"
+  ],
+  "accepted_categories": [
+   "disk_full"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "cleanup_disk",
+     "service": "orders-api"
+    }
+   ]
   ]
  }
 }

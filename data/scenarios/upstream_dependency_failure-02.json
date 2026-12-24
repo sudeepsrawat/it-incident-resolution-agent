@@ -730,7 +730,7 @@
    "ts": "2026-12-03T12:32:06.735318+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:32:08.541500+00:00",
@@ -742,7 +742,7 @@
    "ts": "2026-12-03T12:32:17.507331+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:32:22.723357+00:00",
@@ -754,7 +754,7 @@
    "ts": "2026-12-03T12:32:24.058749+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:32:35.553727+00:00",
@@ -796,7 +796,7 @@
    "ts": "2026-12-03T12:34:13.880062+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:34:20.334002+00:00",
@@ -808,13 +808,13 @@
    "ts": "2026-12-03T12:34:34.801688+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:34:42.984188+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:35:21.250862+00:00",
@@ -826,7 +826,7 @@
    "ts": "2026-12-03T12:35:26.972453+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:35:42.850170+00:00",
@@ -862,7 +862,7 @@
    "ts": "2026-12-03T12:36:26.358891+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:36:28.609913+00:00",
@@ -886,7 +886,7 @@
    "ts": "2026-12-03T12:36:32.944472+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:36:37.217390+00:00",
@@ -928,7 +928,7 @@
    "ts": "2026-12-03T12:37:25.912476+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:37:34.668716+00:00",
@@ -958,13 +958,13 @@
    "ts": "2026-12-03T12:37:53.105467+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:37:54.527160+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:38:22.409746+00:00",
@@ -1006,7 +1006,7 @@
    "ts": "2026-12-03T12:39:40.325256+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:40:07.650810+00:00",
@@ -1048,7 +1048,7 @@
    "ts": "2026-12-03T12:41:07.844813+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:41:22.424629+00:00",
@@ -1072,7 +1072,7 @@
    "ts": "2026-12-03T12:42:08.062850+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:43:00.164593+00:00",
@@ -1096,7 +1096,7 @@
    "ts": "2026-12-03T12:43:24.487356+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:43:26.617952+00:00",
@@ -1126,7 +1126,7 @@
    "ts": "2026-12-03T12:44:28.542037+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:44:40.348079+00:00",
@@ -1138,19 +1138,19 @@
    "ts": "2026-12-03T12:44:42.455468+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:44:53.079366+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:44:56.663895+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:45:06.801364+00:00",
@@ -1174,7 +1174,7 @@
    "ts": "2026-12-03T12:45:29.168255+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:45:33.737261+00:00",
@@ -1186,13 +1186,13 @@
    "ts": "2026-12-03T12:45:42.023338+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:45:58.919373+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:46:00.501598+00:00",
@@ -1240,13 +1240,13 @@
    "ts": "2026-12-03T12:46:48.825246+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:47:00.091847+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:47:07.641932+00:00",
@@ -1258,7 +1258,7 @@
    "ts": "2026-12-03T12:47:17.593298+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:47:19.620417+00:00",
@@ -1288,7 +1288,7 @@
    "ts": "2026-12-03T12:47:47.570530+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:47:59.313817+00:00",
@@ -1312,13 +1312,13 @@
    "ts": "2026-12-03T12:49:06.526236+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:49:16.516008+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:49:18.168066+00:00",
@@ -1330,7 +1330,7 @@
    "ts": "2026-12-03T12:49:29.779315+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:49:45.001442+00:00",
@@ -1342,19 +1342,19 @@
    "ts": "2026-12-03T12:49:57.232368+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:50:04.784652+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:50:07.203453+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:50:10.812465+00:00",
@@ -1402,7 +1402,7 @@
    "ts": "2026-12-03T12:51:19.700102+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:51:23.956713+00:00",
@@ -1426,7 +1426,7 @@
    "ts": "2026-12-03T12:51:51.880441+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:51:53.932311+00:00",
@@ -1444,7 +1444,7 @@
    "ts": "2026-12-03T12:52:29.875213+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:52:34.288374+00:00",
@@ -1456,13 +1456,13 @@
    "ts": "2026-12-03T12:52:40.037908+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:53:09.582810+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:53:22.674863+00:00",
@@ -1504,7 +1504,7 @@
    "ts": "2026-12-03T12:54:40.010277+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:54:51.573465+00:00",
@@ -1522,7 +1522,7 @@
    "ts": "2026-12-03T12:55:10.000449+00:00",
    "service": "payments-api",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "context deadline exceeded calling shipping-partner-api (30s)"
   },
   {
    "ts": "2026-12-03T12:55:14.147658+00:00",
@@ -2399,6 +2399,20 @@
    "expires_at": "2027-04-02T13:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "upstream_dependency_failure",
+   "service": "payments-api",
+   "cleared_by": [
+    {
+     "action": "enable_circuit_breaker",
+     "service": "payments-api"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "upstream_dependency_failure",
   "culprit_service": "shipping-partner-api",
@@ -2415,10 +2429,19 @@
    {
     "action": "enable_circuit_breaker",
     "service": "payments-api"
-   },
-   {
-    "action": "escalate"
    }
+  ],
+  "accepted_categories": [
+   "upstream_dependency_failure"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "enable_circuit_breaker",
+     "service": "payments-api"
+    }
+   ]
   ]
  }
 }

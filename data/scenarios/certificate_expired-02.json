@@ -934,7 +934,7 @@
    "ts": "2026-12-03T14:38:30.940252+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:38:57.418230+00:00",
@@ -994,13 +994,13 @@
    "ts": "2026-12-03T14:40:29.404606+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:40:43.977957+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:40:58.950337+00:00",
@@ -1012,7 +1012,7 @@
    "ts": "2026-12-03T14:41:14.282003+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:41:22.560642+00:00",
@@ -1024,7 +1024,7 @@
    "ts": "2026-12-03T14:41:31.720288+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:41:34.159137+00:00",
@@ -1072,13 +1072,13 @@
    "ts": "2026-12-03T14:42:21.685494+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:42:29.913488+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:42:39.639163+00:00",
@@ -1096,7 +1096,7 @@
    "ts": "2026-12-03T14:43:17.319659+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:43:21.573854+00:00",
@@ -1132,7 +1132,7 @@
    "ts": "2026-12-03T14:43:58.237564+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:44:07.524110+00:00",
@@ -1156,7 +1156,7 @@
    "ts": "2026-12-03T14:44:29.016760+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:44:29.340628+00:00",
@@ -1174,7 +1174,7 @@
    "ts": "2026-12-03T14:44:38.932339+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:44:40.476936+00:00",
@@ -1204,7 +1204,7 @@
    "ts": "2026-12-03T14:45:11.685124+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:45:33.787709+00:00",
@@ -1228,31 +1228,31 @@
    "ts": "2026-12-03T14:45:55.920396+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:45:59.833091+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:46:09.130138+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:46:20.019879+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:47:02.444937+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:47:04.641469+00:00",
@@ -1270,13 +1270,13 @@
    "ts": "2026-12-03T14:47:05.924326+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:47:06.728784+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:47:08.675980+00:00",
@@ -1288,13 +1288,13 @@
    "ts": "2026-12-03T14:47:15.623800+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:47:30.447143+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:47:41.141023+00:00",
@@ -1312,7 +1312,7 @@
    "ts": "2026-12-03T14:47:51.166145+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:47:52.594783+00:00",
@@ -1342,13 +1342,13 @@
    "ts": "2026-12-03T14:48:27.672080+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:48:31.946043+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:48:33.762072+00:00",
@@ -1366,7 +1366,7 @@
    "ts": "2026-12-03T14:48:38.387562+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:49:01.918857+00:00",
@@ -1384,7 +1384,7 @@
    "ts": "2026-12-03T14:49:23.335791+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:49:25.406135+00:00",
@@ -1396,13 +1396,13 @@
    "ts": "2026-12-03T14:49:28.641474+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:49:32.507493+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:49:39.018801+00:00",
@@ -1414,7 +1414,7 @@
    "ts": "2026-12-03T14:49:48.483647+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:49:51.959920+00:00",
@@ -1426,13 +1426,13 @@
    "ts": "2026-12-03T14:49:59.034895+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:49:59.047699+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:50:13.677884+00:00",
@@ -1450,7 +1450,7 @@
    "ts": "2026-12-03T14:50:25.752574+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:50:28.061524+00:00",
@@ -1480,7 +1480,7 @@
    "ts": "2026-12-03T14:51:20.075817+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:51:31.473725+00:00",
@@ -1504,7 +1504,7 @@
    "ts": "2026-12-03T14:52:02.414798+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:52:02.622624+00:00",
@@ -1522,13 +1522,13 @@
    "ts": "2026-12-03T14:52:40.156418+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:52:40.909107+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:52:51.384138+00:00",
@@ -1558,7 +1558,7 @@
    "ts": "2026-12-03T14:53:12.662446+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:53:22.057340+00:00",
@@ -1582,7 +1582,7 @@
    "ts": "2026-12-03T14:53:33.900930+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:53:37.331561+00:00",
@@ -1594,7 +1594,7 @@
    "ts": "2026-12-03T14:53:52.410170+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:53:53.473702+00:00",
@@ -1606,7 +1606,7 @@
    "ts": "2026-12-03T14:54:08.525016+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:54:20.444046+00:00",
@@ -1630,7 +1630,7 @@
    "ts": "2026-12-03T14:54:40.215768+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:54:46.137557+00:00",
@@ -1726,7 +1726,7 @@
    "ts": "2026-12-03T14:56:28.705355+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:56:38.272591+00:00",
@@ -1756,7 +1756,7 @@
    "ts": "2026-12-03T14:57:15.285604+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:57:27.855369+00:00",
@@ -1786,7 +1786,7 @@
    "ts": "2026-12-03T14:58:00.076951+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:58:16.941799+00:00",
@@ -1822,7 +1822,7 @@
    "ts": "2026-12-03T14:59:03.200031+00:00",
    "service": "checkout-api",
    "level": "ERROR",
-   "message": "SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host=payments.shop.example"
+   "message": "x509: certificate has expired or is not yet valid when connecting to payments.shop.example"
   },
   {
    "ts": "2026-12-03T14:59:21.292872+00:00",
@@ -2504,6 +2504,20 @@
    "expires_at": "2026-12-03T14:38:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "certificate_expired",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "certificate_expired",
   "culprit_service": "checkout-api",
@@ -2521,6 +2535,18 @@
   ],
   "culprit_aliases": [
    "checkout-api"
+  ],
+  "accepted_categories": [
+   "certificate_expired"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ]
   ]
  }
 }

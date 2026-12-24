@@ -1,0 +1,3179 @@
+{
+ "id": "multi_cause-01",
+ "category": "multi_cause",
+ "alert": {
+  "title": "checkout-api: errors and write failures",
+  "service": "checkout-api",
+  "severity": "critical",
+  "description": "checkout-api error rate high; some requests also failing on writes.",
+  "fired_at": "2026-12-02T11:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-02T10:00:16.729216+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:00:20.754978+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:00:32.075000+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:00:34.168917+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:01:14.355994+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=390"
+  },
+  {
+   "ts": "2026-12-02T10:01:21.469590+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=69"
+  },
+  {
+   "ts": "2026-12-02T10:01:25.447205+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=123"
+  },
+  {
+   "ts": "2026-12-02T10:01:40.526963+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=312"
+  },
+  {
+   "ts": "2026-12-02T10:01:41.526762+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T10:01:44.246556+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=78"
+  },
+  {
+   "ts": "2026-12-02T10:01:52.776869+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:01:56.473262+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T10:02:00.302897+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T10:02:17.769457+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T10:02:36.710984+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T10:02:49.271708+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T10:03:01.119977+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=440"
+  },
+  {
+   "ts": "2026-12-02T10:03:04.255126+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:03:44.028580+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:03:55.116510+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=276"
+  },
+  {
+   "ts": "2026-12-02T10:03:56.330085+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T10:04:20.035304+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:04:20.252126+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:04:36.748136+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=16"
+  },
+  {
+   "ts": "2026-12-02T10:04:37.282509+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:04:38.070177+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=135"
+  },
+  {
+   "ts": "2026-12-02T10:04:45.977732+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:04:55.345020+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:05:21.559094+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=470"
+  },
+  {
+   "ts": "2026-12-02T10:05:32.874418+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:05:38.271323+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T10:05:48.154997+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:06:01.584584+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:06:29.164780+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T10:06:33.097770+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:06:35.407149+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:06:35.497297+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=111"
+  },
+  {
+   "ts": "2026-12-02T10:06:38.175376+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=426"
+  },
+  {
+   "ts": "2026-12-02T10:06:41.172734+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:06:49.627561+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T10:06:52.207872+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=64"
+  },
+  {
+   "ts": "2026-12-02T10:06:59.550539+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:07:55.744637+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=174"
+  },
+  {
+   "ts": "2026-12-02T10:08:34.695148+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:08:59.891395+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:09:02.737176+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=69"
+  },
+  {
+   "ts": "2026-12-02T10:09:07.799344+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=76"
+  },
+  {
+   "ts": "2026-12-02T10:09:45.135375+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:10:00+00:00",
+   "service": "checkout-api",
+   "level": "DEBUG",
+   "message": "debug logging enabled via feature flag verbose_request_logging=true"
+  },
+  {
+   "ts": "2026-12-02T10:10:02.267305+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:10:18.125952+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:10:31.807951+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:10:57.516084+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:11:05.501448+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T10:11:08.224780+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=159"
+  },
+  {
+   "ts": "2026-12-02T10:11:41.463601+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:11:42.749131+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:11:59.262738+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=90"
+  },
+  {
+   "ts": "2026-12-02T10:11:59.363604+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=360"
+  },
+  {
+   "ts": "2026-12-02T10:12:08.274226+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:12:25.591767+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=115"
+  },
+  {
+   "ts": "2026-12-02T10:12:34.464850+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:12:42.826330+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:13:39.380919+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=105"
+  },
+  {
+   "ts": "2026-12-02T10:14:23.691277+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T10:14:58.174649+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=22"
+  },
+  {
+   "ts": "2026-12-02T10:15:11.485433+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:15:40.421920+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:15:44.871402+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T10:15:55.241905+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:15:55.418803+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=43"
+  },
+  {
+   "ts": "2026-12-02T10:15:57.209411+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T10:16:11.844663+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T10:16:19.304861+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=59"
+  },
+  {
+   "ts": "2026-12-02T10:16:38.251063+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=309"
+  },
+  {
+   "ts": "2026-12-02T10:16:38.292717+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:16:40.346803+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:16:51.839681+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:17:25.051303+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T10:17:47.177751+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:18:08.379375+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:18:24.622863+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:18:31.001246+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:18:35.370852+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T10:19:03.365790+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T10:19:04.730269+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=83"
+  },
+  {
+   "ts": "2026-12-02T10:19:30.133351+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=91"
+  },
+  {
+   "ts": "2026-12-02T10:20:23.214488+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=26"
+  },
+  {
+   "ts": "2026-12-02T10:20:59.261508+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:21:06.828479+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:21:14.804442+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=158"
+  },
+  {
+   "ts": "2026-12-02T10:21:24.222850+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=138"
+  },
+  {
+   "ts": "2026-12-02T10:21:24.461818+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T10:21:32.190208+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=89"
+  },
+  {
+   "ts": "2026-12-02T10:21:46.692469+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=425"
+  },
+  {
+   "ts": "2026-12-02T10:22:01.131252+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=338"
+  },
+  {
+   "ts": "2026-12-02T10:22:04.261647+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=96"
+  },
+  {
+   "ts": "2026-12-02T10:22:10.001336+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=207"
+  },
+  {
+   "ts": "2026-12-02T10:22:11.947281+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T10:22:12.799815+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=247"
+  },
+  {
+   "ts": "2026-12-02T10:22:56.374789+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T10:23:02.225030+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:23:31.434379+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:23:59.722754+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=343"
+  },
+  {
+   "ts": "2026-12-02T10:24:11.618747+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T10:24:13.573357+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:24:36.762387+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T10:24:47.049719+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:24:50.511849+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:25:13.046445+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:25:19.148835+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:25:29.667409+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T10:25:44.305162+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:26:05.898703+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T10:26:14.498813+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=31"
+  },
+  {
+   "ts": "2026-12-02T10:26:22.199464+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:26:31.346356+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:27:01.422296+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:27:01.659152+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=454"
+  },
+  {
+   "ts": "2026-12-02T10:27:06.588641+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=109"
+  },
+  {
+   "ts": "2026-12-02T10:27:27.326035+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=42"
+  },
+  {
+   "ts": "2026-12-02T10:28:15.870466+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:28:43.234602+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=79"
+  },
+  {
+   "ts": "2026-12-02T10:28:52.361345+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:28:52.422440+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T10:28:58.285932+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T10:28:58.437040+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=392"
+  },
+  {
+   "ts": "2026-12-02T10:29:16.757233+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=95"
+  },
+  {
+   "ts": "2026-12-02T10:29:48.400489+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T10:30:07.058257+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T10:30:11.031935+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T10:30:25.093487+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:30:32.445887+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:30:56.403702+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:31:04.945317+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T10:31:05.183289+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:31:11.493504+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:31:32.141863+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:31:39.194658+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T10:31:45.615388+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:31:47.938966+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=165"
+  },
+  {
+   "ts": "2026-12-02T10:31:50.228844+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:31:57.665779+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:32:09.979990+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=52"
+  },
+  {
+   "ts": "2026-12-02T10:32:32.709214+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=366"
+  },
+  {
+   "ts": "2026-12-02T10:32:42.410326+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:33:06.557296+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=159"
+  },
+  {
+   "ts": "2026-12-02T10:33:23.830086+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=174"
+  },
+  {
+   "ts": "2026-12-02T10:33:28.022155+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:33:38.405223+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:33:40.492958+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "starting checkout-api version=v4.2.5"
+  },
+  {
+   "ts": "2026-12-02T10:33:45.343429+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=128"
+  },
+  {
+   "ts": "2026-12-02T10:33:45.948496+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "starting checkout-api version=v4.2.5"
+  },
+  {
+   "ts": "2026-12-02T10:33:51.417668+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "starting checkout-api version=v4.2.5"
+  },
+  {
+   "ts": "2026-12-02T10:34:06.363277+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=121"
+  },
+  {
+   "ts": "2026-12-02T10:34:06.490090+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:34:11.503140+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:34:22.732891+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:34:24.829049+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:34:31.717934+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=204"
+  },
+  {
+   "ts": "2026-12-02T10:35:09.867724+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T10:35:20.614319+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:35:22.755612+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=322"
+  },
+  {
+   "ts": "2026-12-02T10:35:23.550406+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=48"
+  },
+  {
+   "ts": "2026-12-02T10:35:40.420198+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:35:40.839289+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T10:35:45.237142+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T10:36:01.591563+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:36:04.166577+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:36:06.387627+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=95"
+  },
+  {
+   "ts": "2026-12-02T10:36:15.131957+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=295"
+  },
+  {
+   "ts": "2026-12-02T10:36:27.751041+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:36:31.165119+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:36:31.641336+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:36:36.716551+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:36:44.597452+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:36:53.769397+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:37:02.724998+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:37:15.398585+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=66"
+  },
+  {
+   "ts": "2026-12-02T10:37:18.695353+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:37:22.169325+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:37:27.073910+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T10:37:27.209104+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=320"
+  },
+  {
+   "ts": "2026-12-02T10:37:27.395397+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T10:37:43.866264+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:37:52.277842+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:37:55.475026+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:37:56.398277+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:38:03.150543+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:38:15.687977+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=157"
+  },
+  {
+   "ts": "2026-12-02T10:38:17.538017+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=119"
+  },
+  {
+   "ts": "2026-12-02T10:38:29.363038+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T10:38:30.624169+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:38:33.567259+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=156"
+  },
+  {
+   "ts": "2026-12-02T10:38:41.730627+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:38:56.155382+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T10:39:01.020004+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:39:02.110589+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T10:39:13.396020+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:39:20.121147+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=313"
+  },
+  {
+   "ts": "2026-12-02T10:39:23.104639+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=426"
+  },
+  {
+   "ts": "2026-12-02T10:39:23.265749+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:39:32.884950+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:39:50.415382+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:39:51.646164+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:39:57.390161+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=158"
+  },
+  {
+   "ts": "2026-12-02T10:40:00.046260+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=130"
+  },
+  {
+   "ts": "2026-12-02T10:40:16.940894+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:40:19.170699+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:40:21.593083+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:40:42.911166+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=53"
+  },
+  {
+   "ts": "2026-12-02T10:40:42.962165+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:41:17.187120+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:41:34.225902+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:41:36.217008+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=150"
+  },
+  {
+   "ts": "2026-12-02T10:41:38.192597+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:41:50.038810+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:41:56.339800+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=35"
+  },
+  {
+   "ts": "2026-12-02T10:41:58.475892+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:42:42.506567+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=136"
+  },
+  {
+   "ts": "2026-12-02T10:42:43.438703+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:43:14.397114+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:43:38.199542+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=231"
+  },
+  {
+   "ts": "2026-12-02T10:43:48.780822+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:44:09.456628+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:44:19.077122+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=49"
+  },
+  {
+   "ts": "2026-12-02T10:44:21.935726+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:44:23.037714+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=130"
+  },
+  {
+   "ts": "2026-12-02T10:44:27.577463+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:44:45.634789+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:44:47.207952+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T10:44:47.734313+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:44:49.248997+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:44:54.975882+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:44:56.268916+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=494"
+  },
+  {
+   "ts": "2026-12-02T10:45:12.094997+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:45:29.714888+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=25"
+  },
+  {
+   "ts": "2026-12-02T10:45:45.704448+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:45:47.573754+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:46:00.660497+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:46:01.176223+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:46:03.110709+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:46:04.507492+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:46:07.374458+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:46:08.388158+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=123"
+  },
+  {
+   "ts": "2026-12-02T10:46:09.408664+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:46:10.923074+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:46:18.330423+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:46:20.114867+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:46:25.887755+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:46:26.334224+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:46:48.782571+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:46:54.976170+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:46:57.483495+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=79"
+  },
+  {
+   "ts": "2026-12-02T10:47:01.310957+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:47:12.951135+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=157"
+  },
+  {
+   "ts": "2026-12-02T10:47:16.413225+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=484"
+  },
+  {
+   "ts": "2026-12-02T10:47:16.447602+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=26"
+  },
+  {
+   "ts": "2026-12-02T10:47:21.314365+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:47:28.912460+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:47:30.031658+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:47:33.229392+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:47:38.792114+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:47:44.759120+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T10:47:55.066608+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:47:57.244057+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:48:01.821776+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:48:01.910859+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:48:08.492524+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:48:11.395399+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:48:25.374150+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=177"
+  },
+  {
+   "ts": "2026-12-02T10:48:26.017356+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:48:33.901326+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T10:48:57.948122+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T10:49:02.419542+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:49:08.625785+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:49:12.886229+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:49:13.438641+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:49:13.926857+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:49:27.446555+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:49:29.781843+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:49:31.207378+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:49:40.674327+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:49:54.872670+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:49:59.493513+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:50:10.904713+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:50:15.863807+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:50:16.005613+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:50:18.459248+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:50:20.170567+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T10:50:23.232696+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=439"
+  },
+  {
+   "ts": "2026-12-02T10:50:29.827630+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:50:31.943686+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:50:36.036880+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:50:45.725193+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:50:46.934887+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=70"
+  },
+  {
+   "ts": "2026-12-02T10:50:54.423401+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:51:01.305257+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:51:05.602577+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:51:10.377448+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:51:13.526258+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:51:25.618696+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:51:30.353571+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:51:38.783344+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:51:41.818786+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:51:42.787523+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:51:50.665809+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:51:57.670962+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:52:01.260764+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:52:05.420538+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:52:08.259226+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:52:09.682108+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:52:12.042113+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:52:18.433274+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T10:52:25.456253+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:52:28.084244+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:52:32.364604+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:52:38.734873+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:52:42.900029+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:52:43.294266+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=16"
+  },
+  {
+   "ts": "2026-12-02T10:52:56.535364+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:52:57.179387+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:53:09.835858+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:53:14.659008+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=269"
+  },
+  {
+   "ts": "2026-12-02T10:53:24.387776+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:53:33.454067+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:53:33.809036+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:53:37.205642+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=152"
+  },
+  {
+   "ts": "2026-12-02T10:53:44.618608+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:53:50.801205+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=230"
+  },
+  {
+   "ts": "2026-12-02T10:53:50.908131+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=159"
+  },
+  {
+   "ts": "2026-12-02T10:54:00.462905+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:54:03.934780+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:54:12.291494+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:54:13.033071+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:54:18.311356+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:54:33.670728+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:54:34.223285+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:54:34.819781+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:54:37.085644+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:54:38.688834+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:54:40.681736+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=36"
+  },
+  {
+   "ts": "2026-12-02T10:54:47.438301+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:54:57.309474+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:54:59.654704+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:55:14.557484+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:55:17.618153+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:55:24.653784+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:55:27.632429+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:55:35.958667+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=72"
+  },
+  {
+   "ts": "2026-12-02T10:55:36.547103+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:55:37.074125+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:55:37.403309+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:55:37.433542+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:55:40.684323+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=298"
+  },
+  {
+   "ts": "2026-12-02T10:55:45.083361+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=154"
+  },
+  {
+   "ts": "2026-12-02T10:55:46.453802+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=114"
+  },
+  {
+   "ts": "2026-12-02T10:55:53.016278+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:55:53.276626+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:55:55.009935+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:55:57.286651+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:56:06.575838+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:56:08.063590+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:56:14.309468+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:56:18.632971+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:56:19.287504+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=52"
+  },
+  {
+   "ts": "2026-12-02T10:56:20.569977+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:56:41.478572+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:56:46.686450+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:56:47.274007+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:56:48.172220+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:56:55.226811+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:57:06.391254+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:57:10.994808+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:57:13.937542+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:57:13.980170+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=176"
+  },
+  {
+   "ts": "2026-12-02T10:57:18.267900+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:57:21.586392+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:57:32.622047+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:57:44.260091+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:57:45.017483+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=171"
+  },
+  {
+   "ts": "2026-12-02T10:57:45.236388+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T10:57:50.390944+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=247"
+  },
+  {
+   "ts": "2026-12-02T10:57:51.009435+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:57:54.723801+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:58:11.084292+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:58:13.053319+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:58:17.283142+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=340"
+  },
+  {
+   "ts": "2026-12-02T10:58:20.535674+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:58:24.623968+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:58:25.109142+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T10:58:28.968962+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:58:47.362891+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T10:58:48.952765+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T10:58:59.500065+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "java.io.IOException: No space left on device at FileOutputStream.writeBytes"
+  },
+  {
+   "ts": "2026-12-02T10:59:13.545891+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:59:14.666114+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:59:16.487257+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T10:59:21.502731+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=104"
+  },
+  {
+   "ts": "2026-12-02T10:59:22.507975+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T10:59:26.010875+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T10:59:53.353402+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T10:59:59.822384+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: NullPointerException at PaymentClient.authorize(PaymentClient.java:88)"
+  },
+  {
+   "ts": "2026-12-02T11:00:00+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-02T11:00:00+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    39.46,
+    43.18,
+    41.17,
+    40.29,
+    36.25,
+    33.72,
+    41.42,
+    46.13,
+    40.14,
+    32.82,
+    41.52,
+    32.01
+   ],
+   "idle_in_transaction": [
+    1.51,
+    2.35,
+    2.88,
+    2.25,
+    2.26,
+    2.75,
+    2.79,
+    2.47,
+    1.46,
+    1.06,
+    2.26,
+    2.93
+   ],
+   "db_cpu_pct": [
+    30.62,
+    32.56,
+    34.66,
+    26.74,
+    28.55,
+    33.43,
+    33.14,
+    31.57,
+    31.1,
+    25.95,
+    32.3,
+    34.67
+   ],
+   "tps": [
+    864.65,
+    935.01,
+    852.26,
+    889.93,
+    870.5,
+    924.75,
+    859.62,
+    951.03,
+    948.53,
+    906.41,
+    885.19,
+    965.16
+   ],
+   "avg_query_ms": [
+    7.29,
+    5.19,
+    6.8,
+    6.71,
+    7.06,
+    5.38,
+    5.53,
+    7.38,
+    5.52,
+    6.87,
+    7.1,
+    5.84
+   ],
+   "replication_lag_s": [
+    0.19,
+    0.27,
+    0.48,
+    0.47,
+    0.43,
+    0.22,
+    0.48,
+    0.15,
+    0.28,
+    0.25,
+    0.21,
+    0.26
+   ],
+   "lock_wait_count": [
+    0.0,
+    0.17,
+    0.04,
+    0.0,
+    0.0,
+    0.09,
+    0.0,
+    0.28,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "active_queries": [],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    30.02,
+    29.88,
+    31.41,
+    30.76,
+    33.63,
+    29.33,
+    38.68,
+    42.45,
+    28.18,
+    40.09,
+    38.89,
+    34.58
+   ],
+   "mem_pct": [
+    54.21,
+    57.85,
+    55.73,
+    51.74,
+    53.17,
+    53.57,
+    55.31,
+    51.89,
+    57.76,
+    52.55,
+    57.43,
+    51.08
+   ],
+   "disk_pct": [
+    81.83,
+    83.61,
+    84.84,
+    86.71,
+    88.09,
+    90.21,
+    91.46,
+    93.57,
+    94.87,
+    100.0,
+    100.0,
+    100.0
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    134.27,
+    117.5,
+    175.93,
+    139.17,
+    67.4,
+    145.23,
+    88.55,
+    111.57,
+    93.98,
+    970.9,
+    886.56,
+    844.42
+   ],
+   "error_rate_pct": [
+    0.0,
+    1.16,
+    0.0,
+    3.0,
+    0.62,
+    2.27,
+    3.0,
+    1.34,
+    0.0,
+    27.64,
+    27.01,
+    32.48
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    33.53,
+    29.04,
+    36.03,
+    32.19,
+    41.79,
+    37.14,
+    27.79,
+    35.43,
+    40.81,
+    36.17,
+    38.49,
+    38.61
+   ],
+   "mem_pct": [
+    56.32,
+    51.74,
+    58.84,
+    54.95,
+    53.59,
+    55.63,
+    52.55,
+    52.79,
+    52.78,
+    56.35,
+    57.42,
+    56.94
+   ],
+   "disk_pct": [
+    47.39,
+    48.75,
+    48.77,
+    48.79,
+    47.08,
+    47.87,
+    48.97,
+    48.92,
+    47.04,
+    47.9,
+    48.01,
+    47.71
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    110.97,
+    108.59,
+    103.96,
+    121.26,
+    123.21,
+    108.16,
+    122.81,
+    139.32,
+    122.15,
+    127.83,
+    129.43,
+    111.08
+   ],
+   "error_rate_pct": [
+    0.34,
+    0.12,
+    0.16,
+    0.34,
+    0.08,
+    0.25,
+    0.16,
+    0.15,
+    0.3,
+    0.06,
+    0.21,
+    0.17
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    37.04,
+    32.15,
+    33.77,
+    39.71,
+    33.5,
+    39.97,
+    34.36,
+    40.57,
+    35.64,
+    38.16,
+    32.21,
+    37.37
+   ],
+   "mem_pct": [
+    56.21,
+    54.59,
+    58.34,
+    54.48,
+    58.2,
+    53.29,
+    51.76,
+    52.56,
+    51.7,
+    56.18,
+    56.99,
+    56.69
+   ],
+   "disk_pct": [
+    47.32,
+    48.79,
+    48.99,
+    47.31,
+    48.92,
+    48.02,
+    47.08,
+    47.41,
+    48.05,
+    47.86,
+    48.68,
+    47.47
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    132.33,
+    105.81,
+    137.64,
+    126.37,
+    111.9,
+    100.67,
+    101.83,
+    135.77,
+    116.94,
+    102.18,
+    123.14,
+    123.76
+   ],
+   "error_rate_pct": [
+    0.1,
+    0.06,
+    0.07,
+    0.19,
+    0.14,
+    0.24,
+    0.27,
+    0.17,
+    0.34,
+    0.25,
+    0.07,
+    0.13
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    40.54,
+    29.62,
+    40.53,
+    30.95,
+    37.15,
+    29.57,
+    31.72,
+    32.13,
+    31.41,
+    38.34,
+    32.66,
+    33.6
+   ],
+   "mem_pct": [
+    56.94,
+    52.97,
+    51.28,
+    57.3,
+    52.58,
+    51.4,
+    54.93,
+    51.85,
+    57.2,
+    52.09,
+    51.35,
+    54.06
+   ],
+   "disk_pct": [
+    47.75,
+    47.35,
+    48.79,
+    47.41,
+    47.53,
+    47.72,
+    48.47,
+    48.34,
+    48.55,
+    47.96,
+    48.8,
+    48.91
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    114.69,
+    100.53,
+    118.32,
+    109.06,
+    118.11,
+    105.24,
+    107.82,
+    102.85,
+    131.92,
+    121.06,
+    111.64,
+    114.89
+   ],
+   "error_rate_pct": [
+    0.14,
+    0.19,
+    0.08,
+    0.14,
+    0.18,
+    0.11,
+    0.2,
+    0.22,
+    0.12,
+    0.13,
+    0.22,
+    0.25
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    28.59,
+    34.83,
+    40.62,
+    38.05,
+    28.7,
+    33.15,
+    36.71,
+    34.78,
+    40.73,
+    32.09,
+    30.52,
+    28.69
+   ],
+   "mem_pct": [
+    54.42,
+    52.02,
+    55.41,
+    55.26,
+    52.01,
+    58.66,
+    54.7,
+    54.74,
+    51.11,
+    55.59,
+    54.85,
+    55.44
+   ],
+   "disk_pct": [
+    47.06,
+    47.97,
+    47.39,
+    47.98,
+    47.33,
+    47.58,
+    47.93,
+    48.78,
+    47.73,
+    47.95,
+    48.6,
+    47.25
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    113.25,
+    126.78,
+    116.71,
+    119.44,
+    114.78,
+    104.69,
+    113.8,
+    104.71,
+    106.63,
+    108.66,
+    108.22,
+    117.15
+   ],
+   "error_rate_pct": [
+    0.34,
+    0.07,
+    0.29,
+    0.14,
+    0.27,
+    0.24,
+    0.22,
+    0.16,
+    0.31,
+    0.26,
+    0.11,
+    0.17
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    30.95,
+    41.31,
+    29.26,
+    31.01,
+    33.22,
+    35.06,
+    41.45,
+    31.69,
+    32.75,
+    38.58,
+    35.14,
+    29.75
+   ],
+   "mem_pct": [
+    51.06,
+    55.68,
+    57.89,
+    58.15,
+    53.49,
+    57.76,
+    51.67,
+    55.57,
+    58.38,
+    58.66,
+    52.98,
+    54.23
+   ],
+   "disk_pct": [
+    47.14,
+    48.4,
+    48.95,
+    48.2,
+    47.66,
+    47.36,
+    47.76,
+    47.77,
+    48.06,
+    47.86,
+    48.14,
+    48.21
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    109.7,
+    118.18,
+    118.05,
+    128.78,
+    101.59,
+    109.66,
+    113.0,
+    112.51,
+    118.04,
+    129.57,
+    112.56,
+    132.41
+   ],
+   "error_rate_pct": [
+    0.06,
+    0.16,
+    0.29,
+    0.1,
+    0.32,
+    0.14,
+    0.24,
+    0.09,
+    0.3,
+    0.12,
+    0.17,
+    0.29
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    31.29,
+    35.0,
+    41.02,
+    37.92,
+    31.39,
+    41.4,
+    34.59,
+    41.87,
+    31.1,
+    33.9,
+    40.32,
+    42.55
+   ],
+   "mem_pct": [
+    52.12,
+    55.76,
+    54.33,
+    53.63,
+    58.7,
+    57.65,
+    57.05,
+    57.39,
+    51.32,
+    56.67,
+    56.45,
+    52.77
+   ],
+   "disk_pct": [
+    47.59,
+    47.94,
+    48.07,
+    48.27,
+    48.34,
+    47.44,
+    47.36,
+    47.64,
+    48.28,
+    47.51,
+    48.29,
+    48.29
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    107.04,
+    132.75,
+    119.86,
+    139.37,
+    126.55,
+    102.0,
+    112.93,
+    132.21,
+    106.31,
+    103.05,
+    138.78,
+    110.0
+   ],
+   "error_rate_pct": [
+    0.14,
+    0.34,
+    0.09,
+    0.34,
+    0.07,
+    0.31,
+    0.07,
+    0.3,
+    0.26,
+    0.12,
+    0.1,
+    0.15
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "search-api",
+   "version": "v1.17.5",
+   "deployed_at": "2026-12-01T23:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  },
+  {
+   "service": "checkout-api",
+   "version": "v4.2.5",
+   "deployed_at": "2026-12-02T10:33:00+00:00",
+   "author": "dev-team",
+   "change_summary": "Migrate payment provider client to new SDK; config key renamed"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-04T11:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2027-04-01T11:00:00+00:00"
+  }
+ ],
+ "faults": [
+  {
+   "id": "bad_deployment",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ]
+  },
+  {
+   "id": "disk_full",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "cleanup_disk",
+     "service": "checkout-api"
+    }
+   ]
+  }
+ ],
+ "action_failures": [],
+ "ground_truth": {
+  "root_cause_category": "bad_deployment",
+  "culprit_service": "checkout-api",
+  "accepted_categories": [
+   "bad_deployment",
+   "disk_full"
+  ],
+  "root_cause": "Two faults: Deployment v4.2.5 of checkout-api introduced a defect (NullPointerException at PaymentClient.authorize(PaymentClient.java:88)). AND Verbose request logging filled the checkout-api host disk to 100%.",
+  "expected_tools": [
+   "get_recent_deployments",
+   "get_host_metrics",
+   "search_logs"
+  ],
+  "culprit_aliases": [
+   "checkout-api"
+  ],
+  "expected_outcome": "resolve",
+  "fix_actions": [
+   {
+    "action": "rollback_deployment",
+    "service": "checkout-api"
+   },
+   {
+    "action": "cleanup_disk",
+    "service": "checkout-api"
+   }
+  ],
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ],
+   [
+    {
+     "action": "cleanup_disk",
+     "service": "checkout-api"
+    }
+   ]
+  ]
+ }
+}

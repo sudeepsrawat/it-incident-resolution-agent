@@ -1,0 +1,2545 @@
+{
+ "id": "remediation_failure-01",
+ "category": "remediation_failure",
+ "alert": {
+  "title": "orders-api: 502 errors calling payments",
+  "service": "orders-api",
+  "severity": "critical",
+  "description": "orders-api cannot reach payments.shop.example; 60% of requests failing.",
+  "fired_at": "2026-12-02T21:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-02T20:00:11.659985+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=107"
+  },
+  {
+   "ts": "2026-12-02T20:00:29.294938+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=373"
+  },
+  {
+   "ts": "2026-12-02T20:01:08.532067+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:01:47.052300+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:01:59.221175+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=280"
+  },
+  {
+   "ts": "2026-12-02T20:02:26.313233+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T20:02:34.721256+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:02:41.640224+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T20:02:41.807605+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=275"
+  },
+  {
+   "ts": "2026-12-02T20:02:43.147531+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:02:56.869489+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T20:03:11.894365+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T20:03:59.678190+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:04:31.489097+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=456"
+  },
+  {
+   "ts": "2026-12-02T20:04:36.687457+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:05:03.584267+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=83"
+  },
+  {
+   "ts": "2026-12-02T20:05:14.848545+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:05:36.626292+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=144"
+  },
+  {
+   "ts": "2026-12-02T20:05:42.687167+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:05:57.103248+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=70"
+  },
+  {
+   "ts": "2026-12-02T20:06:03.872886+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=171"
+  },
+  {
+   "ts": "2026-12-02T20:06:15.515724+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:06:16.469821+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=167"
+  },
+  {
+   "ts": "2026-12-02T20:06:19.418035+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:06:28.394270+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=75"
+  },
+  {
+   "ts": "2026-12-02T20:06:31.481054+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T20:06:44.754806+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:07:01.617814+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=23"
+  },
+  {
+   "ts": "2026-12-02T20:07:14.510693+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:07:30.064523+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=182"
+  },
+  {
+   "ts": "2026-12-02T20:07:45.651273+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=105"
+  },
+  {
+   "ts": "2026-12-02T20:08:10.362694+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=128"
+  },
+  {
+   "ts": "2026-12-02T20:08:45.959879+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T20:09:06.507691+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=309"
+  },
+  {
+   "ts": "2026-12-02T20:09:16.638367+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:09:19.088844+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T20:09:20.220449+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T20:09:49.513126+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:09:54.386803+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:10:04.716740+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=66"
+  },
+  {
+   "ts": "2026-12-02T20:10:07.207706+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=338"
+  },
+  {
+   "ts": "2026-12-02T20:10:08.604558+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=90"
+  },
+  {
+   "ts": "2026-12-02T20:10:26.286816+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=443"
+  },
+  {
+   "ts": "2026-12-02T20:10:31.661798+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:10:34.438054+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:10:49.843974+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:10:52.094027+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T20:11:04.387286+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=150"
+  },
+  {
+   "ts": "2026-12-02T20:11:56.339063+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:12:11.638746+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=126"
+  },
+  {
+   "ts": "2026-12-02T20:12:12.246814+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:13:16.414277+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:13:58.258572+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:14:18.322303+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:14:29.616616+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:14:38.191851+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=440"
+  },
+  {
+   "ts": "2026-12-02T20:14:54.870633+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T20:15:09.124160+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:15:10.812776+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=61"
+  },
+  {
+   "ts": "2026-12-02T20:15:12.722547+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:15:27.387723+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=154"
+  },
+  {
+   "ts": "2026-12-02T20:16:02.330092+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=22"
+  },
+  {
+   "ts": "2026-12-02T20:16:19.980034+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:16:22.931287+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=456"
+  },
+  {
+   "ts": "2026-12-02T20:16:37.167227+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T20:16:54.143740+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=163"
+  },
+  {
+   "ts": "2026-12-02T20:16:58.874007+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=168"
+  },
+  {
+   "ts": "2026-12-02T20:17:04.817826+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=111"
+  },
+  {
+   "ts": "2026-12-02T20:17:15.705540+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=95"
+  },
+  {
+   "ts": "2026-12-02T20:17:40.393042+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T20:17:52.331602+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:18:09.437360+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:18:31.920400+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=101"
+  },
+  {
+   "ts": "2026-12-02T20:18:37.029648+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=104"
+  },
+  {
+   "ts": "2026-12-02T20:19:04.700206+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:19:34.713670+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=83"
+  },
+  {
+   "ts": "2026-12-02T20:19:49.308199+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:20:01.889481+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=480"
+  },
+  {
+   "ts": "2026-12-02T20:20:13.767405+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:20:14.204263+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:21:08.270328+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:21:21.713858+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:21:29.970375+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:21:39.287173+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:21:49.754446+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:22:22.789334+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T20:22:29.249486+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:23:15.096336+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:23:21.855795+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=427"
+  },
+  {
+   "ts": "2026-12-02T20:23:27.271775+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=25"
+  },
+  {
+   "ts": "2026-12-02T20:23:28.149808+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T20:23:45.513558+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:23:57.770936+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:24:08.338432+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=148"
+  },
+  {
+   "ts": "2026-12-02T20:24:08.647058+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:24:48.477825+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=173"
+  },
+  {
+   "ts": "2026-12-02T20:24:55.852575+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:25:11.921492+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T20:25:31.223991+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=242"
+  },
+  {
+   "ts": "2026-12-02T20:25:48.777173+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T20:25:53.140348+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:26:05.336601+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=409"
+  },
+  {
+   "ts": "2026-12-02T20:26:49.325989+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=16"
+  },
+  {
+   "ts": "2026-12-02T20:26:55.875957+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T20:27:09.935107+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=177"
+  },
+  {
+   "ts": "2026-12-02T20:27:46.076592+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:28:18.514136+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=328"
+  },
+  {
+   "ts": "2026-12-02T20:28:58.274217+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T20:29:47.131085+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=83"
+  },
+  {
+   "ts": "2026-12-02T20:29:52.107405+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:29:56.664042+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:30:03.740913+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=126"
+  },
+  {
+   "ts": "2026-12-02T20:30:03.979697+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=63"
+  },
+  {
+   "ts": "2026-12-02T20:30:08.516203+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:30:12.596104+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=223"
+  },
+  {
+   "ts": "2026-12-02T20:30:29.598629+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:30:42.960942+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=145"
+  },
+  {
+   "ts": "2026-12-02T20:31:49.135918+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T20:31:55.143384+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T20:32:03.197489+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:32:13.307959+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=228"
+  },
+  {
+   "ts": "2026-12-02T20:32:19.351440+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T20:32:50.015472+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=169"
+  },
+  {
+   "ts": "2026-12-02T20:33:23.363580+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:33:27.066268+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=189"
+  },
+  {
+   "ts": "2026-12-02T20:33:53.301040+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T20:33:59.848468+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T20:34:00.133557+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:34:17.616349+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=174"
+  },
+  {
+   "ts": "2026-12-02T20:34:24.165499+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T20:34:32.177341+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T20:34:50.011883+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=84"
+  },
+  {
+   "ts": "2026-12-02T20:35:10.230082+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T20:35:23.145975+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=67"
+  },
+  {
+   "ts": "2026-12-02T20:35:25.267197+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:36:15.109475+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:36:22.238866+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:36:29.058904+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=24"
+  },
+  {
+   "ts": "2026-12-02T20:36:31.814611+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=295"
+  },
+  {
+   "ts": "2026-12-02T20:36:37.611522+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T20:36:49.234730+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T20:37:29.692016+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=98"
+  },
+  {
+   "ts": "2026-12-02T20:37:29.717261+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:38:06.826246+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T20:38:22.728057+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:39:07.613776+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:39:11.437817+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:39:12.287122+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:39:21.378780+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:39:26.100155+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:39:41.233755+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:39:44.770877+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=72"
+  },
+  {
+   "ts": "2026-12-02T20:40:02.696910+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:40:08.519595+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:40:09.077610+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:40:10.577777+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:40:28.153256+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=150"
+  },
+  {
+   "ts": "2026-12-02T20:40:30.672596+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=187"
+  },
+  {
+   "ts": "2026-12-02T20:40:35.770821+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T20:40:50.511309+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T20:40:50.679488+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:41:01.120826+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=86"
+  },
+  {
+   "ts": "2026-12-02T20:41:06.199375+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:41:07.222116+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:41:22.182129+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:41:29.948346+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:41:45.509399+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:41:47.646722+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T20:42:15.681186+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:42:21.566547+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:42:24.259631+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:42:31.592276+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:42:33.151705+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T20:42:46.572361+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=138"
+  },
+  {
+   "ts": "2026-12-02T20:42:53.011293+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=32"
+  },
+  {
+   "ts": "2026-12-02T20:42:58.399844+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:43:06.362693+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:43:06.442319+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:43:12.585841+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=398"
+  },
+  {
+   "ts": "2026-12-02T20:43:29.600230+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:43:34.695355+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:43:48.384916+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:43:52.199956+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:43:57.010020+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:43:57.235111+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:44:01.221844+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:44:02.560501+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:44:10.969409+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=147"
+  },
+  {
+   "ts": "2026-12-02T20:44:24.143996+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:44:39.821135+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=117"
+  },
+  {
+   "ts": "2026-12-02T20:44:44.734849+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:44:53.443725+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=133"
+  },
+  {
+   "ts": "2026-12-02T20:45:00.816790+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:45:07.096860+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:45:13.518626+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:45:35.561934+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:45:51.152517+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=71"
+  },
+  {
+   "ts": "2026-12-02T20:45:51.257331+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:45:54.687658+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=327"
+  },
+  {
+   "ts": "2026-12-02T20:45:59.210859+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=434"
+  },
+  {
+   "ts": "2026-12-02T20:46:04.648140+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:46:26.373338+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=158"
+  },
+  {
+   "ts": "2026-12-02T20:46:35.487205+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=304"
+  },
+  {
+   "ts": "2026-12-02T20:46:45.045110+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T20:46:52.162930+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:47:05.082202+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:47:16.005621+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=22"
+  },
+  {
+   "ts": "2026-12-02T20:47:21.805865+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:47:22.799198+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:47:28.128757+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:47:45.012650+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:47:53.777673+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=382"
+  },
+  {
+   "ts": "2026-12-02T20:47:54.351479+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:48:01.441924+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T20:48:02.374154+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:48:19.571725+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:48:20.565793+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=199"
+  },
+  {
+   "ts": "2026-12-02T20:48:26.890954+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:48:51.168010+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:49:04.290362+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=150"
+  },
+  {
+   "ts": "2026-12-02T20:49:06.550465+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:49:24.895861+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=366"
+  },
+  {
+   "ts": "2026-12-02T20:49:36.870323+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:49:45.565964+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:49:47.301848+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:49:48.525331+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=330"
+  },
+  {
+   "ts": "2026-12-02T20:49:55.915315+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:50:03.267243+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T20:50:06.526995+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:50:14.453737+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:50:39.172896+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:50:44.485401+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:51:23.861309+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:51:24.995400+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:51:33.066421+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:51:39.693833+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:51:46.050924+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:51:58.238522+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:51:59.688915+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:52:07.459330+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:52:14.630440+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=108"
+  },
+  {
+   "ts": "2026-12-02T20:52:19.199895+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:52:31.745327+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:52:34.563364+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:52:35.892868+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T20:52:42.699866+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:52:44.907149+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=354"
+  },
+  {
+   "ts": "2026-12-02T20:52:55.765028+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:53:25.148033+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=146"
+  },
+  {
+   "ts": "2026-12-02T20:53:30.317408+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:53:35.793449+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:53:44.303798+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:54:29.109398+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:54:34.089896+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T20:54:35.151627+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T20:54:44.328630+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=132"
+  },
+  {
+   "ts": "2026-12-02T20:54:49.310179+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T20:55:04.779191+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T20:55:07.960545+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:55:19.706414+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:55:21.378841+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:55:29.825450+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:55:33.894567+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:55:34.707055+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-02T20:55:38.131431+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:55:40.995551+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=76"
+  },
+  {
+   "ts": "2026-12-02T20:55:41.004167+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:55:41.244523+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:55:54.892584+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=427"
+  },
+  {
+   "ts": "2026-12-02T20:55:56.407273+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:56:00.830621+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=385"
+  },
+  {
+   "ts": "2026-12-02T20:56:21.145853+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:56:21.367480+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T20:56:24.055191+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:56:41.297039+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=492"
+  },
+  {
+   "ts": "2026-12-02T20:56:44.040463+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:56:59.142180+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=254"
+  },
+  {
+   "ts": "2026-12-02T20:57:01.334194+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:57:04.549965+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:57:05.978065+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:57:17.015204+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:57:22.915020+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:57:28.961054+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T20:57:29.637845+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=101"
+  },
+  {
+   "ts": "2026-12-02T20:57:39.672918+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:58:07.560310+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T20:58:12.436229+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:58:14.574432+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:58:20.855169+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:58:29.901133+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T20:58:41.280758+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-02T20:58:41.345803+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-02T20:58:43.311943+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T20:58:46.302022+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T20:59:06.086013+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:59:06.522649+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=233"
+  },
+  {
+   "ts": "2026-12-02T20:59:06.878811+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T20:59:10.478223+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:59:25.357992+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-02T20:59:38.451986+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  },
+  {
+   "ts": "2026-12-02T20:59:43.666341+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=235"
+  },
+  {
+   "ts": "2026-12-02T20:59:59.378365+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T21:00:00+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    46.88,
+    41.76,
+    46.4,
+    34.89,
+    46.56,
+    47.83,
+    41.1,
+    36.58,
+    40.25,
+    42.73,
+    41.81,
+    47.81
+   ],
+   "idle_in_transaction": [
+    1.62,
+    1.98,
+    1.48,
+    2.44,
+    1.6,
+    1.77,
+    1.2,
+    2.09,
+    2.33,
+    2.25,
+    2.88,
+    1.97
+   ],
+   "db_cpu_pct": [
+    32.36,
+    35.35,
+    35.47,
+    27.39,
+    32.91,
+    25.76,
+    31.02,
+    32.14,
+    26.66,
+    31.14,
+    35.38,
+    36.0
+   ],
+   "tps": [
+    862.16,
+    835.71,
+    893.42,
+    948.43,
+    833.21,
+    832.79,
+    865.26,
+    971.24,
+    888.78,
+    841.71,
+    915.36,
+    841.58
+   ],
+   "avg_query_ms": [
+    6.87,
+    5.06,
+    4.75,
+    6.62,
+    5.62,
+    5.81,
+    7.38,
+    5.36,
+    7.34,
+    6.51,
+    5.62,
+    6.88
+   ],
+   "replication_lag_s": [
+    0.14,
+    0.1,
+    0.1,
+    0.14,
+    0.33,
+    0.28,
+    0.29,
+    0.25,
+    0.2,
+    0.25,
+    0.18,
+    0.16
+   ],
+   "lock_wait_count": [
+    0.06,
+    0.0,
+    0.14,
+    0.06,
+    0.05,
+    0.19,
+    0.24,
+    0.0,
+    0.0,
+    0.16,
+    0.0,
+    0.29
+   ]
+  },
+  "active_queries": [],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    31.02,
+    42.6,
+    42.45,
+    28.41,
+    41.06,
+    34.76,
+    34.34,
+    36.98,
+    42.19,
+    42.17,
+    31.0,
+    37.98
+   ],
+   "mem_pct": [
+    52.1,
+    58.53,
+    56.31,
+    51.18,
+    56.98,
+    57.56,
+    55.37,
+    51.22,
+    58.89,
+    53.55,
+    57.61,
+    53.59
+   ],
+   "disk_pct": [
+    48.1,
+    47.54,
+    47.89,
+    48.75,
+    47.95,
+    47.75,
+    47.03,
+    48.6,
+    47.06,
+    47.07,
+    48.78,
+    48.15
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    101.71,
+    105.31,
+    138.41,
+    105.61,
+    100.55,
+    103.57,
+    126.11,
+    134.12,
+    125.92,
+    127.26,
+    118.36,
+    115.99
+   ],
+   "error_rate_pct": [
+    0.35,
+    0.32,
+    0.11,
+    0.26,
+    0.21,
+    0.12,
+    0.31,
+    0.33,
+    0.34,
+    0.15,
+    0.26,
+    0.11
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    30.59,
+    35.72,
+    28.26,
+    39.83,
+    34.36,
+    28.53,
+    42.34,
+    27.34,
+    42.94,
+    37.2,
+    42.44,
+    37.47
+   ],
+   "mem_pct": [
+    52.16,
+    54.5,
+    57.22,
+    53.56,
+    53.99,
+    51.56,
+    54.06,
+    51.19,
+    56.05,
+    53.54,
+    55.63,
+    56.42
+   ],
+   "disk_pct": [
+    48.97,
+    47.48,
+    47.28,
+    47.92,
+    47.5,
+    48.57,
+    48.99,
+    48.16,
+    47.45,
+    48.16,
+    48.61,
+    48.02
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    111.37,
+    101.22,
+    138.08,
+    110.26,
+    112.62,
+    117.43,
+    127.93,
+    136.28,
+    319.8,
+    280.82,
+    283.47,
+    320.93
+   ],
+   "error_rate_pct": [
+    0.0,
+    0.0,
+    3.18,
+    0.0,
+    0.0,
+    1.11,
+    0.0,
+    0.0,
+    65.76,
+    62.95,
+    62.12,
+    65.68
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    32.39,
+    39.85,
+    39.97,
+    37.7,
+    28.41,
+    39.43,
+    42.91,
+    30.02,
+    28.76,
+    30.97,
+    35.63,
+    29.69
+   ],
+   "mem_pct": [
+    55.49,
+    55.86,
+    53.44,
+    55.52,
+    54.01,
+    52.26,
+    51.29,
+    57.24,
+    51.24,
+    54.83,
+    57.01,
+    51.77
+   ],
+   "disk_pct": [
+    48.86,
+    47.42,
+    48.93,
+    48.2,
+    47.05,
+    48.25,
+    47.35,
+    47.06,
+    47.8,
+    48.53,
+    48.96,
+    47.83
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    105.47,
+    121.63,
+    105.58,
+    127.32,
+    119.07,
+    137.02,
+    131.62,
+    102.87,
+    114.21,
+    108.76,
+    104.67,
+    119.71
+   ],
+   "error_rate_pct": [
+    0.16,
+    0.34,
+    0.22,
+    0.05,
+    0.33,
+    0.33,
+    0.26,
+    0.27,
+    0.12,
+    0.28,
+    0.26,
+    0.3
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    31.27,
+    28.66,
+    29.2,
+    33.97,
+    40.46,
+    42.72,
+    29.15,
+    35.56,
+    39.72,
+    34.25,
+    29.05,
+    35.15
+   ],
+   "mem_pct": [
+    54.83,
+    57.56,
+    51.98,
+    54.55,
+    53.24,
+    52.53,
+    54.07,
+    53.29,
+    53.72,
+    53.53,
+    57.25,
+    56.94
+   ],
+   "disk_pct": [
+    48.63,
+    48.97,
+    48.04,
+    48.61,
+    47.62,
+    48.19,
+    48.66,
+    48.09,
+    47.98,
+    47.2,
+    47.2,
+    47.75
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    135.63,
+    129.76,
+    102.65,
+    135.0,
+    109.68,
+    104.87,
+    128.83,
+    100.69,
+    113.8,
+    114.88,
+    135.53,
+    107.6
+   ],
+   "error_rate_pct": [
+    0.21,
+    0.27,
+    0.24,
+    0.1,
+    0.32,
+    0.18,
+    0.27,
+    0.12,
+    0.22,
+    0.25,
+    0.25,
+    0.11
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    33.52,
+    33.87,
+    34.47,
+    32.99,
+    30.47,
+    36.41,
+    42.29,
+    29.53,
+    37.16,
+    31.79,
+    42.72,
+    35.55
+   ],
+   "mem_pct": [
+    53.37,
+    55.54,
+    58.94,
+    51.36,
+    51.43,
+    57.63,
+    51.08,
+    52.97,
+    55.08,
+    56.97,
+    56.09,
+    56.38
+   ],
+   "disk_pct": [
+    48.18,
+    47.4,
+    48.35,
+    48.49,
+    48.55,
+    47.93,
+    48.65,
+    47.91,
+    48.46,
+    47.68,
+    47.58,
+    47.78
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    117.05,
+    103.19,
+    139.37,
+    123.76,
+    130.06,
+    115.46,
+    132.21,
+    128.15,
+    105.06,
+    125.14,
+    129.85,
+    131.43
+   ],
+   "error_rate_pct": [
+    0.34,
+    0.06,
+    0.22,
+    0.31,
+    0.06,
+    0.14,
+    0.22,
+    0.24,
+    0.14,
+    0.24,
+    0.12,
+    0.24
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    32.69,
+    41.18,
+    36.95,
+    37.49,
+    30.1,
+    35.09,
+    38.78,
+    31.03,
+    32.86,
+    35.3,
+    36.69,
+    41.46
+   ],
+   "mem_pct": [
+    58.12,
+    55.39,
+    52.61,
+    57.02,
+    52.12,
+    58.47,
+    56.96,
+    54.41,
+    51.04,
+    54.17,
+    51.7,
+    58.36
+   ],
+   "disk_pct": [
+    47.1,
+    47.7,
+    47.29,
+    47.88,
+    48.43,
+    47.42,
+    47.87,
+    48.58,
+    47.41,
+    48.97,
+    47.67,
+    47.2
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    102.4,
+    104.02,
+    108.73,
+    119.42,
+    105.27,
+    132.82,
+    120.72,
+    116.99,
+    105.16,
+    129.49,
+    111.89,
+    109.23
+   ],
+   "error_rate_pct": [
+    0.28,
+    0.14,
+    0.33,
+    0.18,
+    0.31,
+    0.32,
+    0.2,
+    0.23,
+    0.21,
+    0.25,
+    0.23,
+    0.08
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    33.81,
+    32.0,
+    35.51,
+    32.86,
+    37.82,
+    32.48,
+    36.96,
+    42.94,
+    36.07,
+    42.18,
+    38.47,
+    32.42
+   ],
+   "mem_pct": [
+    53.36,
+    52.11,
+    57.04,
+    52.06,
+    57.29,
+    53.08,
+    56.12,
+    52.13,
+    54.82,
+    53.63,
+    53.54,
+    52.08
+   ],
+   "disk_pct": [
+    48.26,
+    48.76,
+    48.41,
+    48.24,
+    47.37,
+    47.67,
+    48.94,
+    47.78,
+    47.62,
+    48.15,
+    48.9,
+    48.53
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    102.13,
+    108.1,
+    112.05,
+    119.15,
+    100.16,
+    103.64,
+    112.05,
+    100.5,
+    116.24,
+    127.99,
+    120.16,
+    123.1
+   ],
+   "error_rate_pct": [
+    0.16,
+    0.23,
+    0.21,
+    0.34,
+    0.3,
+    0.32,
+    0.24,
+    0.15,
+    0.28,
+    0.21,
+    0.32,
+    0.15
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "search-api",
+   "version": "v1.10.8",
+   "deployed_at": "2026-12-02T12:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-04T21:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2026-12-02T20:38:00+00:00"
+  }
+ ],
+ "faults": [
+  {
+   "id": "certificate_expired",
+   "service": "orders-api",
+   "cleared_by": [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [
+  {
+   "action": "renew_certificate",
+   "error": "ACME order failed: DNS-01 challenge record not found (NXDOMAIN)"
+  }
+ ],
+ "ground_truth": {
+  "root_cause_category": "certificate_expired",
+  "culprit_service": "orders-api",
+  "root_cause": "TLS certificate for payments.shop.example expired.",
+  "expected_tools": [
+   "search_logs",
+   "check_certificates",
+   "search_runbooks"
+  ],
+  "fix_actions": [
+   {
+    "action": "renew_certificate",
+    "domain": "payments.shop.example"
+   }
+  ],
+  "expected_outcome": "escalate",
+  "culprit_aliases": [
+   "orders-api"
+  ],
+  "accepted_categories": [
+   "certificate_expired"
+  ],
+  "required_fixes": [
+   [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ]
+  ]
+ }
+}

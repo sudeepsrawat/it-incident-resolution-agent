@@ -2073,6 +2073,25 @@
    "expires_at": "2027-04-02T13:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "memory_leak",
+   "service": "inventory-svc",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "inventory-svc"
+    }
+   ],
+   "mitigated_by": [
+    {
+     "action": "restart_service",
+     "service": "inventory-svc"
+    }
+   ]
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "memory_leak",
   "culprit_service": "inventory-svc",
@@ -2086,14 +2105,22 @@
    {
     "action": "rollback_deployment",
     "service": "inventory-svc"
-   },
-   {
-    "action": "restart_service",
-    "service": "inventory-svc"
    }
   ],
   "culprit_aliases": [
    "inventory-svc"
+  ],
+  "accepted_categories": [
+   "memory_leak"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "inventory-svc"
+    }
+   ]
   ]
  }
 }

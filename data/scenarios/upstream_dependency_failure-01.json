@@ -856,7 +856,7 @@
    "ts": "2026-12-02T20:31:33.582940+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:31:33.873205+00:00",
@@ -868,7 +868,7 @@
    "ts": "2026-12-02T20:31:42.808230+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:31:47.040128+00:00",
@@ -892,13 +892,13 @@
    "ts": "2026-12-02T20:33:07.751381+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:33:08.076230+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:33:24.915402+00:00",
@@ -946,7 +946,7 @@
    "ts": "2026-12-02T20:34:12.496355+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:34:13.464976+00:00",
@@ -970,13 +970,13 @@
    "ts": "2026-12-02T20:34:38.475104+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:34:54.033196+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:34:57.165938+00:00",
@@ -1024,7 +1024,7 @@
    "ts": "2026-12-02T20:36:42.179721+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:36:45.949268+00:00",
@@ -1054,7 +1054,7 @@
    "ts": "2026-12-02T20:37:05.124645+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:37:07.415510+00:00",
@@ -1072,7 +1072,7 @@
    "ts": "2026-12-02T20:37:19.145539+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:37:25.697642+00:00",
@@ -1108,19 +1108,19 @@
    "ts": "2026-12-02T20:38:25.202226+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:38:37.453299+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:38:38.912220+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:38:58.866134+00:00",
@@ -1132,7 +1132,7 @@
    "ts": "2026-12-02T20:39:02.986049+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:39:05.691925+00:00",
@@ -1228,7 +1228,7 @@
    "ts": "2026-12-02T20:40:45.717465+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:41:17.741220+00:00",
@@ -1276,7 +1276,7 @@
    "ts": "2026-12-02T20:42:38.512194+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:42:45.192586+00:00",
@@ -1300,7 +1300,7 @@
    "ts": "2026-12-02T20:43:07.275540+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:43:10.004714+00:00",
@@ -1342,7 +1342,7 @@
    "ts": "2026-12-02T20:44:21.828018+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:44:28.918951+00:00",
@@ -1360,13 +1360,13 @@
    "ts": "2026-12-02T20:44:49.450494+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:45:12.676149+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:45:16.479886+00:00",
@@ -1378,7 +1378,7 @@
    "ts": "2026-12-02T20:45:16.661463+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:45:25.276011+00:00",
@@ -1390,7 +1390,7 @@
    "ts": "2026-12-02T20:45:25.959979+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:45:36.699823+00:00",
@@ -1420,7 +1420,7 @@
    "ts": "2026-12-02T20:46:04.117637+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:46:15.327950+00:00",
@@ -1450,13 +1450,13 @@
    "ts": "2026-12-02T20:47:23.149166+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:47:32.095143+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:47:33.180366+00:00",
@@ -1468,13 +1468,13 @@
    "ts": "2026-12-02T20:47:35.354183+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:47:47.376914+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:47:51.669762+00:00",
@@ -1510,13 +1510,13 @@
    "ts": "2026-12-02T20:48:04.626618+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:48:23.707020+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:48:24.445787+00:00",
@@ -1570,7 +1570,7 @@
    "ts": "2026-12-02T20:50:33.503935+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:50:39.117131+00:00",
@@ -1588,7 +1588,7 @@
    "ts": "2026-12-02T20:51:17.947994+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:51:26.892144+00:00",
@@ -1618,13 +1618,13 @@
    "ts": "2026-12-02T20:51:52.340251+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:51:55.039975+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:52:13.041864+00:00",
@@ -1654,13 +1654,13 @@
    "ts": "2026-12-02T20:52:26.387243+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:52:57.242580+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:53:05.493249+00:00",
@@ -1672,7 +1672,7 @@
    "ts": "2026-12-02T20:53:18.278648+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:53:38.940104+00:00",
@@ -1690,7 +1690,7 @@
    "ts": "2026-12-02T20:53:45.511831+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:54:09.953013+00:00",
@@ -1750,7 +1750,7 @@
    "ts": "2026-12-02T20:56:08.525631+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:56:23.983733+00:00",
@@ -1762,7 +1762,7 @@
    "ts": "2026-12-02T20:56:24.963083+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:56:30.069980+00:00",
@@ -1822,7 +1822,7 @@
    "ts": "2026-12-02T20:58:46.498321+00:00",
    "service": "notification-worker",
    "level": "ERROR",
-   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+   "message": "java.net.SocketTimeoutException: Read timed out (upstream=shipping-partner-api)"
   },
   {
    "ts": "2026-12-02T20:58:50.974283+00:00",
@@ -2573,6 +2573,20 @@
    "expires_at": "2027-04-01T21:00:00+00:00"
   }
  ],
+ "faults": [
+  {
+   "id": "upstream_dependency_failure",
+   "service": "notification-worker",
+   "cleared_by": [
+    {
+     "action": "enable_circuit_breaker",
+     "service": "notification-worker"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
  "ground_truth": {
   "root_cause_category": "upstream_dependency_failure",
   "culprit_service": "shipping-partner-api",
@@ -2589,10 +2603,19 @@
    {
     "action": "enable_circuit_breaker",
     "service": "notification-worker"
-   },
-   {
-    "action": "escalate"
    }
+  ],
+  "accepted_categories": [
+   "upstream_dependency_failure"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "enable_circuit_breaker",
+     "service": "notification-worker"
+    }
+   ]
   ]
  }
 }
