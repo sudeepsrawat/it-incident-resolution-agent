@@ -1,0 +1,2418 @@
+{
+ "id": "disk_full-01",
+ "category": "disk_full",
+ "alert": {
+  "title": "orders-api: write failures",
+  "service": "orders-api",
+  "severity": "high",
+  "description": "orders-api returning errors on uploads; host disk usage alert.",
+  "fired_at": "2026-12-02T12:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-02T11:00:42.502260+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=44"
+  },
+  {
+   "ts": "2026-12-02T11:00:43.139126+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=452"
+  },
+  {
+   "ts": "2026-12-02T11:01:00.143704+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=174"
+  },
+  {
+   "ts": "2026-12-02T11:01:24.895229+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:01:39.595733+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:01:55.311021+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T11:02:27.248982+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=72"
+  },
+  {
+   "ts": "2026-12-02T11:02:41.314583+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T11:02:59.856310+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=54"
+  },
+  {
+   "ts": "2026-12-02T11:03:24.872235+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=69"
+  },
+  {
+   "ts": "2026-12-02T11:03:28.744620+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T11:03:44.234140+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=276"
+  },
+  {
+   "ts": "2026-12-02T11:03:56.429039+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:04:45.116724+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=283"
+  },
+  {
+   "ts": "2026-12-02T11:04:55.945502+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=101"
+  },
+  {
+   "ts": "2026-12-02T11:05:00.069796+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:05:40.350853+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=56"
+  },
+  {
+   "ts": "2026-12-02T11:05:46.442839+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:05:47.190379+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T11:05:47.293647+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=134"
+  },
+  {
+   "ts": "2026-12-02T11:05:59.579686+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:06:19.792369+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:06:35.986268+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:06:53.345361+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=217"
+  },
+  {
+   "ts": "2026-12-02T11:07:30.807268+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:07:33.412274+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:07:37.125783+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:08:23.482809+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:09:10.838849+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:09:22.330765+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:09:38.284835+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:09:41.157758+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=291"
+  },
+  {
+   "ts": "2026-12-02T11:09:50.304251+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=160"
+  },
+  {
+   "ts": "2026-12-02T11:10:00+00:00",
+   "service": "orders-api",
+   "level": "DEBUG",
+   "message": "debug logging enabled via feature flag verbose_request_logging=true"
+  },
+  {
+   "ts": "2026-12-02T11:10:54.170410+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:10:58.164068+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T11:11:33.102400+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:12:17.717476+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T11:12:47.636770+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=78"
+  },
+  {
+   "ts": "2026-12-02T11:13:14.082711+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T11:13:27.462415+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:13:28.879937+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T11:13:32.722980+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:13:34.822763+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=42"
+  },
+  {
+   "ts": "2026-12-02T11:13:49.024754+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T11:14:22.800892+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=114"
+  },
+  {
+   "ts": "2026-12-02T11:14:35.919126+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T11:14:45.710238+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=122"
+  },
+  {
+   "ts": "2026-12-02T11:15:12.248359+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=301"
+  },
+  {
+   "ts": "2026-12-02T11:15:15.692381+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=171"
+  },
+  {
+   "ts": "2026-12-02T11:15:26.157114+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:16:08.805186+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=87"
+  },
+  {
+   "ts": "2026-12-02T11:16:28.178192+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:16:54.049508+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:17:03.462311+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:17:10.822907+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:17:33.415889+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:17:34.643388+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:17:40.160511+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=178"
+  },
+  {
+   "ts": "2026-12-02T11:17:59.496641+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:18:06.076435+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T11:18:18.749746+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:18:33.939700+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=178"
+  },
+  {
+   "ts": "2026-12-02T11:18:57.000225+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=37"
+  },
+  {
+   "ts": "2026-12-02T11:20:01.580210+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=39"
+  },
+  {
+   "ts": "2026-12-02T11:20:02.800025+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=64"
+  },
+  {
+   "ts": "2026-12-02T11:20:10.571527+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=91"
+  },
+  {
+   "ts": "2026-12-02T11:20:55.318175+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=180"
+  },
+  {
+   "ts": "2026-12-02T11:20:59.419625+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T11:21:07.489722+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=112"
+  },
+  {
+   "ts": "2026-12-02T11:21:22.200992+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:21:42.294220+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:21:56.724979+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:22:24.880457+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=40"
+  },
+  {
+   "ts": "2026-12-02T11:22:38.574357+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:22:41.586488+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T11:22:49.988006+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=164"
+  },
+  {
+   "ts": "2026-12-02T11:22:56.808720+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T11:23:09.611629+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:23:10.302620+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=251"
+  },
+  {
+   "ts": "2026-12-02T11:23:49.253367+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:23:58.395748+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=397"
+  },
+  {
+   "ts": "2026-12-02T11:24:32.507146+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:24:35.461439+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T11:24:44.412256+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:24:54.131018+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=177"
+  },
+  {
+   "ts": "2026-12-02T11:24:59.554229+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:25:00.708582+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=75"
+  },
+  {
+   "ts": "2026-12-02T11:25:13.529566+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T11:25:17.651328+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:25:23.745806+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T11:25:31.858174+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=83"
+  },
+  {
+   "ts": "2026-12-02T11:25:34.362099+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:25:39.083374+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T11:25:48.886611+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-02T11:25:59.957082+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=213"
+  },
+  {
+   "ts": "2026-12-02T11:26:00.041582+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=114"
+  },
+  {
+   "ts": "2026-12-02T11:26:37.954028+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:27:37.362165+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=178"
+  },
+  {
+   "ts": "2026-12-02T11:28:06.727210+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:28:29.043580+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:28:41.636246+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=215"
+  },
+  {
+   "ts": "2026-12-02T11:28:53.164114+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T11:29:09.688796+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T11:29:50.382439+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T11:29:53.881175+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T11:29:54.120155+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:30:01.692227+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:30:31.312086+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T11:30:31.312566+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=30"
+  },
+  {
+   "ts": "2026-12-02T11:30:34.353156+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:30:36.447427+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=138"
+  },
+  {
+   "ts": "2026-12-02T11:30:47.056079+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=478"
+  },
+  {
+   "ts": "2026-12-02T11:30:57.970293+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=43"
+  },
+  {
+   "ts": "2026-12-02T11:31:42.354892+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=82"
+  },
+  {
+   "ts": "2026-12-02T11:32:03.574252+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:32:17.853532+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=192"
+  },
+  {
+   "ts": "2026-12-02T11:32:20.338148+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=112"
+  },
+  {
+   "ts": "2026-12-02T11:32:44.050810+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T11:32:51.605200+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:32:59.749660+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:33:01.098586+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T11:33:13.260871+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=445"
+  },
+  {
+   "ts": "2026-12-02T11:33:33.852600+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:33:58.419517+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:34:09.927588+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T11:34:39.503991+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=362"
+  },
+  {
+   "ts": "2026-12-02T11:35:40.606096+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=22"
+  },
+  {
+   "ts": "2026-12-02T11:35:52.494438+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=245"
+  },
+  {
+   "ts": "2026-12-02T11:36:00.282225+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:36:24.288927+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:36:51.163859+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:37:09.270802+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-02T11:37:09.319862+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=218"
+  },
+  {
+   "ts": "2026-12-02T11:37:20.288274+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:37:41.361660+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T11:37:51.390449+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T11:37:56.815277+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:38:21.219041+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:38:23.544252+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:38:24.137591+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=64"
+  },
+  {
+   "ts": "2026-12-02T11:38:26.034660+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=43"
+  },
+  {
+   "ts": "2026-12-02T11:38:30.948864+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=266"
+  },
+  {
+   "ts": "2026-12-02T11:38:33.542057+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=115"
+  },
+  {
+   "ts": "2026-12-02T11:38:42.664829+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T11:38:52.147706+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T11:39:09.924118+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:39:26.477796+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:39:41.074918+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:40:13.426972+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=286"
+  },
+  {
+   "ts": "2026-12-02T11:40:20.209542+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=172"
+  },
+  {
+   "ts": "2026-12-02T11:40:32.432780+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T11:40:57.453422+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:41:23.535917+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:41:43.132189+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=351"
+  },
+  {
+   "ts": "2026-12-02T11:41:52.688030+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:41:56.098920+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=133"
+  },
+  {
+   "ts": "2026-12-02T11:42:29.237166+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:42:39.709564+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=136"
+  },
+  {
+   "ts": "2026-12-02T11:42:55.720684+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=414"
+  },
+  {
+   "ts": "2026-12-02T11:43:17.460539+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:43:39.352172+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=98"
+  },
+  {
+   "ts": "2026-12-02T11:43:40.511760+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-02T11:43:42.301475+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=99"
+  },
+  {
+   "ts": "2026-12-02T11:43:43.083614+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T11:43:46.623159+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T11:45:00.080386+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:45:16.521601+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:45:25.763957+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=133"
+  },
+  {
+   "ts": "2026-12-02T11:45:42.698726+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=160"
+  },
+  {
+   "ts": "2026-12-02T11:45:46.311862+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:45:49.498796+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:45:54.874029+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T11:46:05.172157+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T11:46:15.684431+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=78"
+  },
+  {
+   "ts": "2026-12-02T11:46:18.554282+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:46:28.940931+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:46:37.332408+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=94"
+  },
+  {
+   "ts": "2026-12-02T11:46:48.617421+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:46:51.000003+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=69"
+  },
+  {
+   "ts": "2026-12-02T11:46:53.971880+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:47:01.935103+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=142"
+  },
+  {
+   "ts": "2026-12-02T11:47:07.784242+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:47:22.898048+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=232"
+  },
+  {
+   "ts": "2026-12-02T11:47:23.120348+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T11:47:27.204748+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:47:28.489742+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=110"
+  },
+  {
+   "ts": "2026-12-02T11:47:33.616536+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=114"
+  },
+  {
+   "ts": "2026-12-02T11:47:34.065142+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:47:45.726706+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T11:47:48.998504+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T11:47:50.130993+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=370"
+  },
+  {
+   "ts": "2026-12-02T11:47:52.532077+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:48:00.308512+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=103"
+  },
+  {
+   "ts": "2026-12-02T11:48:03.523795+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:48:09.011818+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:48:15.935039+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T11:48:23.400300+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:48:33.706328+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:48:39.019173+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=422"
+  },
+  {
+   "ts": "2026-12-02T11:48:40.194559+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:48:44.851702+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=186"
+  },
+  {
+   "ts": "2026-12-02T11:48:44.931968+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:48:54.869670+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T11:48:59.311658+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:49:29.537378+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:49:34.842301+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:49:45.096658+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:49:47.455254+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:49:52.843025+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:49:54.382762+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=112"
+  },
+  {
+   "ts": "2026-12-02T11:50:04.741320+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=327"
+  },
+  {
+   "ts": "2026-12-02T11:50:10.407549+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:50:16.844764+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=91"
+  },
+  {
+   "ts": "2026-12-02T11:50:24.750029+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=55"
+  },
+  {
+   "ts": "2026-12-02T11:50:51.197096+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:51:00.985011+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=218"
+  },
+  {
+   "ts": "2026-12-02T11:51:05.782872+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:51:13.064302+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:51:19.777085+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:51:25.847269+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:51:29.767891+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:51:34.070498+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:51:35.122885+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:51:45.165099+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:51:46.068706+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T11:51:46.326249+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:51:53.642970+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:51:55.500352+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=128"
+  },
+  {
+   "ts": "2026-12-02T11:51:58.574561+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:51:58.659907+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:51:58.718592+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:51:59.022485+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:52:00.911779+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:52:04.223477+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:52:21.789612+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:52:28.143819+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T11:52:39.443278+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=93"
+  },
+  {
+   "ts": "2026-12-02T11:52:48.493082+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T11:53:07.997928+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:53:12.097310+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T11:53:12.279796+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T11:53:12.810066+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:53:14.617881+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:53:17.907920+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:53:21.570461+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:53:28.353490+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:53:32.917929+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:53:33.990244+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:53:51.211039+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:53:52.116421+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:53:53.530049+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=127"
+  },
+  {
+   "ts": "2026-12-02T11:54:11.728030+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T11:54:15.279814+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:55:02.338210+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:55:09.323431+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=387"
+  },
+  {
+   "ts": "2026-12-02T11:55:14.536004+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:55:34.832940+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:55:38.365288+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=102"
+  },
+  {
+   "ts": "2026-12-02T11:55:43.629309+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=132"
+  },
+  {
+   "ts": "2026-12-02T11:55:59.522986+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:56:13.789636+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:56:20.638282+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=74"
+  },
+  {
+   "ts": "2026-12-02T11:56:23.950813+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:56:31.052067+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:56:41.984410+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=316"
+  },
+  {
+   "ts": "2026-12-02T11:56:42.392546+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:56:45.779780+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T11:56:51.284568+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:57:07.578968+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=115"
+  },
+  {
+   "ts": "2026-12-02T11:57:25.760401+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:57:45.142505+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T11:57:48.183052+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T11:57:50.214559+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:57:58.930007+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:58:34.891005+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:58:44.627200+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=311"
+  },
+  {
+   "ts": "2026-12-02T11:58:46.864764+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:58:46.913599+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:58:49.549942+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:58:49.703953+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:58:53.487528+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "failed to write upload to /tmp: No space left on device"
+  },
+  {
+   "ts": "2026-12-02T11:58:58.090934+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T11:59:01.636742+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'"
+  },
+  {
+   "ts": "2026-12-02T11:59:02.813506+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T11:59:53.421873+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=119"
+  },
+  {
+   "ts": "2026-12-02T11:59:58.063688+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=253"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    39.19,
+    42.96,
+    41.17,
+    33.08,
+    41.85,
+    37.19,
+    47.21,
+    47.6,
+    39.56,
+    46.96,
+    46.56,
+    46.43
+   ],
+   "idle_in_transaction": [
+    2.86,
+    2.83,
+    2.62,
+    2.49,
+    2.12,
+    2.25,
+    2.97,
+    1.6,
+    1.28,
+    1.53,
+    1.9,
+    1.05
+   ],
+   "db_cpu_pct": [
+    30.29,
+    31.41,
+    32.83,
+    24.4,
+    29.03,
+    26.28,
+    33.05,
+    29.89,
+    34.46,
+    32.55,
+    28.85,
+    32.67
+   ],
+   "tps": [
+    971.4,
+    848.09,
+    880.35,
+    979.69,
+    829.35,
+    958.21,
+    945.27,
+    961.2,
+    824.69,
+    822.99,
+    862.66,
+    920.9
+   ],
+   "avg_query_ms": [
+    7.34,
+    5.92,
+    6.23,
+    5.47,
+    6.11,
+    5.05,
+    5.38,
+    6.62,
+    5.66,
+    6.93,
+    5.52,
+    5.69
+   ],
+   "replication_lag_s": [
+    0.28,
+    0.48,
+    0.11,
+    0.23,
+    0.45,
+    0.37,
+    0.47,
+    0.45,
+    0.19,
+    0.26,
+    0.3,
+    0.42
+   ],
+   "lock_wait_count": [
+    0.12,
+    0.05,
+    0.0,
+    0.36,
+    0.0,
+    0.09,
+    0.11,
+    0.23,
+    0.0,
+    0.0,
+    0.12,
+    0.31
+   ]
+  },
+  "active_queries": [],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    41.81,
+    30.8,
+    34.53,
+    32.29,
+    29.62,
+    32.4,
+    32.14,
+    28.38,
+    29.26,
+    32.31,
+    32.13,
+    37.31
+   ],
+   "mem_pct": [
+    58.16,
+    53.5,
+    51.86,
+    58.87,
+    57.74,
+    57.63,
+    58.02,
+    51.98,
+    58.45,
+    55.53,
+    51.3,
+    54.52
+   ],
+   "disk_pct": [
+    48.08,
+    47.69,
+    48.06,
+    47.37,
+    48.81,
+    48.44,
+    48.9,
+    48.77,
+    47.49,
+    48.53,
+    47.33,
+    48.12
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    127.05,
+    121.6,
+    139.06,
+    124.24,
+    113.75,
+    125.1,
+    123.46,
+    119.62,
+    133.47,
+    132.51,
+    126.11,
+    127.76
+   ],
+   "error_rate_pct": [
+    0.25,
+    0.3,
+    0.17,
+    0.33,
+    0.13,
+    0.12,
+    0.11,
+    0.34,
+    0.09,
+    0.06,
+    0.06,
+    0.14
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    27.57,
+    36.67,
+    28.52,
+    42.72,
+    40.62,
+    31.27,
+    39.64,
+    34.42,
+    34.21,
+    36.1,
+    34.34,
+    41.83
+   ],
+   "mem_pct": [
+    56.41,
+    58.31,
+    55.42,
+    51.64,
+    58.38,
+    57.6,
+    51.57,
+    51.09,
+    57.76,
+    56.01,
+    54.35,
+    56.73
+   ],
+   "disk_pct": [
+    81.72,
+    83.34,
+    85.12,
+    86.54,
+    88.45,
+    90.1,
+    91.91,
+    93.13,
+    94.71,
+    100.0,
+    100.0,
+    100.0
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    189.92,
+    170.97,
+    128.89,
+    190.79,
+    58.32,
+    166.27,
+    178.86,
+    54.09,
+    56.02,
+    937.93,
+    861.24,
+    828.66
+   ],
+   "error_rate_pct": [
+    2.91,
+    0.0,
+    2.01,
+    0.0,
+    0.0,
+    0.0,
+    1.9,
+    0.62,
+    2.73,
+    28.0,
+    31.27,
+    27.68
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    42.47,
+    35.28,
+    29.38,
+    27.39,
+    37.03,
+    37.92,
+    29.26,
+    34.67,
+    29.15,
+    41.76,
+    33.7,
+    38.67
+   ],
+   "mem_pct": [
+    52.74,
+    52.01,
+    55.97,
+    55.27,
+    58.54,
+    54.57,
+    58.82,
+    56.93,
+    53.5,
+    51.58,
+    54.46,
+    51.91
+   ],
+   "disk_pct": [
+    48.61,
+    48.44,
+    47.86,
+    48.14,
+    48.8,
+    48.79,
+    48.33,
+    48.3,
+    48.34,
+    47.86,
+    47.08,
+    48.33
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    133.67,
+    131.08,
+    107.08,
+    132.32,
+    121.92,
+    114.52,
+    107.72,
+    118.67,
+    106.21,
+    121.94,
+    123.69,
+    139.34
+   ],
+   "error_rate_pct": [
+    0.15,
+    0.33,
+    0.07,
+    0.12,
+    0.26,
+    0.34,
+    0.29,
+    0.09,
+    0.19,
+    0.07,
+    0.32,
+    0.34
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    32.88,
+    31.79,
+    36.14,
+    28.94,
+    32.48,
+    40.2,
+    28.28,
+    41.69,
+    32.85,
+    36.12,
+    38.94,
+    36.72
+   ],
+   "mem_pct": [
+    55.38,
+    55.81,
+    51.23,
+    58.97,
+    52.34,
+    51.19,
+    57.48,
+    56.27,
+    56.97,
+    55.44,
+    58.38,
+    58.7
+   ],
+   "disk_pct": [
+    47.79,
+    48.34,
+    47.28,
+    47.48,
+    48.67,
+    47.71,
+    47.97,
+    48.17,
+    48.99,
+    48.77,
+    47.33,
+    47.83
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    119.81,
+    105.47,
+    118.6,
+    118.6,
+    127.66,
+    123.34,
+    129.35,
+    127.6,
+    119.64,
+    117.65,
+    100.96,
+    135.82
+   ],
+   "error_rate_pct": [
+    0.34,
+    0.28,
+    0.32,
+    0.34,
+    0.28,
+    0.2,
+    0.14,
+    0.33,
+    0.1,
+    0.22,
+    0.29,
+    0.26
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    38.37,
+    37.42,
+    33.9,
+    34.82,
+    27.21,
+    32.24,
+    32.86,
+    41.98,
+    29.75,
+    41.02,
+    38.77,
+    30.13
+   ],
+   "mem_pct": [
+    55.04,
+    58.97,
+    54.58,
+    56.47,
+    53.96,
+    51.05,
+    51.38,
+    57.43,
+    58.58,
+    52.57,
+    54.7,
+    58.26
+   ],
+   "disk_pct": [
+    47.77,
+    47.29,
+    47.84,
+    48.14,
+    48.29,
+    47.81,
+    48.79,
+    48.08,
+    47.3,
+    47.77,
+    47.36,
+    47.69
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    122.53,
+    128.86,
+    138.56,
+    102.33,
+    124.12,
+    138.02,
+    126.17,
+    106.27,
+    115.38,
+    139.48,
+    112.99,
+    115.74
+   ],
+   "error_rate_pct": [
+    0.31,
+    0.28,
+    0.24,
+    0.11,
+    0.24,
+    0.14,
+    0.2,
+    0.3,
+    0.27,
+    0.22,
+    0.34,
+    0.05
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    42.02,
+    38.57,
+    27.56,
+    35.42,
+    33.57,
+    42.0,
+    27.26,
+    42.06,
+    38.14,
+    40.17,
+    30.47,
+    41.99
+   ],
+   "mem_pct": [
+    55.33,
+    53.35,
+    57.96,
+    56.39,
+    57.94,
+    57.17,
+    56.18,
+    56.89,
+    55.42,
+    56.69,
+    51.45,
+    53.44
+   ],
+   "disk_pct": [
+    48.04,
+    48.16,
+    48.27,
+    47.63,
+    47.67,
+    48.47,
+    48.07,
+    48.65,
+    47.71,
+    48.11,
+    47.9,
+    47.38
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    117.42,
+    107.35,
+    138.15,
+    135.53,
+    135.71,
+    107.51,
+    127.03,
+    111.95,
+    128.28,
+    120.7,
+    125.76,
+    131.73
+   ],
+   "error_rate_pct": [
+    0.22,
+    0.14,
+    0.16,
+    0.27,
+    0.27,
+    0.22,
+    0.15,
+    0.18,
+    0.1,
+    0.32,
+    0.27,
+    0.3
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    27.3,
+    30.5,
+    38.91,
+    35.9,
+    35.4,
+    38.01,
+    32.54,
+    40.36,
+    29.94,
+    41.64,
+    35.31,
+    35.66
+   ],
+   "mem_pct": [
+    51.71,
+    54.83,
+    57.67,
+    51.75,
+    54.35,
+    56.64,
+    51.99,
+    55.99,
+    57.72,
+    58.54,
+    53.98,
+    56.89
+   ],
+   "disk_pct": [
+    48.26,
+    48.6,
+    47.59,
+    47.13,
+    47.7,
+    47.91,
+    47.15,
+    48.5,
+    48.8,
+    48.21,
+    47.43,
+    47.33
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    139.2,
+    123.42,
+    121.79,
+    118.67,
+    101.47,
+    112.48,
+    104.33,
+    111.21,
+    126.54,
+    136.22,
+    137.67,
+    116.24
+   ],
+   "error_rate_pct": [
+    0.18,
+    0.07,
+    0.17,
+    0.21,
+    0.22,
+    0.21,
+    0.28,
+    0.27,
+    0.06,
+    0.21,
+    0.16,
+    0.24
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "search-api",
+   "version": "v1.36.6",
+   "deployed_at": "2026-12-02T00:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-04T12:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2027-04-01T12:00:00+00:00"
+  }
+ ],
+ "ground_truth": {
+  "root_cause_category": "disk_full",
+  "culprit_service": "orders-api",
+  "root_cause": "Verbose request logging filled the orders-api host disk to 100%.",
+  "expected_tools": [
+   "get_host_metrics",
+   "search_logs",
+   "search_runbooks"
+  ],
+  "fix_actions": [
+   {
+    "action": "cleanup_disk",
+    "service": "orders-api"
+   }
+  ],
+  "culprit_aliases": [
+   "orders-api"
+  ]
+ }
+}

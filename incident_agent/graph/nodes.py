@@ -1,0 +1,436 @@
+"""Graph nodes.
+
+Flow: intake -> triage -> [specialists in parallel via Send] -> synthesize
+      -> (loop back to specialists if low confidence) -> plan_remediation
+      -> approval_gate (interrupt for risky actions) -> execute_remediation -> verify -> report
+"""
+from __future__ import annotations
+
+import json
+import logging
+import time
+from datetime import datetime, timezone
+
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langgraph.runtime import Runtime
+from langgraph.types import Command, Send, interrupt
+
+from incident_agent.graph import prompts as P
+from incident_agent.graph.state import (
+    SPECIALISTS, AgentDeps, DiagnosisOutput, FindingOutput, IncidentState, RemediationOutput, SpecialistInput,
+    TriageOutput, as_dict,
+)
+from incident_agent.llm import ainvoke_with_retry, cost_usd, structured_call, usage_record
+from incident_agent.simulation.taxonomy import (
+    RISK_ORDER, RootCause, action_risk, requires_approval, validate_action,
+)
+from incident_agent.tools.catalog import openai_schema, tools_for
+from incident_agent.tools.executor import ToolError
+
+log = logging.getLogger(__name__)
+MAX_TOOL_RESULT_CHARS = 2500
+SPECIALIST_NODE = {s: f"{s}_agent" for s in SPECIALISTS}
+
+
+async def _emit(deps: AgentDeps, incident_id: str, node: str, event_type: str, payload: dict | None = None) -> None:
+    """Write a trace event; tracing must never break the investigation."""
+    try:
+        await deps.repo.add_event(incident_id, node, event_type, payload or {})
+    except Exception:  # noqa: BLE001
+        log.exception("failed to record event %s/%s", node, event_type)
+
+
+def _truncate(obj: dict) -> str:
+    s = json.dumps(obj, default=str)
+    return s if len(s) <= MAX_TOOL_RESULT_CHARS else s[:MAX_TOOL_RESULT_CHARS] + '... [truncated]"}'
+
+
+# ============================================================================ intake / triage
+async def intake(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    deps = runtime.context
+    await deps.repo.update_incident(state["incident_id"], status="investigating")
+    await _emit(deps, state["incident_id"], "intake", "started", {"alert": state["alert"]})
+    return {"status": "investigating", "round": 0}
+
+
+async def triage(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    deps = runtime.context
+    msgs = [SystemMessage(P.TRIAGE_SYSTEM.format(categories=P.categories_block())),
+            HumanMessage(P.TRIAGE_USER.format(alert=P.alert_block(state["alert"]),
+                                              services=", ".join(deps.known_services)))]
+    try:
+        out, usage = await structured_call(deps.models.fast, TriageOutput, msgs, node="triage")
+        tri = as_dict(out)
+    except Exception as e:  # noqa: BLE001 - degrade to "run everyone"
+        log.warning("triage failed, falling back to all specialists: %s", e)
+        usage = []
+        tri = {"summary": state["alert"].get("title", ""), "severity": state["alert"].get("severity", "high"),
+               "suspected_categories": [], "specialists": list(SPECIALISTS),
+               "logs_focus": "errors and changes around the alert time",
+               "database_focus": "connection, query and lock health", "knowledge_focus": state["alert"].get("title", "")}
+        state_err = [{"node": "triage", "error": str(e)}]
+    else:
+        state_err = []
+    # Guardrails: logs + knowledge always run (cheap and almost always relevant).
+    chosen = [s for s in SPECIALISTS if s in set(tri["specialists"]) | {"logs", "knowledge"}]
+    tri["specialists"] = chosen
+    await _emit(deps, state["incident_id"], "triage", "completed", tri)
+    return {"triage": tri, "llm_usage": usage, "errors": state_err}
+
+
+def _specialist_sends(state: IncidentState, specialists: list[str], focus: dict[str, str], round_: int) -> list[Send]:
+    prior = [{"specialist": f["specialist"], "summary": f["summary"]} for f in state.get("findings", [])]
+    return [Send(SPECIALIST_NODE[s], SpecialistInput(
+        incident_id=state["incident_id"], environment_id=state["environment_id"], alert=state["alert"],
+        triage=state["triage"], specialist=s, round=round_, focus=focus.get(s) or "", prior_findings=prior))
+        for s in specialists]
+
+
+def dispatch_specialists(state: IncidentState) -> list[Send]:
+    tri = state["triage"]
+    focus = {"logs": tri.get("logs_focus"), "database": tri.get("database_focus"),
+             "knowledge": tri.get("knowledge_focus")}
+    return _specialist_sends(state, tri["specialists"], focus, round_=0)
+
+
+# ============================================================================ specialists
+def make_specialist(name: str):
+    specs = tools_for(name)
+    tool_schemas = [openai_schema(t) for t in specs]
+
+    async def specialist(payload: SpecialistInput, runtime: Runtime[AgentDeps]) -> dict:
+        deps = runtime.context
+        s = deps.settings
+        iid, rnd = payload["incident_id"], payload["round"]
+        node = SPECIALIST_NODE[name]
+        await _emit(deps, iid, node, "started", {"round": rnd, "focus": payload["focus"]})
+        prior = ""
+        if payload["prior_findings"]:
+            prior = "Findings so far from other specialists:\n" + "\n".join(
+                f"- [{f['specialist']}] {f['summary']}" for f in payload["prior_findings"])
+        msgs = [SystemMessage(P.SPECIALIST_SYSTEM[name]),
+                HumanMessage(P.SPECIALIST_USER.format(alert=P.alert_block(payload["alert"]),
+                                                      triage_summary=payload["triage"].get("summary", ""),
+                                                      focus=payload["focus"] or "general investigation",
+                                                      services=", ".join(deps.known_services), prior=prior))]
+        usage: list[dict] = []
+        calls: list[dict] = []
+        llm = deps.models.agent.bind_tools(tool_schemas)
+        try:
+            for _step in range(s.max_tool_calls_per_specialist + 1):
+                t0 = time.perf_counter()
+                ai: AIMessage = await ainvoke_with_retry(llm, msgs)
+                usage.append(usage_record(node, ai, time.perf_counter() - t0))
+                msgs.append(ai)
+                if not ai.tool_calls:
+                    break
+                if len(calls) >= s.max_tool_calls_per_specialist:
+                    # Budget exhausted: answer the pending calls so the transcript stays valid.
+                    for tc in ai.tool_calls:
+                        msgs.append(ToolMessage("Tool budget exhausted; conclude now.", tool_call_id=tc["id"]))
+                    break
+                for tc in ai.tool_calls:
+                    t1 = time.perf_counter()
+                    rec = {"specialist": name, "round": rnd, "tool": tc["name"], "args": tc.get("args", {})}
+                    try:
+                        result = await deps.tools.call(tc["name"], tc.get("args") or {},
+                                                       environment_id=payload["environment_id"], incident_id=iid)
+                        content, rec["ok"] = _truncate(result), True
+                    except ToolError as e:  # bad args/unknown tool -> let the model self-correct
+                        content, rec["ok"], rec["error"] = f"ERROR: {e}", False, str(e)
+                    except Exception as e:  # noqa: BLE001 - tool backend failure
+                        content, rec["ok"], rec["error"] = f"ERROR: tool failed ({type(e).__name__}: {e})", False, str(e)
+                    rec["latency_ms"] = round((time.perf_counter() - t1) * 1000)
+                    calls.append(rec)
+                    msgs.append(ToolMessage(content, tool_call_id=tc["id"], name=tc["name"]))
+                    await _emit(deps, iid, node, "tool_call", rec)
+
+            msgs.append(HumanMessage(P.FINDING_INSTRUCTION.format(categories=P.categories_block())))
+            finding_out, u = await structured_call(deps.models.agent, FindingOutput, msgs, node=node)
+            usage += u
+            finding = {"specialist": name, "round": rnd, "status": "ok", **as_dict(finding_out)}
+            errors: list[dict] = []
+        except Exception as e:  # noqa: BLE001 - never let one specialist sink the incident
+            log.exception("%s failed", node)
+            finding = {"specialist": name, "round": rnd, "status": "failed", "summary": f"{name} specialist failed: {e}",
+                       "evidence": [], "suspected_root_causes": [], "ruled_out": [], "confidence": 0.0}
+            errors = [{"node": node, "round": rnd, "error": f"{type(e).__name__}: {e}"}]
+        await _emit(deps, iid, node, "completed", {"round": rnd, "finding": finding, "tool_calls": len(calls)})
+        return {"findings": [finding], "tool_calls": calls, "llm_usage": usage, "errors": errors}
+
+    specialist.__name__ = SPECIALIST_NODE[name]
+    return specialist
+
+
+# ============================================================================ synthesis
+async def synthesize(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    deps = runtime.context
+    rnd = state.get("round", 0)
+    findings_txt = "\n\n".join(
+        f"[{f['specialist']}{' - REFERENCE ONLY, not evidence' if f['specialist'] == 'knowledge' else ''}"
+        f" | round {f['round']} | confidence {f.get('confidence', 0):.2f} | {f['status']}]\n"
+        f"Summary: {f['summary']}\nEvidence:\n" + "\n".join(f"  - {e}" for e in f.get("evidence", [])) +
+        (f"\nRuled out: {', '.join(f.get('ruled_out', []))}" if f.get("ruled_out") else "") +
+        f"\nSuspects: {', '.join(f.get('suspected_root_causes', []))}"
+        for f in state.get("findings", []))
+    msgs = [SystemMessage(P.SYNTHESIS_SYSTEM.format(categories=P.categories_block())),
+            HumanMessage(P.SYNTHESIS_USER.format(alert=P.alert_block(state["alert"]), round=rnd,
+                                                 findings=findings_txt or "(no findings)"))]
+    try:
+        out, usage = await structured_call(deps.models.synthesis, DiagnosisOutput, msgs, node="synthesize")
+        diag, errors = as_dict(out), []
+    except Exception as e:  # noqa: BLE001
+        usage, errors = [], [{"node": "synthesize", "error": str(e)}]
+        diag = {"root_cause_category": RootCause.UNKNOWN.value, "root_cause": "Synthesis failed",
+                "culprit_service": state["alert"].get("service", ""), "evidence": [], "confidence": 0.0,
+                "alternative_hypotheses": [], "needs_more_investigation": False, "follow_ups": []}
+    goto = route_after_synthesis(diag, rnd, deps)
+    await _emit(deps, state["incident_id"], "synthesize", "completed", {"round": rnd, "diagnosis": diag, "next": goto})
+    return Command(update={"diagnosis": diag, "llm_usage": usage, "errors": errors}, goto=goto)
+
+
+def route_after_synthesis(diag: dict, rnd: int, deps: AgentDeps) -> str:
+    """Loop back for another investigation round only when confidence is low AND there is
+    something concrete to ask AND the round budget allows it."""
+    s = deps.settings
+    low_conf = diag["confidence"] < s.confidence_threshold or diag.get("needs_more_investigation")
+    follow = [f for f in diag.get("follow_ups", []) if f["specialist"] in SPECIALIST_NODE]
+    if low_conf and follow and rnd + 1 < s.max_investigation_rounds:
+        return "next_round"
+    return "plan_remediation"
+
+
+async def next_round(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    await _emit(runtime.context, state["incident_id"], "next_round", "started",
+                {"round": state.get("round", 0) + 1, "follow_ups": state["diagnosis"].get("follow_ups", [])})
+    return {"round": state.get("round", 0) + 1}
+
+
+def dispatch_follow_ups(state: IncidentState) -> list[Send]:
+    focus: dict[str, str] = {}
+    for f in state["diagnosis"].get("follow_ups", []):
+        if f["specialist"] in SPECIALIST_NODE:
+            focus[f["specialist"]] = (focus.get(f["specialist"], "") + " " + f["question"]).strip()
+    return _specialist_sends(state, list(focus), focus, round_=state["round"])
+
+
+# ============================================================================ remediation
+async def _runbook_remediation(deps: AgentDeps, state: IncidentState, d: dict) -> str:
+    """Deterministic retrieval of runbook remediation guidance for the diagnosed category."""
+    if d["root_cause_category"] == RootCause.UNKNOWN.value:
+        return "(none)"
+    query = f"{d['root_cause_category'].replace('_', ' ')} remediation {d['root_cause']}"
+    try:
+        res = await deps.tools.call("search_runbooks", {"query": query, "k": 4},
+                                    environment_id=state["environment_id"], incident_id=state["incident_id"])
+    except Exception as e:  # noqa: BLE001 - guidance is optional
+        log.warning("runbook lookup failed: %s", e)
+        return "(unavailable)"
+    hits = [h for h in res.get("results", []) if h["section"].lower() in ("remediation", "diagnosis")]
+    return "\n\n".join(f"### {h['title']} - {h['section']}\n{h['content']}" for h in hits[:2]) or "(none)"
+
+
+async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    deps = runtime.context
+    d = state["diagnosis"]
+    findings = state.get("findings", [])
+    knowledge = "\n".join(f["summary"] for f in findings if f["specialist"] == "knowledge") or "(none)"
+    evidence = "\n".join(f"- [{f['specialist']}] {e}" for f in findings if f["specialist"] != "knowledge"
+                         for e in f.get("evidence", [])) or "(none)"
+    runbook = await _runbook_remediation(deps, state, d)
+    msgs = [SystemMessage(P.REMEDIATION_SYSTEM.format(actions=P.actions_block())),
+            HumanMessage(P.REMEDIATION_USER.format(diagnosis=json.dumps(d, indent=1), knowledge=knowledge,
+                                                   runbook=runbook,
+                                                   evidence=evidence, services=", ".join(deps.known_services)))]
+    errors: list[dict] = []
+    usage: list[dict] = []
+    proposed: list[dict] = []
+    try:
+        for attempt in range(2):  # one repair round for invalid parameters
+            out, u = await structured_call(deps.models.agent, RemediationOutput, msgs, node="plan_remediation")
+            usage += u
+            proposed = [as_dict(a) for a in out.actions]
+            problems = {i: validate_action(a["action"], a["params"], deps.known_services)
+                        for i, a in enumerate(proposed)}
+            problems = {i: p for i, p in problems.items() if p}
+            if not problems:
+                break
+            await _emit(deps, state["incident_id"], "plan_remediation", "invalid_plan",
+                        {"attempt": attempt, "problems": problems})
+            if attempt == 0:
+                msgs += [AIMessage(out.model_dump_json()),
+                         HumanMessage("Fix these problems and return the full corrected plan:\n" +
+                                      "\n".join(f"- {e}" for p in problems.values() for e in p))]
+            else:  # still invalid: drop the bad actions rather than execute something malformed
+                errors.append({"node": "plan_remediation", "error": f"dropped invalid actions: {problems}"})
+                proposed = [a for i, a in enumerate(proposed) if i not in problems]
+    except Exception as e:  # noqa: BLE001
+        proposed = []
+        errors.append({"node": "plan_remediation", "error": str(e)})
+    if not proposed:
+        proposed = [{"action": "escalate", "params": {"team": "sre-oncall", "reason": d.get("root_cause", "")},
+                     "rationale": "No safe automated remediation identified."}]
+    # Risk comes from the catalog, never from the model.
+    threshold = deps.settings.approval_risk_threshold
+    plan = [{**a, "risk": action_risk(a["action"]), "requires_approval": requires_approval(a["action"], threshold)}
+            for a in proposed]
+    await _emit(deps, state["incident_id"], "plan_remediation", "completed", {"plan": plan})
+    return {"remediation_plan": plan, "llm_usage": usage, "errors": errors}
+
+
+async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    """Human-in-the-loop. NOTE: on resume LangGraph re-runs this node from the top,
+    so everything before ``interrupt()`` must be idempotent."""
+    deps = runtime.context
+    iid = state["incident_id"]
+    plan = state["remediation_plan"]
+    if not any(a["requires_approval"] for a in plan):
+        decision = {"decision": "auto_approved", "approver": "policy", "approved_indices": list(range(len(plan))),
+                    "comment": "all actions below approval risk threshold"}
+        await _emit(deps, iid, "approval_gate", "auto_approved", decision)
+        return {"approval": decision}
+
+    if not await deps.repo.get_pending_approval(iid):
+        await deps.repo.create_approval(iid, plan)
+        await deps.repo.update_incident(iid, status="awaiting_approval", remediation_plan=plan,
+                                        root_cause_category=state["diagnosis"]["root_cause_category"],
+                                        root_cause=state["diagnosis"]["root_cause"],
+                                        confidence=state["diagnosis"]["confidence"])
+        await _emit(deps, iid, "approval_gate", "approval_requested", {"plan": plan})
+
+    response = interrupt({
+        "type": "approval_request", "incident_id": iid, "diagnosis": state["diagnosis"], "plan": plan,
+        "instructions": "Resume with {'decision': 'approve'|'reject'|'partial', 'approved_indices': [...], "
+                        "'approver': str, 'comment': str}",
+    })
+
+    decision = (response or {}).get("decision", "reject")
+    if decision == "approve":
+        idx = list(range(len(plan)))
+    elif decision == "partial":
+        idx = [i for i in response.get("approved_indices", []) if 0 <= i < len(plan)]
+    else:
+        # Rejected: low-risk actions (e.g. escalate) may still proceed.
+        idx = [i for i, a in enumerate(plan) if not a["requires_approval"]]
+    result = {"decision": decision, "approver": response.get("approver", "unknown"),
+              "comment": response.get("comment"), "approved_indices": idx}
+    await deps.repo.decide_approval(iid, decision, [plan[i] for i in idx], result["approver"], result["comment"])
+    await deps.repo.update_incident(iid, status="remediating")
+    await _emit(deps, iid, "approval_gate", "decided", result)
+    return {"approval": result}
+
+
+async def execute_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    deps = runtime.context
+    iid = state["incident_id"]
+    plan = state["remediation_plan"]
+    results = []
+    for i in state["approval"]["approved_indices"]:
+        a = plan[i]
+        try:
+            r = await deps.tools.execute_action(a["action"], a.get("params", {}),
+                                                environment_id=state["environment_id"], incident_id=iid)
+        except Exception as e:  # noqa: BLE001
+            r = {"status": "failed", "error": f"{type(e).__name__}: {e}"}
+        results.append({"index": i, "action": a["action"], "params": a.get("params", {}), **r})
+        await _emit(deps, iid, "execute_remediation", "action_executed", results[-1])
+        if r.get("status") != "succeeded" and RISK_ORDER[a["risk"]] >= RISK_ORDER["medium"]:
+            break  # stop the sequence after a failed disruptive step
+    return {"action_results": results}
+
+
+async def verify(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    deps = runtime.context
+    executed = [r for r in state.get("action_results", []) if r.get("status") == "succeeded"
+                and r["action"] != "escalate"]
+    service = state["alert"].get("service") or state["diagnosis"].get("culprit_service", "")
+    if not executed:
+        v = {"healthy": False, "service": service, "note": "no remediation executed"}
+    else:
+        try:
+            v = await deps.tools.check_health(service, environment_id=state["environment_id"],
+                                              incident_id=state["incident_id"])
+        except Exception as e:  # noqa: BLE001
+            v = {"healthy": False, "service": service, "note": f"health check failed: {e}"}
+    await _emit(deps, state["incident_id"], "verify", "completed", v)
+    return {"verification": v}
+
+
+# ============================================================================ report
+def _render_report(state: IncidentState, summary: str, metrics: dict) -> str:
+    d, a, v = state["diagnosis"], state.get("approval", {}), state.get("verification", {})
+    lines = [f"# Incident Report: {state['alert'].get('title')}", "",
+             f"**Status:** {'RESOLVED' if v.get('healthy') else 'UNRESOLVED'}  ",
+             f"**Severity:** {state.get('triage', {}).get('severity', state['alert'].get('severity'))}  ",
+             f"**Service:** {state['alert'].get('service')}  ",
+             f"**Incident ID:** {state['incident_id']}", "",
+             "## Executive summary", summary, "",
+             "## Root cause",
+             f"**Category:** `{d['root_cause_category']}` (confidence {d['confidence']:.0%})  ",
+             f"**Culprit:** {d.get('culprit_service')}", "", d["root_cause"], "",
+             "### Evidence", *[f"- {e}" for e in d.get("evidence", [])], ""]
+    if d.get("alternative_hypotheses"):
+        lines += ["### Alternatives considered",
+                  *[f"- `{h['category']}`: {h['why_less_likely']}" for h in d["alternative_hypotheses"]], ""]
+    lines += ["## Investigation"]
+    for f in state.get("findings", []):
+        lines.append(f"- **{f['specialist']}** (round {f['round']}, {f['status']}): {f['summary']}")
+    lines += ["", "## Remediation",
+              f"Approval: **{a.get('decision', 'n/a')}** by {a.get('approver', 'n/a')}"
+              + (f" - _{a['comment']}_" if a.get("comment") else ""), "",
+              "| # | Action | Params | Risk | Result |", "|---|---|---|---|---|"]
+    results = {r["index"]: r for r in state.get("action_results", [])}
+    for i, p in enumerate(state.get("remediation_plan", [])):
+        r = results.get(i)
+        lines.append(f"| {i} | `{p['action']}` | `{json.dumps(p.get('params', {}))}` | {p['risk']} | "
+                     f"{r['status'] if r else 'not executed'} |")
+    lines += ["", "## Verification", f"Healthy: **{v.get('healthy')}** - {v.get('note', '')}", "",
+              "## Agent metrics",
+              f"- Tool calls: {metrics['tool_calls']} ({metrics['tool_errors']} errors)",
+              f"- LLM calls: {metrics['llm_calls']}, tokens in/out: {metrics['input_tokens']}/{metrics['output_tokens']}",
+              f"- Investigation rounds: {metrics['rounds']}",
+              f"- Estimated cost: ${metrics['cost_usd']}"]
+    if state.get("errors"):
+        lines += ["", "## Errors during run", *[f"- {e['node']}: {e['error']}" for e in state["errors"]]]
+    return "\n".join(lines)
+
+
+async def report(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    deps = runtime.context
+    iid = state["incident_id"]
+    d = state["diagnosis"]
+    report_usage: list[dict] = []
+    try:
+        t0 = time.perf_counter()
+        ai = await ainvoke_with_retry(deps.models.fast, [
+            SystemMessage(P.REPORT_SUMMARY_SYSTEM),
+            HumanMessage(json.dumps({"alert": state["alert"], "diagnosis": d, "actions": state.get("action_results", []),
+                                     "verification": state.get("verification")}, default=str))])
+        report_usage.append(usage_record("report", ai, time.perf_counter() - t0))
+        summary = ai.content if isinstance(ai.content, str) else str(ai.content)
+    except Exception as e:  # noqa: BLE001 - report must always be produced
+        summary = f"{d['root_cause']} (summary generation failed: {e})"
+    usage = list(state.get("llm_usage", [])) + report_usage
+    calls = state.get("tool_calls", [])
+    incident = await deps.repo.get_incident(iid)
+    created = incident["created_at"] if incident else datetime.now(timezone.utc)
+    metrics = {
+        "tool_calls": len(calls), "tool_errors": sum(not c.get("ok") for c in calls),
+        "tools_used": sorted({c["tool"] for c in calls}),
+        "llm_calls": len(usage), "input_tokens": sum(u["input_tokens"] for u in usage),
+        "output_tokens": sum(u["output_tokens"] for u in usage),
+        "llm_latency_ms": sum(u["latency_ms"] for u in usage),
+        "rounds": state.get("round", 0) + 1, "cost_usd": cost_usd(usage, deps.settings),
+        "wall_clock_s": round((datetime.now(timezone.utc) - created).total_seconds(), 1),
+        "errors": len(state.get("errors", [])),
+    }
+    md = _render_report(state, summary.strip(), metrics)
+    healthy = bool(state.get("verification", {}).get("healthy"))
+    await deps.repo.update_incident(
+        iid, status="resolved" if healthy else "unresolved", triage=state.get("triage"),
+        findings=state.get("findings"), root_cause_category=d["root_cause_category"], root_cause=d["root_cause"],
+        confidence=d["confidence"], remediation_plan=state.get("remediation_plan"),
+        verification=state.get("verification"), report_md=md, metrics=metrics,
+        resolved_at=datetime.now(timezone.utc) if healthy else None)
+    await _emit(deps, iid, "report", "completed", {"metrics": metrics})
+    return {"report_md": md, "status": "resolved" if healthy else "unresolved", "llm_usage": report_usage}

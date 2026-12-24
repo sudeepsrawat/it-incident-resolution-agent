@@ -1,0 +1,52 @@
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT_DIR / ".env", extra="ignore")
+
+    database_url: str = "postgresql://postgres:postgres@localhost:5432/incident_agent"
+
+    ollama_base_url: str = "http://localhost:11434"
+    agent_model: str = "qwen3:8b"
+    fast_model: str = "qwen3:8b"
+    embedding_model: str = "nomic-embed-text"
+    synthesis_reasoning: bool = False
+    llm_num_ctx: int = 8192
+    llm_temperature: float = 0.1
+    llm_timeout_s: float = 180.0
+
+    tool_backend: Literal["local", "mcp"] = "local"
+    mcp_url: str = "http://localhost:8765/mcp"
+
+    max_investigation_rounds: int = 2
+    max_tool_calls_per_specialist: int = 6
+    confidence_threshold: float = 0.6
+    approval_risk_threshold: Literal["low", "medium", "high"] = "medium"
+
+    cost_per_1k_input_tokens: float = 0.0
+    cost_per_1k_output_tokens: float = 0.0
+
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "http://localhost:3000"
+
+    scenarios_dir: Path = DATA_DIR / "scenarios"
+    runbooks_dir: Path = DATA_DIR / "runbooks"
+
+    @property
+    def langfuse_enabled(self) -> bool:
+        return bool(self.langfuse_public_key and self.langfuse_secret_key)
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

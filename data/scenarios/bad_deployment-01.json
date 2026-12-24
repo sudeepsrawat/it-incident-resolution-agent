@@ -1,0 +1,2647 @@
+{
+ "id": "bad_deployment-01",
+ "category": "bad_deployment",
+ "alert": {
+  "title": "checkout-api: error rate above 40%",
+  "service": "checkout-api",
+  "severity": "critical",
+  "description": "Error rate on checkout-api jumped from <1% to 45%.",
+  "fired_at": "2026-12-02T18:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-02T17:00:11.068772+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=452"
+  },
+  {
+   "ts": "2026-12-02T17:00:20.073807+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=112"
+  },
+  {
+   "ts": "2026-12-02T17:00:46.231076+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=42"
+  },
+  {
+   "ts": "2026-12-02T17:01:03.400639+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=128"
+  },
+  {
+   "ts": "2026-12-02T17:01:39.413103+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T17:01:47.806955+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=418"
+  },
+  {
+   "ts": "2026-12-02T17:02:09.020285+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=173"
+  },
+  {
+   "ts": "2026-12-02T17:02:10.086559+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:02:14.297865+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=120"
+  },
+  {
+   "ts": "2026-12-02T17:02:23.768612+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T17:02:40.468117+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:03:04.816260+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=75"
+  },
+  {
+   "ts": "2026-12-02T17:03:32.905460+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=138"
+  },
+  {
+   "ts": "2026-12-02T17:03:55.764588+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T17:03:57.040793+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=429"
+  },
+  {
+   "ts": "2026-12-02T17:04:04.463546+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T17:04:27.621505+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=161"
+  },
+  {
+   "ts": "2026-12-02T17:05:01.691255+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T17:05:04.578895+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T17:05:27.431549+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=317"
+  },
+  {
+   "ts": "2026-12-02T17:05:45.860329+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=242"
+  },
+  {
+   "ts": "2026-12-02T17:05:58.871525+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T17:07:02.014780+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T17:07:30.450379+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=246"
+  },
+  {
+   "ts": "2026-12-02T17:07:44.656957+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:08:22.148630+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T17:08:22.165252+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T17:08:52.320800+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=121"
+  },
+  {
+   "ts": "2026-12-02T17:08:53.523144+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=27"
+  },
+  {
+   "ts": "2026-12-02T17:08:56.446205+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:09:05.611222+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T17:09:14.162873+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=178"
+  },
+  {
+   "ts": "2026-12-02T17:09:32.844934+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:09:35.519805+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:09:40.304981+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:10:00.537268+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:10:32.284286+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:10:34.303797+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T17:11:06.354424+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=327"
+  },
+  {
+   "ts": "2026-12-02T17:11:16.444072+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T17:11:17.066666+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T17:11:26.100739+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:12:11.690182+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=173"
+  },
+  {
+   "ts": "2026-12-02T17:12:28.012677+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=295"
+  },
+  {
+   "ts": "2026-12-02T17:12:45.306461+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=296"
+  },
+  {
+   "ts": "2026-12-02T17:12:58.339799+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:13:00.638304+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:13:42.826406+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:13:45.014205+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:14:32.371346+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=365"
+  },
+  {
+   "ts": "2026-12-02T17:15:21.582864+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:15:37.895400+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T17:15:43.981002+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:15:51.324480+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:16:21.047053+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=479"
+  },
+  {
+   "ts": "2026-12-02T17:16:27.826759+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=390"
+  },
+  {
+   "ts": "2026-12-02T17:16:49.437775+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-02T17:16:49.794744+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:16:58.953217+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=125"
+  },
+  {
+   "ts": "2026-12-02T17:17:05.345784+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T17:17:26.960870+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=266"
+  },
+  {
+   "ts": "2026-12-02T17:17:37.045291+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T17:17:50.415811+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:18:17.788074+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:18:25.049216+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:18:39.814695+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=139"
+  },
+  {
+   "ts": "2026-12-02T17:18:52.811739+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:19:05.608917+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:19:08.676341+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:19:11.773482+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:19:19.369649+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=110"
+  },
+  {
+   "ts": "2026-12-02T17:19:29.423587+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=54"
+  },
+  {
+   "ts": "2026-12-02T17:19:54.763545+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:20:11.235069+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=237"
+  },
+  {
+   "ts": "2026-12-02T17:20:25.651926+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=206"
+  },
+  {
+   "ts": "2026-12-02T17:20:25.949915+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:20:43.762232+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:20:45.482338+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T17:20:58.933319+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=293"
+  },
+  {
+   "ts": "2026-12-02T17:21:41.078012+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=36"
+  },
+  {
+   "ts": "2026-12-02T17:21:44.557973+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:21:48.928918+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T17:21:56.254308+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=119"
+  },
+  {
+   "ts": "2026-12-02T17:22:03.286433+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:22:11.635788+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:22:22.924238+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=280"
+  },
+  {
+   "ts": "2026-12-02T17:22:39.096651+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=79"
+  },
+  {
+   "ts": "2026-12-02T17:22:43.180437+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=490"
+  },
+  {
+   "ts": "2026-12-02T17:22:43.376303+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=487"
+  },
+  {
+   "ts": "2026-12-02T17:23:05.416883+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:23:23.093151+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=119"
+  },
+  {
+   "ts": "2026-12-02T17:23:29.972773+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:24:06.405405+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T17:24:18.041693+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=67"
+  },
+  {
+   "ts": "2026-12-02T17:24:29.825199+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:24:41.309447+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:25:33.785429+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:25:56.049518+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T17:26:03.329554+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T17:26:20.359356+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:26:25.746288+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=469"
+  },
+  {
+   "ts": "2026-12-02T17:26:45.996484+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:26:57.610651+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:27:09.761678+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=463"
+  },
+  {
+   "ts": "2026-12-02T17:27:11.553652+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:27:20.589557+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:27:31.553249+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:27:51.435314+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:28:03.245448+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:28:15.281580+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=286"
+  },
+  {
+   "ts": "2026-12-02T17:28:16.152750+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:28:55.625699+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=235"
+  },
+  {
+   "ts": "2026-12-02T17:29:20.541351+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T17:29:25.091664+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=33"
+  },
+  {
+   "ts": "2026-12-02T17:29:41.535524+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=23"
+  },
+  {
+   "ts": "2026-12-02T17:30:06.398133+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=21"
+  },
+  {
+   "ts": "2026-12-02T17:30:08.620098+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:30:11.224716+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=23"
+  },
+  {
+   "ts": "2026-12-02T17:30:27.718618+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:31:40.899518+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:32:04.331621+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:32:09.980026+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=234"
+  },
+  {
+   "ts": "2026-12-02T17:32:27.190348+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:32:38.439576+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:32:40.278479+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T17:33:13.979057+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=117"
+  },
+  {
+   "ts": "2026-12-02T17:33:28.168199+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=162"
+  },
+  {
+   "ts": "2026-12-02T17:33:51.038020+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T17:33:59.515944+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "starting checkout-api version=v4.9.1"
+  },
+  {
+   "ts": "2026-12-02T17:34:04.358110+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:34:13.891374+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "starting checkout-api version=v4.9.1"
+  },
+  {
+   "ts": "2026-12-02T17:34:29.399181+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "starting checkout-api version=v4.9.1"
+  },
+  {
+   "ts": "2026-12-02T17:34:29.801941+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:34:36.345587+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=94"
+  },
+  {
+   "ts": "2026-12-02T17:34:43.181315+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:34:44.171289+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:34:46.855392+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:35:00.271717+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:35:18.089626+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:35:21.515479+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:35:36.753752+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:35:48.327148+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=283"
+  },
+  {
+   "ts": "2026-12-02T17:36:03.825610+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:36:18.873356+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-02T17:36:44.520637+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:36:48.019894+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=185"
+  },
+  {
+   "ts": "2026-12-02T17:37:00.406275+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:37:24.025923+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:37:37.437422+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:37:47.882116+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=271"
+  },
+  {
+   "ts": "2026-12-02T17:37:57.793644+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:38:01.375158+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:38:07.236858+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:38:08.709099+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:38:09.382214+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:38:24.604637+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:38:31.415661+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:38:32.698767+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=103"
+  },
+  {
+   "ts": "2026-12-02T17:38:36.699128+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:38:57.632166+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:38:57.926961+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=128"
+  },
+  {
+   "ts": "2026-12-02T17:39:02.390825+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:39:12.914787+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=257"
+  },
+  {
+   "ts": "2026-12-02T17:39:13.579876+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:39:19.633552+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T17:39:23.063873+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=77"
+  },
+  {
+   "ts": "2026-12-02T17:39:31.904724+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:39:35.261884+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:39:49.162620+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:40:17.210532+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:40:19.296173+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:40:26.282222+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=398"
+  },
+  {
+   "ts": "2026-12-02T17:40:32.294149+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:40:34.388408+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:40:55.110225+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:41:16.354717+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:41:18.748970+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:41:24.893362+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=29"
+  },
+  {
+   "ts": "2026-12-02T17:41:32.172128+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:41:41.900266+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=99"
+  },
+  {
+   "ts": "2026-12-02T17:41:47.000627+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T17:41:52.424738+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:41:52.898911+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:41:56.546720+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:41:58.676532+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=350"
+  },
+  {
+   "ts": "2026-12-02T17:42:05.255838+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:42:15.850188+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=31"
+  },
+  {
+   "ts": "2026-12-02T17:42:19.262437+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=75"
+  },
+  {
+   "ts": "2026-12-02T17:42:22.636834+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:42:24.305167+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:42:25.529970+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:42:27.120451+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:42:32.318786+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:42:41.907141+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-02T17:42:43.108605+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:42:45.123617+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=108"
+  },
+  {
+   "ts": "2026-12-02T17:42:45.875563+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:42:51.523812+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:42:57.285047+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:43:00.115210+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:43:14.563156+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:43:19.005511+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:43:19.296991+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:43:41.182172+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:43:59.078464+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:44:14.192737+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:44:15.887895+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:44:43.817593+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=110"
+  },
+  {
+   "ts": "2026-12-02T17:44:56.910936+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:45:05.099274+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:45:15.474212+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=80"
+  },
+  {
+   "ts": "2026-12-02T17:45:25.041715+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=165"
+  },
+  {
+   "ts": "2026-12-02T17:45:25.346946+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:45:33.765031+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:45:46.125416+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:46:21.818093+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-02T17:46:42.550908+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:46:44.832009+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:46:48.447859+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:46:59.255718+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T17:47:01.668425+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:47:02.775164+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:47:07.375130+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:47:08.645843+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:47:17.924997+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:47:33.229029+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:47:37.731326+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:47:41.854331+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:47:45.217566+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:47:46.881430+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:48:08.014995+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:48:08.243484+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:48:08.838430+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:48:13.821621+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=389"
+  },
+  {
+   "ts": "2026-12-02T17:48:18.008290+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:48:26.181435+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:48:39.602463+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:49:02.608544+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:49:05.948941+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:49:15.636523+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:49:27.042140+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:49:35.651229+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:49:39.287221+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:50:02.679650+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=46"
+  },
+  {
+   "ts": "2026-12-02T17:50:13.146041+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:50:14.461871+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=43"
+  },
+  {
+   "ts": "2026-12-02T17:50:20.960379+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:50:30.444868+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=45"
+  },
+  {
+   "ts": "2026-12-02T17:50:47.054329+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:50:52.506644+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:50:56.399544+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:51:15.537045+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:51:21.298937+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:51:31.869867+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:51:45.086201+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=381"
+  },
+  {
+   "ts": "2026-12-02T17:52:20.082366+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:52:36.060638+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:52:39.278116+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:52:48.911707+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T17:53:00.199908+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=40"
+  },
+  {
+   "ts": "2026-12-02T17:53:01.187765+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:53:02.702595+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:53:14.030440+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:53:15.967461+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:53:45.121392+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:53:47.799535+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:53:57.337121+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:54:09.583722+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=263"
+  },
+  {
+   "ts": "2026-12-02T17:54:12.054818+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:54:18.148649+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:54:19.668725+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:54:21.722598+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=161"
+  },
+  {
+   "ts": "2026-12-02T17:54:22.425340+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-02T17:54:27.561279+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:54:30.295763+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:54:40.933621+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:54:45.827691+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:54:46.709571+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:54:50.703716+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T17:54:57.653323+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:55:08.549039+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:55:12.291727+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:55:26.886669+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:55:32.479387+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-02T17:55:34.344824+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:55:59.524956+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:55:59.536628+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:56:03.824369+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-02T17:56:09.692242+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:56:10.066542+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:56:14.375386+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:56:17.814390+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:56:22.973926+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:56:26.066162+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:56:26.909734+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:56:42.548393+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:57:06.013009+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-02T17:57:08.476545+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:57:10.086883+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:57:27.450797+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:57:28.586559+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:57:44.408979+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:58:02.167979+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:58:02.666713+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:58:17.407935+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=170"
+  },
+  {
+   "ts": "2026-12-02T17:58:31.727976+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T17:58:32.121244+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-02T17:58:50.509344+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T17:58:55.368372+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-02T17:58:59.525781+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=67"
+  },
+  {
+   "ts": "2026-12-02T17:59:08.046974+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-02T17:59:15.975549+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=59"
+  },
+  {
+   "ts": "2026-12-02T17:59:18.456179+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:59:19.617315+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=439"
+  },
+  {
+   "ts": "2026-12-02T17:59:19.848383+00:00",
+   "service": "auth-service",
+   "level": "WARN",
+   "message": "JWT signing key rotation scheduled in 7 days"
+  },
+  {
+   "ts": "2026-12-02T17:59:23.676959+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-02T17:59:33.151672+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:59:42.337405+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:59:52.656735+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-02T17:59:53.956660+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  },
+  {
+   "ts": "2026-12-02T18:00:00+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T18:00:00+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-02T18:00:00+00:00",
+   "service": "auth-service",
+   "level": "WARN",
+   "message": "JWT signing key rotation scheduled in 7 days"
+  },
+  {
+   "ts": "2026-12-02T18:00:00+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: AttributeError: 'NoneType' object has no attribute 'charge'"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    46.13,
+    41.64,
+    39.08,
+    47.73,
+    43.71,
+    32.66,
+    38.34,
+    34.61,
+    39.7,
+    33.5,
+    40.2,
+    39.81
+   ],
+   "idle_in_transaction": [
+    1.17,
+    2.94,
+    2.42,
+    2.78,
+    2.58,
+    1.15,
+    2.24,
+    2.71,
+    1.43,
+    2.21,
+    1.81,
+    2.66
+   ],
+   "db_cpu_pct": [
+    31.7,
+    27.04,
+    29.53,
+    35.33,
+    24.13,
+    26.83,
+    34.03,
+    35.84,
+    33.34,
+    31.22,
+    25.14,
+    32.59
+   ],
+   "tps": [
+    896.9,
+    934.34,
+    869.12,
+    895.34,
+    862.63,
+    846.44,
+    829.53,
+    878.76,
+    978.09,
+    846.47,
+    829.18,
+    961.17
+   ],
+   "avg_query_ms": [
+    5.18,
+    5.41,
+    6.01,
+    5.31,
+    6.94,
+    4.76,
+    5.25,
+    5.27,
+    4.52,
+    5.52,
+    5.12,
+    6.04
+   ],
+   "replication_lag_s": [
+    0.27,
+    0.48,
+    0.26,
+    0.1,
+    0.17,
+    0.23,
+    0.25,
+    0.18,
+    0.17,
+    0.43,
+    0.21,
+    0.14
+   ],
+   "lock_wait_count": [
+    0.0,
+    0.0,
+    0.01,
+    0.0,
+    0.0,
+    0.0,
+    0.17,
+    0.0,
+    0.12,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "active_queries": [],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    35.75,
+    37.84,
+    41.14,
+    30.06,
+    38.26,
+    28.37,
+    27.37,
+    27.24,
+    42.77,
+    28.37,
+    27.49,
+    42.89
+   ],
+   "mem_pct": [
+    56.38,
+    52.33,
+    56.15,
+    58.48,
+    55.14,
+    53.0,
+    57.13,
+    55.12,
+    54.39,
+    56.44,
+    56.29,
+    55.57
+   ],
+   "disk_pct": [
+    48.08,
+    47.7,
+    48.14,
+    47.41,
+    48.49,
+    47.38,
+    48.96,
+    48.66,
+    48.28,
+    47.56,
+    48.6,
+    47.23
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    102.09,
+    101.63,
+    150.22,
+    103.82,
+    112.97,
+    144.27,
+    124.39,
+    415.76,
+    416.84,
+    426.2,
+    377.39,
+    413.94
+   ],
+   "error_rate_pct": [
+    3.39,
+    3.87,
+    0.0,
+    0.0,
+    0.0,
+    1.04,
+    0.0,
+    41.19,
+    44.54,
+    44.97,
+    43.78,
+    41.58
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    41.02,
+    39.0,
+    27.54,
+    38.55,
+    39.69,
+    32.87,
+    35.05,
+    37.27,
+    35.06,
+    36.57,
+    35.03,
+    34.55
+   ],
+   "mem_pct": [
+    52.41,
+    57.86,
+    52.33,
+    51.25,
+    55.89,
+    58.26,
+    56.56,
+    55.45,
+    52.05,
+    58.5,
+    54.44,
+    54.19
+   ],
+   "disk_pct": [
+    48.87,
+    48.69,
+    47.16,
+    48.4,
+    48.76,
+    48.87,
+    48.85,
+    47.36,
+    47.7,
+    48.15,
+    47.41,
+    48.0
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    139.55,
+    114.47,
+    105.01,
+    132.14,
+    115.39,
+    125.61,
+    131.58,
+    123.85,
+    134.48,
+    108.56,
+    104.91,
+    113.66
+   ],
+   "error_rate_pct": [
+    0.14,
+    0.3,
+    0.12,
+    0.1,
+    0.3,
+    0.34,
+    0.28,
+    0.09,
+    0.14,
+    0.13,
+    0.06,
+    0.15
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    40.93,
+    40.43,
+    41.14,
+    37.27,
+    30.04,
+    31.73,
+    30.44,
+    37.51,
+    41.17,
+    31.39,
+    33.34,
+    40.2
+   ],
+   "mem_pct": [
+    54.92,
+    53.71,
+    51.84,
+    56.58,
+    53.48,
+    55.88,
+    55.89,
+    55.42,
+    57.72,
+    57.98,
+    58.56,
+    52.78
+   ],
+   "disk_pct": [
+    47.97,
+    48.03,
+    47.98,
+    48.07,
+    47.1,
+    47.43,
+    48.92,
+    48.27,
+    47.06,
+    47.24,
+    48.55,
+    47.62
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    105.39,
+    127.75,
+    101.94,
+    125.9,
+    131.47,
+    122.65,
+    113.51,
+    108.97,
+    122.53,
+    112.71,
+    110.43,
+    123.78
+   ],
+   "error_rate_pct": [
+    0.32,
+    0.26,
+    0.24,
+    0.13,
+    0.06,
+    0.08,
+    0.22,
+    0.34,
+    0.27,
+    0.3,
+    0.18,
+    0.24
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    30.21,
+    31.1,
+    40.72,
+    33.45,
+    42.15,
+    36.17,
+    32.24,
+    31.0,
+    35.0,
+    41.14,
+    33.7,
+    37.06
+   ],
+   "mem_pct": [
+    53.16,
+    56.06,
+    54.61,
+    56.94,
+    53.38,
+    55.28,
+    56.59,
+    55.07,
+    55.7,
+    56.9,
+    53.92,
+    52.1
+   ],
+   "disk_pct": [
+    48.95,
+    47.65,
+    48.39,
+    47.22,
+    47.86,
+    48.15,
+    47.78,
+    48.76,
+    47.6,
+    48.55,
+    47.43,
+    47.48
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    139.0,
+    130.06,
+    100.96,
+    133.4,
+    115.69,
+    114.27,
+    115.21,
+    102.32,
+    134.69,
+    122.01,
+    139.22,
+    111.84
+   ],
+   "error_rate_pct": [
+    0.34,
+    0.18,
+    0.35,
+    0.19,
+    0.32,
+    0.28,
+    0.16,
+    0.24,
+    0.3,
+    0.33,
+    0.32,
+    0.26
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    32.41,
+    42.5,
+    39.64,
+    27.86,
+    27.32,
+    29.55,
+    41.24,
+    37.76,
+    39.22,
+    32.68,
+    41.08,
+    33.43
+   ],
+   "mem_pct": [
+    53.69,
+    51.98,
+    53.44,
+    57.21,
+    57.1,
+    52.63,
+    53.83,
+    57.6,
+    54.94,
+    57.28,
+    51.93,
+    51.7
+   ],
+   "disk_pct": [
+    48.69,
+    47.7,
+    48.12,
+    48.83,
+    48.44,
+    48.86,
+    47.29,
+    47.81,
+    47.65,
+    47.7,
+    47.86,
+    47.82
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    111.55,
+    138.19,
+    109.26,
+    136.27,
+    108.33,
+    110.51,
+    108.68,
+    133.4,
+    138.07,
+    100.23,
+    112.44,
+    118.74
+   ],
+   "error_rate_pct": [
+    0.12,
+    0.25,
+    0.3,
+    0.33,
+    0.18,
+    0.1,
+    0.23,
+    0.22,
+    0.24,
+    0.17,
+    0.29,
+    0.12
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    42.75,
+    29.77,
+    39.09,
+    37.14,
+    38.69,
+    29.74,
+    32.86,
+    34.37,
+    41.39,
+    39.86,
+    33.02,
+    40.46
+   ],
+   "mem_pct": [
+    51.49,
+    54.4,
+    54.37,
+    57.98,
+    54.29,
+    56.6,
+    52.09,
+    52.58,
+    52.98,
+    52.33,
+    54.95,
+    56.95
+   ],
+   "disk_pct": [
+    47.23,
+    47.62,
+    48.24,
+    48.52,
+    47.89,
+    47.32,
+    47.19,
+    47.08,
+    47.53,
+    48.34,
+    47.8,
+    48.21
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    101.5,
+    110.19,
+    126.65,
+    139.06,
+    107.45,
+    100.29,
+    137.94,
+    113.52,
+    109.15,
+    113.7,
+    108.09,
+    103.94
+   ],
+   "error_rate_pct": [
+    0.16,
+    0.34,
+    0.34,
+    0.13,
+    0.35,
+    0.3,
+    0.21,
+    0.27,
+    0.25,
+    0.3,
+    0.31,
+    0.11
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    27.33,
+    41.52,
+    34.04,
+    33.67,
+    35.46,
+    35.92,
+    42.97,
+    27.8,
+    27.87,
+    28.35,
+    34.25,
+    29.89
+   ],
+   "mem_pct": [
+    56.14,
+    52.14,
+    58.46,
+    55.4,
+    55.27,
+    55.57,
+    51.03,
+    56.39,
+    56.63,
+    57.28,
+    54.96,
+    56.53
+   ],
+   "disk_pct": [
+    48.62,
+    47.11,
+    47.65,
+    47.0,
+    48.8,
+    47.01,
+    48.56,
+    47.2,
+    47.32,
+    47.62,
+    47.0,
+    48.47
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    110.83,
+    112.37,
+    137.76,
+    116.55,
+    139.98,
+    128.21,
+    118.12,
+    130.39,
+    115.95,
+    122.89,
+    113.84,
+    106.04
+   ],
+   "error_rate_pct": [
+    0.24,
+    0.26,
+    0.27,
+    0.24,
+    0.31,
+    0.18,
+    0.26,
+    0.32,
+    0.1,
+    0.21,
+    0.22,
+    0.11
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "search-api",
+   "version": "v1.26.7",
+   "deployed_at": "2026-12-02T11:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  },
+  {
+   "service": "checkout-api",
+   "version": "v4.9.1",
+   "deployed_at": "2026-12-02T17:33:00+00:00",
+   "author": "dev-team",
+   "change_summary": "Migrate payment provider client to new SDK; config key renamed"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-04T18:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2027-04-01T18:00:00+00:00"
+  }
+ ],
+ "ground_truth": {
+  "root_cause_category": "bad_deployment",
+  "culprit_service": "checkout-api",
+  "root_cause": "Deployment v4.9.1 of checkout-api introduced a defect (AttributeError: 'NoneType' object has no attribute 'charge').",
+  "expected_tools": [
+   "get_recent_deployments",
+   "search_logs",
+   "get_error_summary"
+  ],
+  "fix_actions": [
+   {
+    "action": "rollback_deployment",
+    "service": "checkout-api"
+   }
+  ],
+  "culprit_aliases": [
+   "checkout-api"
+  ]
+ }
+}

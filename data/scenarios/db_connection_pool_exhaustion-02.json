@@ -1,0 +1,2794 @@
+{
+ "id": "db_connection_pool_exhaustion-02",
+ "category": "db_connection_pool_exhaustion",
+ "alert": {
+  "title": "checkout-api: 5xx error rate above 30%",
+  "service": "checkout-api",
+  "severity": "critical",
+  "description": "Error rate on checkout-api crossed 30% for 10 minutes; p95 latency > 5s.",
+  "fired_at": "2026-12-03T19:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-03T18:00:06.256781+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:00:15.639554+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:00:22.151762+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=365"
+  },
+  {
+   "ts": "2026-12-03T18:00:35.534189+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T18:00:39.678111+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T18:01:10.240976+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=33"
+  },
+  {
+   "ts": "2026-12-03T18:01:40.287013+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=144"
+  },
+  {
+   "ts": "2026-12-03T18:01:48.145435+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=105"
+  },
+  {
+   "ts": "2026-12-03T18:02:10.624485+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:02:20.782614+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=241"
+  },
+  {
+   "ts": "2026-12-03T18:02:34.725001+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T18:02:36.814351+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:02:37.548618+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=175"
+  },
+  {
+   "ts": "2026-12-03T18:02:44.272123+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:02:53.970011+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=168"
+  },
+  {
+   "ts": "2026-12-03T18:02:56.096702+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:03:42.979739+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T18:03:43.746519+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=101"
+  },
+  {
+   "ts": "2026-12-03T18:03:44.877644+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=492"
+  },
+  {
+   "ts": "2026-12-03T18:03:50.720980+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:03:53.256741+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T18:03:54.293574+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T18:04:08.058758+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=81"
+  },
+  {
+   "ts": "2026-12-03T18:04:08.116063+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=159"
+  },
+  {
+   "ts": "2026-12-03T18:04:08.276641+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:04:14.063243+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:04:35.642500+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T18:04:52.406619+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:04:55.739841+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=473"
+  },
+  {
+   "ts": "2026-12-03T18:05:01.638932+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:05:03.170216+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=405"
+  },
+  {
+   "ts": "2026-12-03T18:05:09.523518+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T18:05:43.045706+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:05:47.095895+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T18:06:18.649010+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T18:06:28.020318+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:06:31.299197+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:06:40.911378+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T18:06:55.130290+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:07:09.310680+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=125"
+  },
+  {
+   "ts": "2026-12-03T18:07:09.897483+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=449"
+  },
+  {
+   "ts": "2026-12-03T18:07:10.767557+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=75"
+  },
+  {
+   "ts": "2026-12-03T18:07:15.770003+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=133"
+  },
+  {
+   "ts": "2026-12-03T18:07:30.728877+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=495"
+  },
+  {
+   "ts": "2026-12-03T18:07:35.953480+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T18:07:41.960373+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:08:20.788842+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:08:33.051300+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=183"
+  },
+  {
+   "ts": "2026-12-03T18:08:45.877011+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-03T18:08:54.945487+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T18:09:03.779604+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:09:18.553264+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=43"
+  },
+  {
+   "ts": "2026-12-03T18:09:42.236509+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=48"
+  },
+  {
+   "ts": "2026-12-03T18:10:44.012551+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:10:58.557296+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:11:00.892240+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:11:14.603807+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  },
+  {
+   "ts": "2026-12-03T18:11:39.647462+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=33"
+  },
+  {
+   "ts": "2026-12-03T18:11:49.221383+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:12:28.811150+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:12:29.966512+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:12:54.174085+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:13:02.984073+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:13:20.399039+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=146"
+  },
+  {
+   "ts": "2026-12-03T18:13:42.761567+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:13:42.971788+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:14:07.278505+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=103"
+  },
+  {
+   "ts": "2026-12-03T18:14:14.276429+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=327"
+  },
+  {
+   "ts": "2026-12-03T18:14:16.410249+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=51"
+  },
+  {
+   "ts": "2026-12-03T18:14:26.382653+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:14:31.377798+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  },
+  {
+   "ts": "2026-12-03T18:15:22.090800+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:15:52.579651+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:16:15.385504+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=29"
+  },
+  {
+   "ts": "2026-12-03T18:16:44.908907+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=102"
+  },
+  {
+   "ts": "2026-12-03T18:17:15.514927+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=474"
+  },
+  {
+   "ts": "2026-12-03T18:17:42.507219+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T18:17:43.275854+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T18:17:43.716978+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-03T18:18:02.032457+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=108"
+  },
+  {
+   "ts": "2026-12-03T18:18:18.783263+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:19:02.318911+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=48"
+  },
+  {
+   "ts": "2026-12-03T18:19:04.383245+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:19:31.670047+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=69"
+  },
+  {
+   "ts": "2026-12-03T18:19:45.618015+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T18:20:05.053286+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:20:05.370195+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:20:20.416448+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=383"
+  },
+  {
+   "ts": "2026-12-03T18:20:23.909678+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=32"
+  },
+  {
+   "ts": "2026-12-03T18:20:36.731979+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=77"
+  },
+  {
+   "ts": "2026-12-03T18:20:38.962626+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:20:49.898911+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-03T18:20:51.692010+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=88"
+  },
+  {
+   "ts": "2026-12-03T18:21:06.173361+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=157"
+  },
+  {
+   "ts": "2026-12-03T18:21:09.027252+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=201"
+  },
+  {
+   "ts": "2026-12-03T18:21:09.871812+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-03T18:21:10.723415+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-03T18:21:16.485970+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:21:41.836697+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-03T18:22:42.788675+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=131"
+  },
+  {
+   "ts": "2026-12-03T18:22:53.534832+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:23:04.807820+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=162"
+  },
+  {
+   "ts": "2026-12-03T18:23:29.045222+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:23:29.943209+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:23:48.545228+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:23:53.723463+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=96"
+  },
+  {
+   "ts": "2026-12-03T18:23:56.627749+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:24:26.749602+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=127"
+  },
+  {
+   "ts": "2026-12-03T18:24:29.063504+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=143"
+  },
+  {
+   "ts": "2026-12-03T18:24:30.844232+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:24:41.682426+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-03T18:24:56.123973+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:25:16.551503+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:25:17.749179+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:25:36.391560+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=424"
+  },
+  {
+   "ts": "2026-12-03T18:25:52.885709+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:25:54.549526+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:25:58.163547+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:26:42.086413+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:26:44.385358+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:26:55.355950+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:27:04.006065+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-03T18:27:21.382458+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=388"
+  },
+  {
+   "ts": "2026-12-03T18:27:25.081177+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-03T18:27:32.975830+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=161"
+  },
+  {
+   "ts": "2026-12-03T18:28:07.224131+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:28:34.990970+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=329"
+  },
+  {
+   "ts": "2026-12-03T18:28:36.120224+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=138"
+  },
+  {
+   "ts": "2026-12-03T18:28:49.316852+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:28:52.988208+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:29:11.853119+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:29:13.203375+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=277"
+  },
+  {
+   "ts": "2026-12-03T18:29:17.525287+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T18:29:18.621391+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=94"
+  },
+  {
+   "ts": "2026-12-03T18:29:26.441631+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:29:28.701641+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-03T18:30:06.425217+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:30:10.813714+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:30:29.509266+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:30:37.914737+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=413"
+  },
+  {
+   "ts": "2026-12-03T18:31:02.846624+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=164"
+  },
+  {
+   "ts": "2026-12-03T18:31:06.439344+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=228"
+  },
+  {
+   "ts": "2026-12-03T18:31:07.635716+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:31:10.929999+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:31:19.761410+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:31:21.444637+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:31:51.075485+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:32:04.289283+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:32:40.299797+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:32:49.204711+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=83"
+  },
+  {
+   "ts": "2026-12-03T18:32:56.336023+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=329"
+  },
+  {
+   "ts": "2026-12-03T18:33:09.832228+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:33:14.362098+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=35"
+  },
+  {
+   "ts": "2026-12-03T18:33:16.517852+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:33:22.040115+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:33:34.346519+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:33:39.785161+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T18:34:01.859386+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:34:23.549590+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=76"
+  },
+  {
+   "ts": "2026-12-03T18:34:30.251637+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:34:36.496088+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:34:39.058108+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T18:35:07.226152+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T18:35:07.849731+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:35:08.651921+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:35:16.793402+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:35:37.462830+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:36:47.805093+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:36:58.324167+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=492"
+  },
+  {
+   "ts": "2026-12-03T18:37:37.884922+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=214"
+  },
+  {
+   "ts": "2026-12-03T18:37:44.493250+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:37:57.884075+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T18:37:58.310316+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T18:38:18.520405+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=146"
+  },
+  {
+   "ts": "2026-12-03T18:38:54.193344+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:39:07.098429+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T18:39:27.673843+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:39:45.281554+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=99"
+  },
+  {
+   "ts": "2026-12-03T18:40:06.135523+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=119"
+  },
+  {
+   "ts": "2026-12-03T18:40:08.058503+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:40:27.282223+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:40:31.054369+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=180"
+  },
+  {
+   "ts": "2026-12-03T18:40:34.469585+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:40:42.763399+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:40:43.221178+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:40:55.325748+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=143"
+  },
+  {
+   "ts": "2026-12-03T18:41:03.388859+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:41:20.337812+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:41:30.802190+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T18:41:54.856280+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=111"
+  },
+  {
+   "ts": "2026-12-03T18:42:16.395803+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:42:18.053873+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:42:22.387377+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:42:31.334717+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:42:31.899485+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:42:33.035106+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=133"
+  },
+  {
+   "ts": "2026-12-03T18:42:34.868099+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:42:41.644166+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=127"
+  },
+  {
+   "ts": "2026-12-03T18:43:05.958159+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:43:12.067190+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=391"
+  },
+  {
+   "ts": "2026-12-03T18:43:12.797268+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:43:16.659890+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:43:17.207082+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:43:17.502995+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:43:29.206211+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T18:43:31.168754+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T18:43:35.527354+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:43:35.815283+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:43:53.169125+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:43:53.533163+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=248"
+  },
+  {
+   "ts": "2026-12-03T18:44:05.568569+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=345"
+  },
+  {
+   "ts": "2026-12-03T18:44:07.081911+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:44:12.564288+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:44:14.000590+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:44:18.038194+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:44:24.393662+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:44:32.147799+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:44:47.246908+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:44:53.927389+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:44:58.727471+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=463"
+  },
+  {
+   "ts": "2026-12-03T18:45:02.311129+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:45:11.926725+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:45:19.184343+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:45:22.419733+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:45:22.918107+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T18:45:29.123769+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:45:32.335844+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:45:36.225566+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:45:38.590108+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=119"
+  },
+  {
+   "ts": "2026-12-03T18:45:42.966379+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:45:43.020382+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:45:47.304165+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-03T18:45:50.060664+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:45:53.080988+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:46:08.735248+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:46:11.707922+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:46:16.558537+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:46:18.255921+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:46:38.653252+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:46:42.884887+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:46:45.315291+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:46:52.627687+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T18:46:56.876380+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=124"
+  },
+  {
+   "ts": "2026-12-03T18:46:58.033102+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=442"
+  },
+  {
+   "ts": "2026-12-03T18:47:03.162920+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:47:09.276844+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=166"
+  },
+  {
+   "ts": "2026-12-03T18:47:29.788173+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:47:30.212516+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=58"
+  },
+  {
+   "ts": "2026-12-03T18:47:41.767133+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:47:49.000364+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:48:03.240498+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:48:07.786142+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=122"
+  },
+  {
+   "ts": "2026-12-03T18:48:14.946343+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:48:28.620662+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:48:29.227553+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:48:43.113397+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=112"
+  },
+  {
+   "ts": "2026-12-03T18:48:55.498642+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:49:04.179448+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:49:05.681394+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-03T18:49:26.256803+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:49:39.907388+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=106"
+  },
+  {
+   "ts": "2026-12-03T18:49:40.759837+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=89"
+  },
+  {
+   "ts": "2026-12-03T18:49:44.334098+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:50:06.601068+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:50:17.381777+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:50:24.087737+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:50:34.442697+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:50:42.458977+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:50:50.705675+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:51:04.253454+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:51:08.690298+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-03T18:51:24.109498+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:51:25.091490+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=41"
+  },
+  {
+   "ts": "2026-12-03T18:51:30.028386+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:51:34.591340+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:52:00.358981+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:52:09.446051+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:52:21.029281+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-03T18:52:23.707980+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:52:28.797438+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=21"
+  },
+  {
+   "ts": "2026-12-03T18:52:36.369333+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:52:40.465024+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:52:42.923412+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:52:48.507224+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:53:10.933899+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:53:11.836966+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:53:13.665306+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:53:24.745090+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:53:28.098958+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T18:53:34.838517+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:53:47.086551+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-03T18:53:48.992472+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=470"
+  },
+  {
+   "ts": "2026-12-03T18:53:49.855173+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:53:53.924498+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:54:00.545486+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:54:03.454314+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:54:11.070864+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:54:15.383634+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:54:21.007824+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:54:22.809260+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=428"
+  },
+  {
+   "ts": "2026-12-03T18:54:46.233312+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:54:48.604585+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=41"
+  },
+  {
+   "ts": "2026-12-03T18:54:50.128387+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T18:55:02.006072+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:55:09.787293+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=90"
+  },
+  {
+   "ts": "2026-12-03T18:55:16.101053+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:55:16.607182+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:55:25.249930+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:55:33.026116+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:55:37.359488+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T18:55:39.269635+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T18:55:55.970877+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T18:56:02.134957+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:56:03.364851+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:56:04.919403+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:56:32.700594+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:56:38.095190+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:56:44.576688+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:56:49.932603+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:57:09.118229+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T18:57:36.747549+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:57:44.201945+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:57:44.694590+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=297"
+  },
+  {
+   "ts": "2026-12-03T18:57:54.700885+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:57:57.395618+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:58:03.962850+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:58:19.032290+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=63"
+  },
+  {
+   "ts": "2026-12-03T18:58:23.297468+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:58:38.273529+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:58:50.030442+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:58:50.850777+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "org.postgresql.util.PSQLException: FATAL: sorry, too many clients already"
+  },
+  {
+   "ts": "2026-12-03T18:59:12.206361+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T18:59:12.611907+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-03T18:59:23.374870+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T18:59:31.901562+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=107"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    45.01,
+    46.66,
+    43.2,
+    45.21,
+    46.61,
+    68.54,
+    90.74,
+    111.87,
+    131.97,
+    200,
+    200,
+    200
+   ],
+   "idle_in_transaction": [
+    1.05,
+    0.18,
+    0.49,
+    2.31,
+    0.84,
+    20.95,
+    44.93,
+    65.0,
+    87.03,
+    105.23,
+    130.23,
+    147.76
+   ],
+   "db_cpu_pct": [
+    33.38,
+    32.78,
+    27.79,
+    34.95,
+    34.81,
+    33.11,
+    30.51,
+    34.28,
+    32.61,
+    32.47,
+    25.9,
+    35.63
+   ],
+   "tps": [
+    907.12,
+    903.9,
+    877.98,
+    896.59,
+    896.63,
+    920.42,
+    928.45,
+    766.21,
+    632.07,
+    550.65,
+    443.57,
+    288.11
+   ],
+   "avg_query_ms": [
+    6.84,
+    5.13,
+    5.57,
+    6.75,
+    6.64,
+    5.9,
+    6.61,
+    5.35,
+    5.17,
+    5.45,
+    6.36,
+    5.77
+   ],
+   "replication_lag_s": [
+    0.12,
+    0.16,
+    0.4,
+    0.44,
+    0.31,
+    0.27,
+    0.23,
+    0.17,
+    0.15,
+    0.38,
+    0.16,
+    0.39
+   ],
+   "lock_wait_count": [
+    0.06,
+    0.0,
+    0.13,
+    0.19,
+    0.0,
+    0.0,
+    0.0,
+    0.12,
+    0.36,
+    0.0,
+    0.36,
+    0.0
+   ]
+  },
+  "active_queries": [
+   {
+    "pid": 41712,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1515,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41428,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1549,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41220,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1422,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41673,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1085,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41685,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 886,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41261,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 930,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41207,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 458,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41233,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 585,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   }
+  ],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    29.86,
+    31.78,
+    33.48,
+    31.19,
+    30.39,
+    35.97,
+    28.9,
+    27.04,
+    30.49,
+    42.93,
+    32.31,
+    35.71
+   ],
+   "mem_pct": [
+    54.88,
+    58.79,
+    56.36,
+    54.61,
+    53.11,
+    53.23,
+    57.54,
+    57.94,
+    53.57,
+    54.33,
+    53.74,
+    51.07
+   ],
+   "disk_pct": [
+    47.89,
+    48.0,
+    48.96,
+    48.21,
+    48.78,
+    47.86,
+    48.51,
+    48.99,
+    48.78,
+    47.91,
+    48.76,
+    48.91
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    479.38,
+    0.0,
+    71.22,
+    0.0,
+    260.93,
+    0.0,
+    134.45,
+    185.74,
+    4788.07,
+    5382.4,
+    5358.45,
+    4823.26
+   ],
+   "error_rate_pct": [
+    0.0,
+    0.0,
+    1.99,
+    0.0,
+    0.0,
+    0.68,
+    3.11,
+    0.0,
+    37.85,
+    34.79,
+    39.44,
+    38.45
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    37.58,
+    40.47,
+    29.91,
+    28.9,
+    40.47,
+    37.7,
+    32.78,
+    30.38,
+    36.59,
+    37.95,
+    35.85,
+    33.74
+   ],
+   "mem_pct": [
+    55.1,
+    52.74,
+    51.35,
+    53.07,
+    54.72,
+    51.96,
+    55.86,
+    58.43,
+    58.21,
+    51.25,
+    52.82,
+    54.56
+   ],
+   "disk_pct": [
+    47.15,
+    47.66,
+    47.93,
+    48.47,
+    47.01,
+    48.69,
+    48.06,
+    48.85,
+    47.82,
+    47.48,
+    47.15,
+    47.25
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    107.67,
+    103.05,
+    108.15,
+    111.92,
+    128.08,
+    118.01,
+    139.35,
+    119.91,
+    102.67,
+    132.73,
+    138.07,
+    126.17
+   ],
+   "error_rate_pct": [
+    0.16,
+    0.29,
+    0.05,
+    0.19,
+    0.16,
+    0.17,
+    0.27,
+    0.16,
+    0.08,
+    0.28,
+    0.2,
+    0.22
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    34.9,
+    35.16,
+    28.55,
+    27.05,
+    28.97,
+    32.51,
+    40.09,
+    32.36,
+    33.6,
+    27.22,
+    33.03,
+    37.32
+   ],
+   "mem_pct": [
+    55.69,
+    52.25,
+    56.04,
+    53.89,
+    52.2,
+    56.89,
+    56.18,
+    56.39,
+    51.74,
+    54.14,
+    58.4,
+    55.9
+   ],
+   "disk_pct": [
+    48.94,
+    48.9,
+    48.43,
+    47.95,
+    48.69,
+    48.17,
+    48.91,
+    47.39,
+    48.65,
+    48.28,
+    48.3,
+    48.35
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    109.36,
+    106.77,
+    101.25,
+    137.92,
+    100.5,
+    134.13,
+    122.5,
+    124.33,
+    125.47,
+    107.78,
+    106.34,
+    111.34
+   ],
+   "error_rate_pct": [
+    0.24,
+    0.09,
+    0.28,
+    0.28,
+    0.25,
+    0.23,
+    0.22,
+    0.22,
+    0.15,
+    0.12,
+    0.35,
+    0.31
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    28.28,
+    27.5,
+    34.67,
+    37.23,
+    37.77,
+    28.27,
+    32.12,
+    31.93,
+    29.12,
+    34.17,
+    40.42,
+    39.26
+   ],
+   "mem_pct": [
+    52.3,
+    52.72,
+    58.77,
+    56.86,
+    52.41,
+    55.36,
+    56.32,
+    56.65,
+    57.72,
+    52.0,
+    58.79,
+    58.68
+   ],
+   "disk_pct": [
+    48.94,
+    47.15,
+    47.3,
+    47.98,
+    47.45,
+    48.65,
+    48.89,
+    47.23,
+    47.94,
+    48.34,
+    47.98,
+    48.83
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    108.78,
+    107.0,
+    124.31,
+    117.0,
+    108.07,
+    121.24,
+    102.39,
+    120.69,
+    101.74,
+    114.73,
+    110.27,
+    131.63
+   ],
+   "error_rate_pct": [
+    0.25,
+    0.15,
+    0.05,
+    0.08,
+    0.09,
+    0.24,
+    0.14,
+    0.23,
+    0.32,
+    0.23,
+    0.11,
+    0.2
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    27.23,
+    30.08,
+    39.71,
+    30.31,
+    35.35,
+    34.63,
+    39.24,
+    35.3,
+    28.82,
+    33.92,
+    30.81,
+    31.2
+   ],
+   "mem_pct": [
+    51.29,
+    52.79,
+    52.13,
+    57.71,
+    53.9,
+    52.55,
+    55.76,
+    53.52,
+    51.28,
+    54.65,
+    53.01,
+    52.15
+   ],
+   "disk_pct": [
+    47.89,
+    48.33,
+    47.24,
+    47.29,
+    48.49,
+    47.36,
+    48.89,
+    47.28,
+    48.57,
+    47.26,
+    48.57,
+    48.2
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    128.11,
+    123.19,
+    100.83,
+    133.0,
+    120.3,
+    135.22,
+    117.3,
+    104.59,
+    113.81,
+    128.86,
+    115.95,
+    110.14
+   ],
+   "error_rate_pct": [
+    0.13,
+    0.33,
+    0.29,
+    0.2,
+    0.06,
+    0.24,
+    0.31,
+    0.1,
+    0.35,
+    0.05,
+    0.11,
+    0.12
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    31.99,
+    35.25,
+    37.52,
+    30.85,
+    42.34,
+    28.88,
+    36.07,
+    29.2,
+    42.8,
+    36.51,
+    35.24,
+    28.21
+   ],
+   "mem_pct": [
+    54.86,
+    58.82,
+    53.51,
+    51.47,
+    53.11,
+    51.51,
+    55.6,
+    55.68,
+    52.45,
+    58.4,
+    55.95,
+    53.97
+   ],
+   "disk_pct": [
+    47.84,
+    47.94,
+    48.38,
+    47.63,
+    47.31,
+    47.0,
+    48.56,
+    47.02,
+    47.43,
+    48.44,
+    48.12,
+    47.26
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    124.22,
+    126.63,
+    109.42,
+    103.03,
+    108.53,
+    130.31,
+    117.6,
+    103.29,
+    126.7,
+    134.87,
+    120.87,
+    136.36
+   ],
+   "error_rate_pct": [
+    0.24,
+    0.3,
+    0.13,
+    0.22,
+    0.06,
+    0.3,
+    0.22,
+    0.07,
+    0.24,
+    0.31,
+    0.18,
+    0.1
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    27.41,
+    40.8,
+    28.49,
+    42.9,
+    39.21,
+    30.03,
+    41.04,
+    41.17,
+    39.72,
+    35.4,
+    33.24,
+    34.48
+   ],
+   "mem_pct": [
+    53.73,
+    54.17,
+    56.49,
+    54.4,
+    57.63,
+    55.33,
+    52.25,
+    58.12,
+    55.79,
+    53.3,
+    58.25,
+    55.65
+   ],
+   "disk_pct": [
+    47.64,
+    48.5,
+    47.36,
+    48.58,
+    48.0,
+    48.34,
+    48.43,
+    48.87,
+    47.73,
+    47.98,
+    47.34,
+    47.47
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    112.35,
+    124.06,
+    115.87,
+    114.86,
+    121.12,
+    129.81,
+    128.31,
+    100.95,
+    109.02,
+    131.73,
+    136.76,
+    102.23
+   ],
+   "error_rate_pct": [
+    0.26,
+    0.27,
+    0.32,
+    0.05,
+    0.25,
+    0.2,
+    0.31,
+    0.08,
+    0.17,
+    0.12,
+    0.19,
+    0.2
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "search-api",
+   "version": "v1.19.2",
+   "deployed_at": "2026-12-03T10:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  },
+  {
+   "service": "checkout-api",
+   "version": "v3.8.0",
+   "deployed_at": "2026-12-03T18:18:00+00:00",
+   "author": "dev-team",
+   "change_summary": "Refactor order repository to manual transaction management"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-05T19:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2027-04-02T19:00:00+00:00"
+  }
+ ],
+ "ground_truth": {
+  "root_cause_category": "db_connection_pool_exhaustion",
+  "culprit_service": "checkout-api",
+  "root_cause": "checkout-api leaks transactions (idle in transaction) after v3.8.0 refactor, exhausting max_connections.",
+  "expected_tools": [
+   "search_logs",
+   "get_db_metrics",
+   "get_active_queries",
+   "search_runbooks"
+  ],
+  "fix_actions": [
+   {
+    "action": "terminate_idle_transactions"
+   },
+   {
+    "action": "rollback_deployment",
+    "service": "checkout-api"
+   },
+   {
+    "action": "restart_service",
+    "service": "checkout-api"
+   }
+  ],
+  "culprit_aliases": [
+   "checkout-api"
+  ]
+ }
+}

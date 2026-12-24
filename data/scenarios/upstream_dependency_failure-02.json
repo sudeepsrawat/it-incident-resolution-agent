@@ -1,0 +1,2424 @@
+{
+ "id": "upstream_dependency_failure-02",
+ "category": "upstream_dependency_failure",
+ "alert": {
+  "title": "payments-api: timeouts and elevated latency",
+  "service": "payments-api",
+  "severity": "high",
+  "description": "payments-api p95 latency > 30s; 25% of requests erroring.",
+  "fired_at": "2026-12-03T13:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-03T12:00:06.802430+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=27"
+  },
+  {
+   "ts": "2026-12-03T12:00:09.269313+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:00:13.762096+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:00:41.625807+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=84"
+  },
+  {
+   "ts": "2026-12-03T12:00:48.906741+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=149"
+  },
+  {
+   "ts": "2026-12-03T12:00:50.052361+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:00:53.543274+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T12:01:04.008137+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:01:04.329477+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=165"
+  },
+  {
+   "ts": "2026-12-03T12:01:08.483188+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:01:19.417834+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T12:01:28.008804+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=200"
+  },
+  {
+   "ts": "2026-12-03T12:01:30.047172+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=39"
+  },
+  {
+   "ts": "2026-12-03T12:01:46.357310+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T12:02:21.772701+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:03:01.300293+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:03:06.019972+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T12:03:27.776534+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:03:36.230001+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=407"
+  },
+  {
+   "ts": "2026-12-03T12:03:36.726531+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:03:46.140125+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:04:14.259433+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=68"
+  },
+  {
+   "ts": "2026-12-03T12:04:21.209920+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=384"
+  },
+  {
+   "ts": "2026-12-03T12:04:31.802764+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:05:19.295598+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=177"
+  },
+  {
+   "ts": "2026-12-03T12:06:25.824018+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=170"
+  },
+  {
+   "ts": "2026-12-03T12:06:43.912316+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=21"
+  },
+  {
+   "ts": "2026-12-03T12:07:11.884266+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:07:24.088245+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:07:41.372904+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=16"
+  },
+  {
+   "ts": "2026-12-03T12:07:42.601886+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=41"
+  },
+  {
+   "ts": "2026-12-03T12:08:05.969137+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:08:07.642321+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:08:48.237832+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:09:00.810381+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=107"
+  },
+  {
+   "ts": "2026-12-03T12:09:13.029143+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T12:09:29.068911+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=79"
+  },
+  {
+   "ts": "2026-12-03T12:09:30.816507+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=177"
+  },
+  {
+   "ts": "2026-12-03T12:09:38.656943+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=89"
+  },
+  {
+   "ts": "2026-12-03T12:09:40.702092+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:10:10.499220+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T12:10:11.693832+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=281"
+  },
+  {
+   "ts": "2026-12-03T12:10:18.687975+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:10:33.452450+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:11:15.079398+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-03T12:11:22.148710+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:12:18.237082+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:12:22.734451+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:12:34.378899+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:12:42.564269+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:13:32.604495+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:14:08.714508+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=322"
+  },
+  {
+   "ts": "2026-12-03T12:14:16.923973+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T12:14:56.859569+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:15:18.824061+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:15:32.943142+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:15:45.268260+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=137"
+  },
+  {
+   "ts": "2026-12-03T12:15:45.288482+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=20"
+  },
+  {
+   "ts": "2026-12-03T12:15:52.049969+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-03T12:16:25.728544+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:17:10.751226+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=109"
+  },
+  {
+   "ts": "2026-12-03T12:17:39.124854+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=66"
+  },
+  {
+   "ts": "2026-12-03T12:17:49.385242+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:18:26.481851+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-03T12:18:32.689867+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=214"
+  },
+  {
+   "ts": "2026-12-03T12:18:33.609318+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=86"
+  },
+  {
+   "ts": "2026-12-03T12:18:45.871425+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=431"
+  },
+  {
+   "ts": "2026-12-03T12:18:47.859407+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=317"
+  },
+  {
+   "ts": "2026-12-03T12:18:54.164650+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=174"
+  },
+  {
+   "ts": "2026-12-03T12:19:05.180562+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=199"
+  },
+  {
+   "ts": "2026-12-03T12:19:08.499694+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:19:16.601926+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=377"
+  },
+  {
+   "ts": "2026-12-03T12:19:29.160413+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=176"
+  },
+  {
+   "ts": "2026-12-03T12:20:05.120030+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T12:20:12.279554+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:21:00.481127+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=170"
+  },
+  {
+   "ts": "2026-12-03T12:21:50.472853+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T12:21:59.254471+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=475"
+  },
+  {
+   "ts": "2026-12-03T12:22:04.356457+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:22:14.752706+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-03T12:22:18.925574+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T12:22:23.401760+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T12:22:58.786838+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=412"
+  },
+  {
+   "ts": "2026-12-03T12:23:27.380826+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=176"
+  },
+  {
+   "ts": "2026-12-03T12:23:28.641184+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=33"
+  },
+  {
+   "ts": "2026-12-03T12:24:21.574724+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=90"
+  },
+  {
+   "ts": "2026-12-03T12:24:26.050542+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=171"
+  },
+  {
+   "ts": "2026-12-03T12:24:29.811395+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:24:47.026561+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:24:50.699994+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:25:01.129274+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=79"
+  },
+  {
+   "ts": "2026-12-03T12:25:41.859343+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=321"
+  },
+  {
+   "ts": "2026-12-03T12:26:22.008178+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=330"
+  },
+  {
+   "ts": "2026-12-03T12:26:32.347908+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=174"
+  },
+  {
+   "ts": "2026-12-03T12:26:54.405083+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=117"
+  },
+  {
+   "ts": "2026-12-03T12:26:57.641395+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=88"
+  },
+  {
+   "ts": "2026-12-03T12:27:06.329469+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T12:27:10.074186+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=203"
+  },
+  {
+   "ts": "2026-12-03T12:27:20.258710+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T12:27:23.691917+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:27:25.020027+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T12:27:28.727894+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:27:30.698981+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:27:32.231724+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-03T12:27:44.628195+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=77"
+  },
+  {
+   "ts": "2026-12-03T12:27:45.738609+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=128"
+  },
+  {
+   "ts": "2026-12-03T12:28:10.919014+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T12:28:24.323975+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=113"
+  },
+  {
+   "ts": "2026-12-03T12:28:49.992479+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-03T12:29:01.601260+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:29:11.941547+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=79"
+  },
+  {
+   "ts": "2026-12-03T12:29:57.356656+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T12:30:02.695859+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=25"
+  },
+  {
+   "ts": "2026-12-03T12:30:06.393601+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T12:30:53.580376+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=153"
+  },
+  {
+   "ts": "2026-12-03T12:30:59.306627+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=43"
+  },
+  {
+   "ts": "2026-12-03T12:31:16.236821+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:31:47.059067+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=154"
+  },
+  {
+   "ts": "2026-12-03T12:32:06.735318+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:32:08.541500+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=73"
+  },
+  {
+   "ts": "2026-12-03T12:32:17.507331+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:32:22.723357+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=136"
+  },
+  {
+   "ts": "2026-12-03T12:32:24.058749+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:32:35.553727+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T12:32:41.534194+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:32:50.259484+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=33"
+  },
+  {
+   "ts": "2026-12-03T12:33:01.531291+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:33:29.053226+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T12:33:48.049201+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=138"
+  },
+  {
+   "ts": "2026-12-03T12:34:13.880062+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:34:20.334002+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:34:34.801688+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:34:42.984188+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:35:21.250862+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:35:26.972453+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:35:42.850170+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:35:43.341124+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=46"
+  },
+  {
+   "ts": "2026-12-03T12:35:58.534836+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:36:15.646696+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:36:25.090072+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:36:26.358891+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:36:28.609913+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T12:36:30.982842+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:36:31.846622+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=209"
+  },
+  {
+   "ts": "2026-12-03T12:36:32.944472+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:36:37.217390+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:36:43.022604+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=127"
+  },
+  {
+   "ts": "2026-12-03T12:36:43.608586+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:36:45.542749+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=311"
+  },
+  {
+   "ts": "2026-12-03T12:36:59.526400+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:37:16.179446+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:37:25.912476+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:37:34.668716+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=388"
+  },
+  {
+   "ts": "2026-12-03T12:37:35.890761+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:37:40.673535+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:37:50.871463+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=80"
+  },
+  {
+   "ts": "2026-12-03T12:37:53.105467+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:37:54.527160+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:38:22.409746+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:38:32.198902+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=67"
+  },
+  {
+   "ts": "2026-12-03T12:38:55.126582+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:38:57.781087+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=380"
+  },
+  {
+   "ts": "2026-12-03T12:39:11.056672+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-03T12:39:29.693566+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:39:40.325256+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:40:07.650810+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=305"
+  },
+  {
+   "ts": "2026-12-03T12:40:19.606726+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=320"
+  },
+  {
+   "ts": "2026-12-03T12:40:19.753453+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=144"
+  },
+  {
+   "ts": "2026-12-03T12:40:46.711832+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=247"
+  },
+  {
+   "ts": "2026-12-03T12:40:55.475516+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=91"
+  },
+  {
+   "ts": "2026-12-03T12:41:07.668807+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=99"
+  },
+  {
+   "ts": "2026-12-03T12:41:07.844813+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:41:22.424629+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:41:43.078239+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:42:04.927079+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:42:08.062850+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:43:00.164593+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=440"
+  },
+  {
+   "ts": "2026-12-03T12:43:07.949883+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:43:17.340904+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=25"
+  },
+  {
+   "ts": "2026-12-03T12:43:24.487356+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:43:26.617952+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:43:34.351806+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=314"
+  },
+  {
+   "ts": "2026-12-03T12:44:15.005106+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=70"
+  },
+  {
+   "ts": "2026-12-03T12:44:22.617937+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=424"
+  },
+  {
+   "ts": "2026-12-03T12:44:28.542037+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:44:40.348079+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T12:44:42.455468+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:44:53.079366+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:44:56.663895+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:45:06.801364+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:45:16.237872+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=120"
+  },
+  {
+   "ts": "2026-12-03T12:45:16.795154+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-03T12:45:29.168255+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:45:33.737261+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=168"
+  },
+  {
+   "ts": "2026-12-03T12:45:42.023338+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:45:58.919373+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:46:00.501598+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=498"
+  },
+  {
+   "ts": "2026-12-03T12:46:09.551335+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:46:13.535723+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:46:14.662926+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:46:29.057307+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:46:32.084351+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=171"
+  },
+  {
+   "ts": "2026-12-03T12:46:36.381841+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:46:48.825246+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:47:00.091847+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:47:07.641932+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=116"
+  },
+  {
+   "ts": "2026-12-03T12:47:17.593298+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:47:19.620417+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=395"
+  },
+  {
+   "ts": "2026-12-03T12:47:21.633064+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=111"
+  },
+  {
+   "ts": "2026-12-03T12:47:24.612815+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-03T12:47:25.450003+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T12:47:47.570530+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:47:59.313817+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:48:14.394076+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=37"
+  },
+  {
+   "ts": "2026-12-03T12:48:16.578156+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:49:06.526236+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:49:16.516008+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:49:18.168066+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T12:49:29.779315+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:49:45.001442+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:49:57.232368+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:50:04.784652+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:50:07.203453+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:50:10.812465+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T12:50:11.919971+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:50:16.475514+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:50:27.176708+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=478"
+  },
+  {
+   "ts": "2026-12-03T12:50:39.925103+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-03T12:50:46.348038+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:51:17.831359+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:51:19.700102+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:51:23.956713+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:51:26.521280+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=157"
+  },
+  {
+   "ts": "2026-12-03T12:51:48.295326+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:51:51.880441+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:51:53.932311+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:52:28.321355+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=353"
+  },
+  {
+   "ts": "2026-12-03T12:52:29.875213+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:52:34.288374+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=151"
+  },
+  {
+   "ts": "2026-12-03T12:52:40.037908+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:53:09.582810+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:53:22.674863+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T12:53:26.273363+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-03T12:53:32.149333+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=143"
+  },
+  {
+   "ts": "2026-12-03T12:53:35.052560+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:54:22.196958+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:54:35.876539+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=382"
+  },
+  {
+   "ts": "2026-12-03T12:54:40.010277+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:54:51.573465+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:54:52.324159+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=431"
+  },
+  {
+   "ts": "2026-12-03T12:55:10.000449+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "httpx.ReadTimeout: timed out calling shipping-partner-api after 30000ms"
+  },
+  {
+   "ts": "2026-12-03T12:55:14.147658+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:55:29.781602+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:55:46.558153+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=126"
+  },
+  {
+   "ts": "2026-12-03T12:56:01.692427+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:56:10.311544+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:56:27.065445+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=56"
+  },
+  {
+   "ts": "2026-12-03T12:56:32.671147+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-03T12:56:35.890162+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-03T12:56:38.553167+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=216"
+  },
+  {
+   "ts": "2026-12-03T12:56:59.519989+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=28"
+  },
+  {
+   "ts": "2026-12-03T12:57:08.071336+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-03T12:57:10.829911+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=36"
+  },
+  {
+   "ts": "2026-12-03T12:57:12.575091+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:57:13.566548+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-03T12:57:30.045208+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:57:41.830571+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-03T12:58:17.355692+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=256"
+  },
+  {
+   "ts": "2026-12-03T12:58:28.599920+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:58:34.420016+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "retry 3/3 exhausted for shipping-partner-api"
+  },
+  {
+   "ts": "2026-12-03T12:58:53.471297+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:58:58.337546+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=100"
+  },
+  {
+   "ts": "2026-12-03T12:59:30.394661+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-03T12:59:31.481408+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-03T12:59:32.407780+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=235"
+  },
+  {
+   "ts": "2026-12-03T12:59:53.243599+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-03T13:00:00+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    40.69,
+    42.31,
+    47.07,
+    38.41,
+    47.76,
+    42.7,
+    37.98,
+    44.74,
+    39.12,
+    33.02,
+    36.46,
+    46.04
+   ],
+   "idle_in_transaction": [
+    2.17,
+    2.53,
+    1.82,
+    2.39,
+    2.56,
+    1.19,
+    2.53,
+    1.66,
+    1.08,
+    2.71,
+    2.87,
+    1.29
+   ],
+   "db_cpu_pct": [
+    32.64,
+    28.36,
+    31.11,
+    25.26,
+    32.3,
+    26.83,
+    27.95,
+    32.07,
+    27.66,
+    24.81,
+    31.21,
+    32.37
+   ],
+   "tps": [
+    870.3,
+    966.83,
+    940.48,
+    839.96,
+    919.69,
+    973.26,
+    892.28,
+    928.13,
+    902.76,
+    955.34,
+    905.47,
+    869.25
+   ],
+   "avg_query_ms": [
+    4.65,
+    6.19,
+    7.07,
+    5.27,
+    6.18,
+    5.36,
+    4.98,
+    4.96,
+    7.08,
+    5.15,
+    5.43,
+    5.84
+   ],
+   "replication_lag_s": [
+    0.43,
+    0.3,
+    0.36,
+    0.28,
+    0.42,
+    0.15,
+    0.28,
+    0.2,
+    0.49,
+    0.41,
+    0.22,
+    0.19
+   ],
+   "lock_wait_count": [
+    0.0,
+    0.15,
+    0.05,
+    0.11,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "active_queries": [],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    39.13,
+    41.64,
+    27.7,
+    40.98,
+    35.96,
+    42.46,
+    37.91,
+    39.45,
+    31.07,
+    27.61,
+    36.85,
+    28.42
+   ],
+   "mem_pct": [
+    54.07,
+    52.71,
+    58.18,
+    58.97,
+    57.53,
+    55.48,
+    53.26,
+    52.91,
+    56.02,
+    51.61,
+    51.33,
+    58.27
+   ],
+   "disk_pct": [
+    48.25,
+    47.03,
+    47.29,
+    48.46,
+    48.97,
+    48.21,
+    47.14,
+    47.81,
+    48.76,
+    47.7,
+    47.82,
+    48.18
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    105.11,
+    112.84,
+    127.4,
+    119.33,
+    128.5,
+    137.21,
+    105.74,
+    120.46,
+    130.06,
+    102.49,
+    121.21,
+    100.49
+   ],
+   "error_rate_pct": [
+    0.25,
+    0.25,
+    0.3,
+    0.13,
+    0.21,
+    0.13,
+    0.07,
+    0.26,
+    0.22,
+    0.1,
+    0.15,
+    0.12
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    27.14,
+    31.28,
+    38.79,
+    37.73,
+    31.91,
+    35.77,
+    37.9,
+    40.99,
+    31.0,
+    30.61,
+    34.38,
+    40.85
+   ],
+   "mem_pct": [
+    53.88,
+    57.18,
+    56.68,
+    57.16,
+    51.47,
+    52.71,
+    51.85,
+    56.27,
+    52.71,
+    58.38,
+    54.9,
+    53.4
+   ],
+   "disk_pct": [
+    48.5,
+    47.84,
+    48.25,
+    47.09,
+    48.8,
+    47.57,
+    47.35,
+    48.31,
+    47.25,
+    48.87,
+    48.0,
+    47.27
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    118.2,
+    113.18,
+    106.54,
+    112.47,
+    120.23,
+    119.27,
+    129.97,
+    124.75,
+    131.27,
+    105.13,
+    108.62,
+    119.34
+   ],
+   "error_rate_pct": [
+    0.07,
+    0.19,
+    0.07,
+    0.1,
+    0.29,
+    0.22,
+    0.15,
+    0.32,
+    0.21,
+    0.16,
+    0.1,
+    0.13
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    27.35,
+    32.4,
+    35.28,
+    39.79,
+    38.32,
+    30.03,
+    38.29,
+    29.01,
+    32.61,
+    42.71,
+    31.08,
+    31.55
+   ],
+   "mem_pct": [
+    57.79,
+    53.66,
+    54.4,
+    52.17,
+    54.87,
+    53.89,
+    56.16,
+    58.04,
+    58.51,
+    57.21,
+    51.76,
+    58.71
+   ],
+   "disk_pct": [
+    48.81,
+    48.88,
+    48.61,
+    48.51,
+    48.28,
+    47.91,
+    47.19,
+    48.04,
+    47.5,
+    48.95,
+    47.26,
+    47.23
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    779.61,
+    0.0,
+    1436.89,
+    0.0,
+    1703.32,
+    1156.38,
+    30663.76,
+    31284.94,
+    31703.42,
+    32536.26,
+    31258.06,
+    29831.46
+   ],
+   "error_rate_pct": [
+    1.43,
+    0.79,
+    2.59,
+    0.0,
+    0.0,
+    0.0,
+    23.26,
+    25.76,
+    26.23,
+    26.78,
+    24.38,
+    26.29
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    42.5,
+    42.72,
+    34.97,
+    42.62,
+    41.22,
+    34.7,
+    34.22,
+    41.45,
+    31.83,
+    38.68,
+    39.94,
+    30.76
+   ],
+   "mem_pct": [
+    53.33,
+    52.2,
+    54.55,
+    53.69,
+    51.95,
+    52.29,
+    57.06,
+    58.73,
+    57.33,
+    57.08,
+    57.95,
+    57.55
+   ],
+   "disk_pct": [
+    48.7,
+    47.14,
+    47.95,
+    47.52,
+    48.08,
+    47.4,
+    48.27,
+    48.94,
+    48.68,
+    47.51,
+    47.91,
+    48.6
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    138.37,
+    101.84,
+    115.01,
+    100.01,
+    132.4,
+    127.32,
+    127.89,
+    118.74,
+    139.11,
+    104.38,
+    102.61,
+    125.04
+   ],
+   "error_rate_pct": [
+    0.15,
+    0.28,
+    0.22,
+    0.31,
+    0.24,
+    0.09,
+    0.31,
+    0.11,
+    0.26,
+    0.11,
+    0.11,
+    0.06
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    27.08,
+    40.97,
+    27.05,
+    30.87,
+    38.13,
+    30.67,
+    34.12,
+    37.15,
+    31.38,
+    41.69,
+    39.45,
+    39.45
+   ],
+   "mem_pct": [
+    55.59,
+    56.71,
+    55.7,
+    55.96,
+    52.23,
+    51.74,
+    56.77,
+    54.69,
+    53.64,
+    55.77,
+    55.27,
+    51.36
+   ],
+   "disk_pct": [
+    48.33,
+    47.7,
+    48.38,
+    47.77,
+    47.16,
+    48.06,
+    47.81,
+    48.47,
+    48.31,
+    48.94,
+    47.17,
+    47.16
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    101.21,
+    125.53,
+    135.14,
+    134.85,
+    128.93,
+    122.33,
+    134.78,
+    122.7,
+    128.0,
+    117.67,
+    107.51,
+    121.95
+   ],
+   "error_rate_pct": [
+    0.13,
+    0.15,
+    0.23,
+    0.2,
+    0.28,
+    0.19,
+    0.29,
+    0.26,
+    0.35,
+    0.17,
+    0.2,
+    0.23
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    37.97,
+    31.04,
+    28.95,
+    29.97,
+    35.85,
+    34.67,
+    39.41,
+    34.79,
+    39.8,
+    41.71,
+    36.63,
+    35.02
+   ],
+   "mem_pct": [
+    53.87,
+    55.34,
+    55.05,
+    54.91,
+    57.39,
+    51.45,
+    54.72,
+    58.71,
+    55.8,
+    56.49,
+    56.09,
+    53.95
+   ],
+   "disk_pct": [
+    47.3,
+    48.12,
+    48.5,
+    47.6,
+    47.35,
+    48.33,
+    48.42,
+    47.38,
+    47.31,
+    47.74,
+    47.16,
+    48.76
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    111.42,
+    105.65,
+    121.62,
+    123.41,
+    118.09,
+    116.44,
+    128.79,
+    105.36,
+    139.12,
+    109.5,
+    127.13,
+    126.57
+   ],
+   "error_rate_pct": [
+    0.26,
+    0.27,
+    0.3,
+    0.16,
+    0.29,
+    0.15,
+    0.16,
+    0.23,
+    0.24,
+    0.14,
+    0.24,
+    0.3
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    35.85,
+    27.15,
+    32.81,
+    30.08,
+    41.67,
+    41.2,
+    40.49,
+    30.34,
+    37.44,
+    42.69,
+    28.96,
+    28.37
+   ],
+   "mem_pct": [
+    52.25,
+    57.42,
+    55.24,
+    58.07,
+    54.09,
+    53.94,
+    53.53,
+    55.57,
+    56.75,
+    58.19,
+    55.08,
+    53.75
+   ],
+   "disk_pct": [
+    47.32,
+    48.27,
+    47.92,
+    47.8,
+    48.62,
+    47.9,
+    48.29,
+    47.76,
+    48.49,
+    47.3,
+    47.21,
+    47.91
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    111.15,
+    139.85,
+    101.24,
+    114.74,
+    132.04,
+    135.77,
+    117.39,
+    130.39,
+    130.46,
+    139.86,
+    129.33,
+    105.14
+   ],
+   "error_rate_pct": [
+    0.24,
+    0.05,
+    0.1,
+    0.13,
+    0.27,
+    0.31,
+    0.15,
+    0.22,
+    0.17,
+    0.12,
+    0.22,
+    0.27
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "search-api",
+   "version": "v1.28.6",
+   "deployed_at": "2026-12-03T02:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  }
+ ],
+ "dependencies": {
+  "shipping-partner-api": {
+   "status": "degraded",
+   "p95_ms": [
+    657.67,
+    511.37,
+    276.18,
+    296.08,
+    0.0,
+    430.82,
+    29558.41,
+    29542.13,
+    30432.76,
+    29608.44,
+    29880.46,
+    30025.85
+   ],
+   "error_rate_pct": [
+    2.33,
+    1.26,
+    0.07,
+    1.56,
+    1.95,
+    2.12,
+    74.26,
+    70.69,
+    67.01,
+    67.12,
+    72.22,
+    65.31
+   ]
+  },
+  "internal-auth": {
+   "status": "healthy",
+   "p95_ms": [
+    37.81,
+    44.46,
+    37.85,
+    36.38,
+    44.84,
+    39.35,
+    40.27,
+    42.1,
+    38.1,
+    41.37,
+    43.6,
+    38.75
+   ],
+   "error_rate_pct": [
+    0.07,
+    0.14,
+    0.14,
+    0.08,
+    0.13,
+    0.13,
+    0.13,
+    0.06,
+    0.09,
+    0.14,
+    0.13,
+    0.13
+   ]
+  }
+ },
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-05T13:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2027-04-02T13:00:00+00:00"
+  }
+ ],
+ "ground_truth": {
+  "root_cause_category": "upstream_dependency_failure",
+  "culprit_service": "shipping-partner-api",
+  "root_cause": "Third-party dependency shipping-partner-api is timing out; internal services and DB are healthy.",
+  "culprit_aliases": [
+   "shipping-partner-api"
+  ],
+  "expected_tools": [
+   "search_logs",
+   "get_dependency_status",
+   "get_db_metrics"
+  ],
+  "fix_actions": [
+   {
+    "action": "enable_circuit_breaker",
+    "service": "payments-api"
+   },
+   {
+    "action": "escalate"
+   }
+  ]
+ }
+}

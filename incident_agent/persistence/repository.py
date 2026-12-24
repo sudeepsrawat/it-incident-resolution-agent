@@ -1,0 +1,362 @@
+"""Persistence for incident history, agent traces, approvals, actions and the knowledge base.
+
+``PostgresRepository`` is the real implementation; ``MemoryRepository`` mirrors it
+for unit tests and quick offline runs.
+"""
+from __future__ import annotations
+
+import json
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Protocol
+
+import numpy as np
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+from psycopg_pool import AsyncConnectionPool
+
+MIGRATIONS_DIR = Path(__file__).parent / "migrations"
+
+INCIDENT_FIELDS = {
+    "status", "triage", "findings", "root_cause_category", "root_cause", "confidence",
+    "remediation_plan", "verification", "report_md", "metrics", "error", "resolved_at", "severity",
+}
+JSON_FIELDS = {"triage", "findings", "remediation_plan", "verification", "metrics", "alert"}
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _jsonable(v: Any) -> Any:
+    return json.loads(json.dumps(v, default=str))
+
+
+def cosine_top_k(query: list[float], rows: list[dict], k: int) -> list[dict]:
+    if not rows:
+        return []
+    mat = np.asarray([r["embedding"] for r in rows], dtype=np.float32)
+    q = np.asarray(query, dtype=np.float32)
+    sims = mat @ q / (np.linalg.norm(mat, axis=1) * np.linalg.norm(q) + 1e-9)
+    order = np.argsort(-sims)[:k]
+    return [{**{kk: vv for kk, vv in rows[i].items() if kk != "embedding"}, "score": float(sims[i])} for i in order]
+
+
+class Repository(Protocol):
+    async def create_incident(self, *, environment_id: str, alert: dict) -> dict: ...
+    async def update_incident(self, incident_id: str, **fields: Any) -> None: ...
+    async def get_incident(self, incident_id: str) -> dict | None: ...
+    async def list_incidents(self, limit: int = 50, status: str | None = None) -> list[dict]: ...
+    async def add_event(self, incident_id: str, node: str, event_type: str, payload: dict | None = None) -> None: ...
+    async def list_events(self, incident_id: str) -> list[dict]: ...
+    async def create_approval(self, incident_id: str, requested_actions: list[dict]) -> int: ...
+    async def decide_approval(self, incident_id: str, decision: str, approved_actions: list[dict],
+                              approver: str, comment: str | None) -> None: ...
+    async def get_pending_approval(self, incident_id: str) -> dict | None: ...
+    async def record_action(self, *, incident_id: str | None, environment_id: str, action: str, params: dict,
+                            risk: str, status: str, result: dict) -> None: ...
+    async def list_actions(self, *, environment_id: str | None = None, incident_id: str | None = None) -> list[dict]: ...
+    async def search_past_incidents(self, query: str, k: int = 3, exclude_id: str | None = None) -> list[dict]: ...
+    async def upsert_runbook_chunks(self, chunks: list[dict]) -> int: ...
+    async def runbook_vector_search(self, embedding: list[float], k: int) -> list[dict]: ...
+    async def runbook_keyword_search(self, query: str, k: int) -> list[dict]: ...
+    async def save_eval_run(self, run_id: str, config: dict, summary: dict, results: list[dict]) -> None: ...
+
+
+# --------------------------------------------------------------------------
+# PostgreSQL
+# --------------------------------------------------------------------------
+class PostgresRepository:
+    def __init__(self, pool: AsyncConnectionPool):
+        self.pool = pool
+        self.has_pgvector = False
+
+    @classmethod
+    async def connect(cls, dsn: str, migrate: bool = True) -> "PostgresRepository":
+        pool = AsyncConnectionPool(dsn, min_size=1, max_size=10, open=False,
+                                   kwargs={"autocommit": True, "row_factory": dict_row})
+        await pool.open(wait=True, timeout=15)
+        repo = cls(pool)
+        if migrate:
+            await repo.migrate()
+        await repo._detect_pgvector()
+        return repo
+
+    async def close(self) -> None:
+        await self.pool.close()
+
+    async def migrate(self) -> None:
+        async with self.pool.connection() as conn:
+            await conn.execute((MIGRATIONS_DIR / "001_init.sql").read_text(encoding="utf-8"))
+            avail = await (await conn.execute(
+                "SELECT 1 FROM pg_available_extensions WHERE name = 'vector'")).fetchone()
+            if avail:
+                await conn.execute((MIGRATIONS_DIR / "002_pgvector.sql").read_text(encoding="utf-8"))
+
+    async def _detect_pgvector(self) -> None:
+        async with self.pool.connection() as conn:
+            row = await (await conn.execute(
+                "SELECT 1 FROM information_schema.columns WHERE table_name='runbook_chunks' "
+                "AND column_name='embedding_vec'")).fetchone()
+            self.has_pgvector = bool(row)
+
+    # ---- incidents ----
+    async def create_incident(self, *, environment_id: str, alert: dict) -> dict:
+        iid = str(uuid.uuid4())
+        async with self.pool.connection() as conn:
+            row = await (await conn.execute(
+                """INSERT INTO incidents (id, thread_id, environment_id, title, service, severity, alert)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING *""",
+                (iid, iid, environment_id, alert.get("title", "untitled"), alert.get("service"),
+                 alert.get("severity"), Jsonb(_jsonable(alert))))).fetchone()
+        return row
+
+    async def update_incident(self, incident_id: str, **fields: Any) -> None:
+        cols = {k: v for k, v in fields.items() if k in INCIDENT_FIELDS}
+        if not cols:
+            return
+        sets, vals = [], []
+        for k, v in cols.items():
+            sets.append(f"{k} = %s")
+            vals.append(Jsonb(_jsonable(v)) if k in JSON_FIELDS and v is not None else v)
+        sets.append("updated_at = now()")
+        async with self.pool.connection() as conn:
+            await conn.execute(f"UPDATE incidents SET {', '.join(sets)} WHERE id = %s", (*vals, incident_id))
+
+    async def get_incident(self, incident_id: str) -> dict | None:
+        async with self.pool.connection() as conn:
+            return await (await conn.execute(
+                "SELECT * FROM incidents WHERE id = %s", (incident_id,))).fetchone()
+
+    async def list_incidents(self, limit: int = 50, status: str | None = None) -> list[dict]:
+        q = ("SELECT id, title, service, severity, status, root_cause_category, confidence, created_at, "
+             "resolved_at FROM incidents")
+        args: tuple = ()
+        if status:
+            q += " WHERE status = %s"
+            args = (status,)
+        q += " ORDER BY created_at DESC LIMIT %s"
+        async with self.pool.connection() as conn:
+            return await (await conn.execute(q, (*args, limit))).fetchall()
+
+    # ---- events / trace ----
+    async def add_event(self, incident_id: str, node: str, event_type: str, payload: dict | None = None) -> None:
+        async with self.pool.connection() as conn:
+            await conn.execute(
+                "INSERT INTO incident_events (incident_id, node, event_type, payload) VALUES (%s, %s, %s, %s)",
+                (incident_id, node, event_type, Jsonb(_jsonable(payload or {}))))
+
+    async def list_events(self, incident_id: str) -> list[dict]:
+        async with self.pool.connection() as conn:
+            return await (await conn.execute(
+                "SELECT ts, node, event_type, payload FROM incident_events WHERE incident_id = %s ORDER BY id",
+                (incident_id,))).fetchall()
+
+    # ---- approvals ----
+    async def create_approval(self, incident_id: str, requested_actions: list[dict]) -> int:
+        async with self.pool.connection() as conn:
+            row = await (await conn.execute(
+                "INSERT INTO approvals (incident_id, requested_actions) VALUES (%s, %s) RETURNING id",
+                (incident_id, Jsonb(_jsonable(requested_actions))))).fetchone()
+        return row["id"]
+
+    async def decide_approval(self, incident_id: str, decision: str, approved_actions: list[dict],
+                              approver: str, comment: str | None) -> None:
+        async with self.pool.connection() as conn:
+            await conn.execute(
+                """UPDATE approvals SET decision=%s, approved_actions=%s, approver=%s, comment=%s, decided_at=now()
+                   WHERE id = (SELECT id FROM approvals WHERE incident_id=%s AND decision IS NULL
+                               ORDER BY id DESC LIMIT 1)""",
+                (decision, Jsonb(_jsonable(approved_actions)), approver, comment, incident_id))
+
+    async def get_pending_approval(self, incident_id: str) -> dict | None:
+        async with self.pool.connection() as conn:
+            return await (await conn.execute(
+                "SELECT * FROM approvals WHERE incident_id=%s AND decision IS NULL ORDER BY id DESC LIMIT 1",
+                (incident_id,))).fetchone()
+
+    # ---- remediation actions ----
+    async def record_action(self, *, incident_id: str | None, environment_id: str, action: str, params: dict,
+                            risk: str, status: str, result: dict) -> None:
+        async with self.pool.connection() as conn:
+            await conn.execute(
+                """INSERT INTO remediation_actions (incident_id, environment_id, action, params, risk, status, result)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+                (incident_id, environment_id, action, Jsonb(_jsonable(params)), risk, status,
+                 Jsonb(_jsonable(result))))
+
+    async def list_actions(self, *, environment_id: str | None = None, incident_id: str | None = None) -> list[dict]:
+        if environment_id:
+            q, a = "SELECT * FROM remediation_actions WHERE environment_id=%s ORDER BY id", (environment_id,)
+        else:
+            q, a = "SELECT * FROM remediation_actions WHERE incident_id=%s ORDER BY id", (incident_id,)
+        async with self.pool.connection() as conn:
+            return await (await conn.execute(q, a)).fetchall()
+
+    async def search_past_incidents(self, query: str, k: int = 3, exclude_id: str | None = None) -> list[dict]:
+        async with self.pool.connection() as conn:
+            return await (await conn.execute(
+                """SELECT id, title, root_cause_category, root_cause, remediation_plan, status, created_at,
+                          ts_rank(search_tsv, q) AS score
+                   FROM incidents, websearch_to_tsquery('english', %s) q
+                   WHERE search_tsv @@ q AND status IN ('resolved', 'unresolved') AND id::text <> %s
+                   ORDER BY score DESC LIMIT %s""",
+                (_or_query(query), exclude_id or "", k))).fetchall()
+
+    # ---- knowledge base ----
+    async def upsert_runbook_chunks(self, chunks: list[dict]) -> int:
+        async with self.pool.connection() as conn:
+            for c in chunks:
+                await conn.execute(
+                    """INSERT INTO runbook_chunks (doc_id, title, section, content, embedding)
+                       VALUES (%s, %s, %s, %s, %s)
+                       ON CONFLICT (doc_id, section) DO UPDATE
+                       SET title=EXCLUDED.title, content=EXCLUDED.content, embedding=EXCLUDED.embedding""",
+                    (c["doc_id"], c["title"], c["section"], c["content"], c["embedding"]))
+            if self.has_pgvector:
+                await conn.execute("UPDATE runbook_chunks SET embedding_vec = embedding::vector")
+        return len(chunks)
+
+    async def runbook_vector_search(self, embedding: list[float], k: int) -> list[dict]:
+        async with self.pool.connection() as conn:
+            if self.has_pgvector:
+                return await (await conn.execute(
+                    """SELECT doc_id, title, section, content, 1 - (embedding_vec <=> %s::real[]::vector) AS score
+                       FROM runbook_chunks ORDER BY embedding_vec <=> %s::real[]::vector LIMIT %s""",
+                    (embedding, embedding, k))).fetchall()
+            rows = await (await conn.execute(
+                "SELECT doc_id, title, section, content, embedding FROM runbook_chunks")).fetchall()
+        return cosine_top_k(embedding, rows, k)
+
+    async def runbook_keyword_search(self, query: str, k: int) -> list[dict]:
+        async with self.pool.connection() as conn:
+            return await (await conn.execute(
+                """SELECT doc_id, title, section, content, ts_rank(tsv, q) AS score
+                   FROM runbook_chunks, websearch_to_tsquery('english', %s) q
+                   WHERE tsv @@ q ORDER BY score DESC LIMIT %s""",
+                (_or_query(query), k))).fetchall()
+
+    # ---- eval ----
+    async def save_eval_run(self, run_id: str, config: dict, summary: dict, results: list[dict]) -> None:
+        async with self.pool.connection() as conn:
+            await conn.execute("INSERT INTO eval_runs (id, config, summary) VALUES (%s, %s, %s)",
+                               (run_id, Jsonb(_jsonable(config)), Jsonb(_jsonable(summary))))
+            for r in results:
+                await conn.execute(
+                    "INSERT INTO eval_results (run_id, scenario_id, incident_id, result) VALUES (%s, %s, %s, %s)",
+                    (run_id, r["scenario_id"], r.get("incident_id"), Jsonb(_jsonable(r))))
+
+
+def _or_query(text: str) -> str:
+    """websearch_to_tsquery ANDs terms; OR them so long natural-language queries still match."""
+    words = [w for w in "".join(ch if ch.isalnum() else " " for ch in text).split() if len(w) > 2]
+    return " or ".join(words[:30]) or text
+
+
+# --------------------------------------------------------------------------
+# In-memory (tests / offline)
+# --------------------------------------------------------------------------
+class MemoryRepository:
+    has_pgvector = False
+
+    def __init__(self) -> None:
+        self.incidents: dict[str, dict] = {}
+        self.events: list[dict] = []
+        self.approvals: list[dict] = []
+        self.actions: list[dict] = []
+        self.chunks: list[dict] = []
+        self.eval_runs: list[dict] = []
+
+    async def close(self) -> None:
+        pass
+
+    async def create_incident(self, *, environment_id: str, alert: dict) -> dict:
+        iid = str(uuid.uuid4())
+        row = {"id": iid, "thread_id": iid, "environment_id": environment_id, "title": alert.get("title"),
+               "service": alert.get("service"), "severity": alert.get("severity"), "alert": alert,
+               "status": "open", "created_at": _now(), "updated_at": _now(), "resolved_at": None}
+        self.incidents[iid] = row
+        return dict(row)
+
+    async def update_incident(self, incident_id: str, **fields: Any) -> None:
+        self.incidents[incident_id].update({k: v for k, v in fields.items() if k in INCIDENT_FIELDS},
+                                           updated_at=_now())
+
+    async def get_incident(self, incident_id: str) -> dict | None:
+        r = self.incidents.get(incident_id)
+        return dict(r) if r else None
+
+    async def list_incidents(self, limit: int = 50, status: str | None = None) -> list[dict]:
+        rows = [r for r in self.incidents.values() if not status or r["status"] == status]
+        return sorted(rows, key=lambda r: r["created_at"], reverse=True)[:limit]
+
+    async def add_event(self, incident_id: str, node: str, event_type: str, payload: dict | None = None) -> None:
+        self.events.append({"incident_id": incident_id, "ts": _now(), "node": node, "event_type": event_type,
+                            "payload": _jsonable(payload or {})})
+
+    async def list_events(self, incident_id: str) -> list[dict]:
+        return [e for e in self.events if e["incident_id"] == incident_id]
+
+    async def create_approval(self, incident_id: str, requested_actions: list[dict]) -> int:
+        self.approvals.append({"id": len(self.approvals) + 1, "incident_id": incident_id,
+                               "requested_actions": requested_actions, "decision": None})
+        return len(self.approvals)
+
+    async def decide_approval(self, incident_id: str, decision: str, approved_actions: list[dict],
+                              approver: str, comment: str | None) -> None:
+        pending = await self.get_pending_approval(incident_id)
+        if pending:
+            pending.update(decision=decision, approved_actions=approved_actions, approver=approver,
+                           comment=comment, decided_at=_now())
+
+    async def get_pending_approval(self, incident_id: str) -> dict | None:
+        for a in reversed(self.approvals):
+            if a["incident_id"] == incident_id and a["decision"] is None:
+                return a
+        return None
+
+    async def record_action(self, *, incident_id: str | None, environment_id: str, action: str, params: dict,
+                            risk: str, status: str, result: dict) -> None:
+        self.actions.append({"incident_id": incident_id, "environment_id": environment_id, "action": action,
+                             "params": params, "risk": risk, "status": status, "result": result})
+
+    async def list_actions(self, *, environment_id: str | None = None, incident_id: str | None = None) -> list[dict]:
+        if environment_id:
+            return [a for a in self.actions if a["environment_id"] == environment_id]
+        return [a for a in self.actions if a["incident_id"] == incident_id]
+
+    async def search_past_incidents(self, query: str, k: int = 3, exclude_id: str | None = None) -> list[dict]:
+        terms = set(_or_query(query).lower().split(" or "))
+        scored = []
+        for r in self.incidents.values():
+            if r["id"] == exclude_id or r["status"] not in ("resolved", "unresolved"):
+                continue
+            text = f"{r.get('title')} {r.get('root_cause')} {r.get('root_cause_category')}".lower()
+            s = sum(t in text for t in terms)
+            if s:
+                scored.append((s, r))
+        return [dict(r, score=s) for s, r in sorted(scored, key=lambda x: -x[0])[:k]]
+
+    async def upsert_runbook_chunks(self, chunks: list[dict]) -> int:
+        keyed = {(c["doc_id"], c["section"]): c for c in self.chunks}
+        keyed.update({(c["doc_id"], c["section"]): c for c in chunks})
+        self.chunks = list(keyed.values())
+        return len(chunks)
+
+    async def runbook_vector_search(self, embedding: list[float], k: int) -> list[dict]:
+        return cosine_top_k(embedding, self.chunks, k)
+
+    async def runbook_keyword_search(self, query: str, k: int) -> list[dict]:
+        terms = set(_or_query(query).lower().split(" or "))
+        scored = []
+        for c in self.chunks:
+            text = f"{c['title']} {c['section']} {c['content']}".lower()
+            s = sum(t in text for t in terms)
+            if s:
+                scored.append((s, c))
+        return [{**{kk: vv for kk, vv in c.items() if kk != "embedding"}, "score": float(s)}
+                for s, c in sorted(scored, key=lambda x: -x[0])[:k]]
+
+    async def save_eval_run(self, run_id: str, config: dict, summary: dict, results: list[dict]) -> None:
+        self.eval_runs.append({"id": run_id, "config": config, "summary": summary, "results": results})

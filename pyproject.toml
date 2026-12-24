@@ -1,0 +1,40 @@
+[project]
+name = "incident-agent"
+version = "0.1.0"
+description = "AI IT Incident Resolution Agent: LangGraph multi-agent investigation with local Ollama models"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.3",
+    "langgraph-checkpoint-postgres>=3.3",
+    "langchain-core>=1.9",
+    "langchain-ollama>=1.2",
+    "langchain-mcp-adapters>=0.3",
+    "mcp>=1.30",
+    "psycopg[binary,pool]>=3.3",
+    "fastapi>=0.168",
+    "uvicorn[standard]>=0.58",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "langfuse>=5.3",
+    "httpx>=0.29",
+    "numpy>=2.5",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "pytest-asyncio>=1.5"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["incident_agent*", "mcp_server*", "eval*"]
+
+[tool.setuptools.package-data]
+incident_agent = ["persistence/migrations/*.sql"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

@@ -1,0 +1,2761 @@
+{
+ "id": "bad_deployment-00",
+ "category": "bad_deployment",
+ "alert": {
+  "title": "payments-api: error rate above 40%",
+  "service": "payments-api",
+  "severity": "critical",
+  "description": "Error rate on payments-api jumped from <1% to 45%.",
+  "fired_at": "2026-12-01T17:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-01T16:00:07.138944+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=78"
+  },
+  {
+   "ts": "2026-12-01T16:00:19.566509+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=145"
+  },
+  {
+   "ts": "2026-12-01T16:00:41.091788+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:00:51.857511+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=110"
+  },
+  {
+   "ts": "2026-12-01T16:02:21.984220+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-01T16:02:23.154896+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=144"
+  },
+  {
+   "ts": "2026-12-01T16:02:25.557064+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:02:36.301552+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:02:57.233794+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=128"
+  },
+  {
+   "ts": "2026-12-01T16:03:05.959135+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:03:18.345609+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:03:18.794134+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=20"
+  },
+  {
+   "ts": "2026-12-01T16:03:30.713718+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:03:46.334965+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:03:57.956725+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=59"
+  },
+  {
+   "ts": "2026-12-01T16:04:24.287267+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=81"
+  },
+  {
+   "ts": "2026-12-01T16:04:46.169328+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:04:56.133641+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:05:37.883485+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=198"
+  },
+  {
+   "ts": "2026-12-01T16:05:51.575652+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=242"
+  },
+  {
+   "ts": "2026-12-01T16:05:56.176583+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=393"
+  },
+  {
+   "ts": "2026-12-01T16:06:45.807533+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=160"
+  },
+  {
+   "ts": "2026-12-01T16:06:59.228954+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:07:18.015377+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=77"
+  },
+  {
+   "ts": "2026-12-01T16:07:21.112008+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:08:08.089968+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:08:09.139031+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:08:15.258055+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:08:53.711043+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:09:33.422974+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=102"
+  },
+  {
+   "ts": "2026-12-01T16:09:37.660088+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:09:43.042542+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:09:54.701911+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=474"
+  },
+  {
+   "ts": "2026-12-01T16:09:55.536068+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=269"
+  },
+  {
+   "ts": "2026-12-01T16:10:20.681829+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-01T16:10:47.875926+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:11:42.787679+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:11:56.944146+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=108"
+  },
+  {
+   "ts": "2026-12-01T16:12:23.128314+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:12:23.518226+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=354"
+  },
+  {
+   "ts": "2026-12-01T16:12:40.464025+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:12:44.158071+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:12:55.102761+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=238"
+  },
+  {
+   "ts": "2026-12-01T16:13:01.786449+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=28"
+  },
+  {
+   "ts": "2026-12-01T16:13:03.930196+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=326"
+  },
+  {
+   "ts": "2026-12-01T16:13:08.577453+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:13:33.402177+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=424"
+  },
+  {
+   "ts": "2026-12-01T16:13:35.376958+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-01T16:13:51.200923+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:14:05.091632+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-01T16:14:07.840829+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-01T16:14:08.900198+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:14:20.784557+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=69"
+  },
+  {
+   "ts": "2026-12-01T16:14:31.205849+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=131"
+  },
+  {
+   "ts": "2026-12-01T16:14:55.890031+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=244"
+  },
+  {
+   "ts": "2026-12-01T16:15:09.243281+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-01T16:15:13.528697+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:15:44.103354+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=290"
+  },
+  {
+   "ts": "2026-12-01T16:16:14.026463+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-01T16:16:33.090288+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=111"
+  },
+  {
+   "ts": "2026-12-01T16:16:51.787574+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:17:10.639007+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:17:17.531770+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:17:21.510061+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=88"
+  },
+  {
+   "ts": "2026-12-01T16:17:24.259299+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:17:36.757621+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=92"
+  },
+  {
+   "ts": "2026-12-01T16:17:40.217776+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:17:43.006714+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:17:59.110622+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:18:29.559028+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-01T16:18:36.192318+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:18:49.505118+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:18:52.007808+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:19:29.750434+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:20:29.007333+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=334"
+  },
+  {
+   "ts": "2026-12-01T16:20:30.590149+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-01T16:20:34.567810+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=220"
+  },
+  {
+   "ts": "2026-12-01T16:21:01.674848+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:22:48.687840+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=64"
+  },
+  {
+   "ts": "2026-12-01T16:22:49.460567+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:22:52.084966+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=50"
+  },
+  {
+   "ts": "2026-12-01T16:22:57.822782+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=351"
+  },
+  {
+   "ts": "2026-12-01T16:23:18.398332+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:23:37.726886+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-01T16:23:38.954720+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:23:49.502562+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:23:56.885260+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-01T16:24:05.710959+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:24:36.363512+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=49"
+  },
+  {
+   "ts": "2026-12-01T16:24:37.795815+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-01T16:24:45.853175+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=52"
+  },
+  {
+   "ts": "2026-12-01T16:24:52.504492+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:24:55.454744+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:25:22.651449+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=174"
+  },
+  {
+   "ts": "2026-12-01T16:25:42.409895+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:26:04.054840+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-01T16:26:23.195153+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=16"
+  },
+  {
+   "ts": "2026-12-01T16:26:35.396810+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=48"
+  },
+  {
+   "ts": "2026-12-01T16:26:44.705606+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:26:46.243248+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=405"
+  },
+  {
+   "ts": "2026-12-01T16:26:50.419778+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-01T16:27:21.045135+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:27:22.528039+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=242"
+  },
+  {
+   "ts": "2026-12-01T16:27:24.937168+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:27:30.249116+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:27:39.644096+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:27:53.937537+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=197"
+  },
+  {
+   "ts": "2026-12-01T16:28:01.231026+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=152"
+  },
+  {
+   "ts": "2026-12-01T16:28:16.431831+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=21"
+  },
+  {
+   "ts": "2026-12-01T16:28:27.373560+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:29:11.611804+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-01T16:29:41.182990+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:29:41.363902+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-01T16:29:49.377572+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:30:07.779261+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=43"
+  },
+  {
+   "ts": "2026-12-01T16:30:13.004391+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-01T16:30:13.545963+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:30:24.956227+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:30:29.816505+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:30:40.616856+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:30:57.668247+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=150"
+  },
+  {
+   "ts": "2026-12-01T16:31:04.809055+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=128"
+  },
+  {
+   "ts": "2026-12-01T16:31:06.468708+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=146"
+  },
+  {
+   "ts": "2026-12-01T16:31:29.254112+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-01T16:32:09.289707+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:32:13.068353+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:32:19.717602+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:32:29.467295+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-01T16:32:38.363108+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=81"
+  },
+  {
+   "ts": "2026-12-01T16:32:46.229026+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-01T16:32:57.328058+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=246"
+  },
+  {
+   "ts": "2026-12-01T16:33:00.040172+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:33:08.390142+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:33:20.687190+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-01T16:33:33.825554+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=48"
+  },
+  {
+   "ts": "2026-12-01T16:33:40.289326+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=168"
+  },
+  {
+   "ts": "2026-12-01T16:33:46.260699+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:33:46.858332+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=49"
+  },
+  {
+   "ts": "2026-12-01T16:33:52.010486+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "starting payments-api version=v4.7.2"
+  },
+  {
+   "ts": "2026-12-01T16:33:55.266216+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "starting payments-api version=v4.7.2"
+  },
+  {
+   "ts": "2026-12-01T16:34:04.803846+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:34:13.847836+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:34:20.283975+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "starting payments-api version=v4.7.2"
+  },
+  {
+   "ts": "2026-12-01T16:34:32.190898+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:34:37.178542+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:34:37.985151+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:34:47.309259+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-01T16:35:05.424527+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:35:07.979439+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:35:12.865117+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:35:13.218934+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:35:16.592587+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:35:24.631121+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:35:37.424222+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:35:40.654906+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=38"
+  },
+  {
+   "ts": "2026-12-01T16:35:48.300880+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:35:50.173336+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=315"
+  },
+  {
+   "ts": "2026-12-01T16:35:57.247443+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:35:58.577936+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:36:01.850522+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:36:08.209147+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:36:09.826532+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-01T16:36:11.682908+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=178"
+  },
+  {
+   "ts": "2026-12-01T16:36:14.642966+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-01T16:36:19.356997+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:36:28.372548+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:36:32.481966+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:36:39.884706+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:36:42.203786+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:36:48.429135+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=500"
+  },
+  {
+   "ts": "2026-12-01T16:36:56.905544+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:37:19.358513+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:37:25.579204+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:37:33.297255+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:37:36.199233+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:37:38.188139+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:37:39.281917+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:37:41.006078+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:37:43.047481+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:37:47.623482+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:38:05.608795+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:38:12.321042+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:38:12.998535+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:38:25.457771+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=33"
+  },
+  {
+   "ts": "2026-12-01T16:38:35.173712+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:38:45.121458+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:38:49.372597+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=403"
+  },
+  {
+   "ts": "2026-12-01T16:38:55.694452+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:38:56.022922+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:39:11.441514+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:39:19.971178+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-01T16:39:28.047346+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:39:29.182960+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=179"
+  },
+  {
+   "ts": "2026-12-01T16:39:32.802369+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:39:36.512976+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:39:44.253506+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=222"
+  },
+  {
+   "ts": "2026-12-01T16:39:44.595984+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:39:48.137448+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:40:05.581473+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=482"
+  },
+  {
+   "ts": "2026-12-01T16:40:05.812491+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:40:13.170606+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-01T16:40:14.552463+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:40:18.247777+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:40:20.086906+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=134"
+  },
+  {
+   "ts": "2026-12-01T16:40:22.931512+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=61"
+  },
+  {
+   "ts": "2026-12-01T16:40:26.959340+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:40:29.466170+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:40:35.664616+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:40:40.385199+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:40:53.188050+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=171"
+  },
+  {
+   "ts": "2026-12-01T16:40:54.388226+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-01T16:40:55.511739+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:41:03.261094+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-01T16:41:07.883097+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:41:29.857848+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:41:49.729054+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:41:52.986081+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-01T16:42:01.194315+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:42:08.620182+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:42:17.663072+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:42:24.257468+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=141"
+  },
+  {
+   "ts": "2026-12-01T16:42:48.513970+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:42:50.488015+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:42:51.281910+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:42:53.012203+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:43:20.542064+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-01T16:43:26.830926+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=107"
+  },
+  {
+   "ts": "2026-12-01T16:43:29.612534+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:43:48.586375+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:43:57.231046+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=126"
+  },
+  {
+   "ts": "2026-12-01T16:44:05.146720+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:44:12.410642+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:44:24.863027+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:44:41.022903+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:44:53.626929+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=17"
+  },
+  {
+   "ts": "2026-12-01T16:44:56.802397+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:45:12.583212+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:45:25.499869+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:45:31.068380+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:45:42.326893+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=95"
+  },
+  {
+   "ts": "2026-12-01T16:45:47.334769+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:45:53.851982+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:46:13.743220+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=373"
+  },
+  {
+   "ts": "2026-12-01T16:46:31.887945+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=385"
+  },
+  {
+   "ts": "2026-12-01T16:46:45.492884+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:47:00.853281+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=124"
+  },
+  {
+   "ts": "2026-12-01T16:47:05.409947+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=47"
+  },
+  {
+   "ts": "2026-12-01T16:47:13.413090+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-01T16:47:29.390101+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:47:32.475489+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=68"
+  },
+  {
+   "ts": "2026-12-01T16:47:33.121797+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:47:33.337345+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:47:44.704208+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=146"
+  },
+  {
+   "ts": "2026-12-01T16:47:50.402173+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:47:59.798318+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:48:17.249077+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:48:41.267000+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:48:48.957628+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-01T16:49:16.993378+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:49:20.155384+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:49:30.210140+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:49:30.555943+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=144"
+  },
+  {
+   "ts": "2026-12-01T16:49:30.789565+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-01T16:49:30.841683+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:49:37.626160+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-01T16:49:43.560797+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:49:47.928137+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=62"
+  },
+  {
+   "ts": "2026-12-01T16:49:54.100713+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:50:07.993597+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:50:15.731630+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:50:17.330616+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=29"
+  },
+  {
+   "ts": "2026-12-01T16:50:24.115761+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:50:27.430931+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:50:41.381133+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=76"
+  },
+  {
+   "ts": "2026-12-01T16:51:10.076850+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=38"
+  },
+  {
+   "ts": "2026-12-01T16:51:23.219817+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:51:30.340306+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=347"
+  },
+  {
+   "ts": "2026-12-01T16:51:42.952291+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=39"
+  },
+  {
+   "ts": "2026-12-01T16:52:18.836273+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-01T16:52:31.402599+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:52:31.618331+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:52:34.911631+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-01T16:52:38.453908+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:52:42.425645+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:52:44.134379+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:52:50.626202+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-01T16:53:18.811195+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:53:25.198924+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:53:27.921571+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-01T16:53:32.767853+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:53:40.979725+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:53:53.505767+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-01T16:53:59.118101+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:54:00.743463+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=161"
+  },
+  {
+   "ts": "2026-12-01T16:54:19.745752+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:54:25.521292+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:54:27.867326+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-01T16:54:37.506762+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=172"
+  },
+  {
+   "ts": "2026-12-01T16:54:50.666877+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-01T16:55:03.817410+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:55:07.713779+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:55:14.924206+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:55:17.260566+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:55:27.946837+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:55:36.384416+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:55:37.372031+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:55:40.668502+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:55:41.124216+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:55:45.787213+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=336"
+  },
+  {
+   "ts": "2026-12-01T16:55:51.955925+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-01T16:55:57.994698+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:55:59.564692+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=480"
+  },
+  {
+   "ts": "2026-12-01T16:55:59.973341+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:56:14.916088+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:56:23.407972+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:56:23.481751+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=252"
+  },
+  {
+   "ts": "2026-12-01T16:56:27.471284+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-01T16:56:29.913633+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:56:30.773349+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:56:36.614750+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:56:41.262473+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:56:45.042396+00:00",
+   "service": "auth-service",
+   "level": "WARN",
+   "message": "JWT signing key rotation scheduled in 7 days"
+  },
+  {
+   "ts": "2026-12-01T16:57:01.920927+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:57:02.667763+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:57:11.394817+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:57:13.210696+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:57:52.737648+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:58:03.341086+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:58:17.702683+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:58:22.861070+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:58:27.800565+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:58:33.464000+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:58:41.832074+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-01T16:58:48.059235+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-01T16:59:05.164155+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:59:20.272282+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:59:28.127758+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  },
+  {
+   "ts": "2026-12-01T16:59:30.294874+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:59:50.321251+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T16:59:54.734118+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "POST /v1/payments 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-01T17:00:00+00:00",
+   "service": "auth-service",
+   "level": "WARN",
+   "message": "JWT signing key rotation scheduled in 7 days"
+  },
+  {
+   "ts": "2026-12-01T17:00:00+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-01T17:00:00+00:00",
+   "service": "payments-api",
+   "level": "ERROR",
+   "message": "Unhandled exception in request handler: KeyError: 'PAYMENT_PROVIDER_URL'"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    38.95,
+    34.42,
+    39.62,
+    45.6,
+    43.27,
+    41.36,
+    32.02,
+    39.75,
+    40.31,
+    46.59,
+    44.39,
+    45.01
+   ],
+   "idle_in_transaction": [
+    2.9,
+    2.93,
+    2.29,
+    2.47,
+    1.55,
+    1.89,
+    2.5,
+    2.08,
+    2.57,
+    1.54,
+    1.31,
+    2.56
+   ],
+   "db_cpu_pct": [
+    26.22,
+    25.12,
+    27.42,
+    32.25,
+    30.89,
+    25.91,
+    35.24,
+    31.02,
+    34.51,
+    30.94,
+    34.45,
+    29.58
+   ],
+   "tps": [
+    941.59,
+    828.92,
+    873.04,
+    946.06,
+    873.79,
+    961.43,
+    961.77,
+    873.39,
+    904.61,
+    822.91,
+    908.94,
+    971.09
+   ],
+   "avg_query_ms": [
+    4.6,
+    5.13,
+    5.88,
+    7.22,
+    6.94,
+    7.04,
+    6.1,
+    4.74,
+    4.68,
+    6.23,
+    5.58,
+    7.16
+   ],
+   "replication_lag_s": [
+    0.16,
+    0.22,
+    0.26,
+    0.5,
+    0.23,
+    0.39,
+    0.25,
+    0.22,
+    0.48,
+    0.12,
+    0.2,
+    0.14
+   ],
+   "lock_wait_count": [
+    0.07,
+    0.39,
+    0.0,
+    0.1,
+    0.34,
+    0.0,
+    0.0,
+    0.0,
+    0.37,
+    0.0,
+    0.18,
+    0.22
+   ]
+  },
+  "active_queries": [],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    33.28,
+    36.18,
+    27.07,
+    34.99,
+    40.77,
+    39.67,
+    27.55,
+    33.3,
+    28.84,
+    34.68,
+    36.2,
+    33.41
+   ],
+   "mem_pct": [
+    53.14,
+    55.58,
+    56.48,
+    57.02,
+    51.8,
+    57.62,
+    57.79,
+    53.89,
+    51.58,
+    51.45,
+    58.49,
+    56.5
+   ],
+   "disk_pct": [
+    48.51,
+    48.92,
+    47.82,
+    47.71,
+    48.88,
+    48.08,
+    48.71,
+    48.97,
+    47.29,
+    48.5,
+    48.16,
+    48.97
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    125.22,
+    108.91,
+    136.61,
+    110.75,
+    108.35,
+    110.11,
+    135.96,
+    100.51,
+    134.38,
+    117.6,
+    115.84,
+    110.7
+   ],
+   "error_rate_pct": [
+    0.16,
+    0.29,
+    0.31,
+    0.26,
+    0.19,
+    0.23,
+    0.12,
+    0.06,
+    0.33,
+    0.33,
+    0.13,
+    0.27
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    28.6,
+    30.01,
+    31.13,
+    39.72,
+    41.08,
+    38.06,
+    38.66,
+    28.49,
+    35.43,
+    31.09,
+    29.41,
+    36.39
+   ],
+   "mem_pct": [
+    51.78,
+    54.01,
+    54.0,
+    55.42,
+    55.99,
+    57.4,
+    57.53,
+    52.7,
+    58.59,
+    57.24,
+    54.07,
+    56.48
+   ],
+   "disk_pct": [
+    48.58,
+    47.58,
+    47.06,
+    47.15,
+    47.28,
+    48.85,
+    48.13,
+    48.54,
+    47.95,
+    47.28,
+    48.1,
+    47.79
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    116.92,
+    119.75,
+    106.94,
+    120.47,
+    117.93,
+    118.62,
+    115.14,
+    115.68,
+    127.24,
+    107.52,
+    134.91,
+    124.09
+   ],
+   "error_rate_pct": [
+    0.12,
+    0.35,
+    0.22,
+    0.24,
+    0.15,
+    0.21,
+    0.06,
+    0.23,
+    0.24,
+    0.28,
+    0.26,
+    0.21
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    27.06,
+    33.77,
+    39.62,
+    31.01,
+    34.05,
+    42.01,
+    30.67,
+    34.6,
+    37.74,
+    29.35,
+    28.59,
+    34.59
+   ],
+   "mem_pct": [
+    55.21,
+    51.06,
+    54.9,
+    58.97,
+    56.0,
+    57.84,
+    51.92,
+    58.92,
+    58.83,
+    57.91,
+    55.95,
+    51.59
+   ],
+   "disk_pct": [
+    47.38,
+    47.74,
+    48.27,
+    48.52,
+    48.88,
+    48.53,
+    47.45,
+    47.85,
+    48.37,
+    48.39,
+    47.59,
+    47.31
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    137.14,
+    143.84,
+    100.95,
+    128.89,
+    143.4,
+    94.89,
+    145.22,
+    416.82,
+    410.08,
+    427.4,
+    368.23,
+    425.04
+   ],
+   "error_rate_pct": [
+    0.0,
+    0.0,
+    0.12,
+    3.22,
+    0.0,
+    0.0,
+    2.1,
+    42.65,
+    45.07,
+    44.0,
+    48.22,
+    48.81
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    39.4,
+    41.21,
+    42.54,
+    27.1,
+    39.27,
+    34.89,
+    42.03,
+    40.29,
+    31.21,
+    32.87,
+    38.32,
+    32.5
+   ],
+   "mem_pct": [
+    51.53,
+    51.59,
+    52.44,
+    52.44,
+    58.78,
+    55.71,
+    56.99,
+    57.26,
+    53.8,
+    53.65,
+    55.01,
+    52.59
+   ],
+   "disk_pct": [
+    48.18,
+    47.58,
+    48.48,
+    47.82,
+    47.28,
+    48.47,
+    48.74,
+    48.16,
+    47.05,
+    47.21,
+    47.31,
+    47.77
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    101.79,
+    135.95,
+    113.35,
+    120.91,
+    134.72,
+    122.34,
+    132.6,
+    114.58,
+    106.93,
+    132.08,
+    100.56,
+    117.62
+   ],
+   "error_rate_pct": [
+    0.29,
+    0.19,
+    0.22,
+    0.27,
+    0.21,
+    0.1,
+    0.22,
+    0.31,
+    0.29,
+    0.08,
+    0.22,
+    0.21
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    42.52,
+    38.43,
+    30.91,
+    42.04,
+    36.95,
+    29.12,
+    37.9,
+    29.35,
+    39.32,
+    28.42,
+    29.02,
+    30.23
+   ],
+   "mem_pct": [
+    51.1,
+    51.39,
+    53.93,
+    52.0,
+    53.24,
+    51.88,
+    52.98,
+    54.0,
+    58.67,
+    53.81,
+    52.05,
+    56.95
+   ],
+   "disk_pct": [
+    47.59,
+    47.17,
+    48.04,
+    47.52,
+    48.34,
+    48.36,
+    47.59,
+    48.26,
+    47.69,
+    47.38,
+    47.14,
+    47.64
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    124.87,
+    116.21,
+    132.69,
+    131.72,
+    117.75,
+    138.13,
+    110.02,
+    114.04,
+    108.75,
+    103.17,
+    127.19,
+    131.41
+   ],
+   "error_rate_pct": [
+    0.22,
+    0.11,
+    0.07,
+    0.24,
+    0.16,
+    0.13,
+    0.22,
+    0.27,
+    0.08,
+    0.13,
+    0.27,
+    0.17
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    31.74,
+    41.49,
+    36.3,
+    36.72,
+    29.56,
+    39.42,
+    35.37,
+    29.37,
+    39.67,
+    32.69,
+    40.9,
+    40.71
+   ],
+   "mem_pct": [
+    54.1,
+    55.08,
+    51.64,
+    54.05,
+    52.74,
+    56.95,
+    53.97,
+    59.0,
+    53.79,
+    53.14,
+    58.83,
+    51.61
+   ],
+   "disk_pct": [
+    48.81,
+    47.02,
+    47.26,
+    47.5,
+    48.11,
+    48.99,
+    48.48,
+    47.51,
+    48.76,
+    47.14,
+    47.2,
+    47.48
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    132.66,
+    114.07,
+    109.14,
+    130.75,
+    118.85,
+    139.65,
+    138.47,
+    139.32,
+    139.37,
+    130.66,
+    105.43,
+    111.96
+   ],
+   "error_rate_pct": [
+    0.2,
+    0.2,
+    0.23,
+    0.24,
+    0.08,
+    0.09,
+    0.27,
+    0.23,
+    0.08,
+    0.21,
+    0.25,
+    0.11
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    39.31,
+    40.4,
+    36.99,
+    27.34,
+    29.98,
+    27.85,
+    36.44,
+    42.91,
+    38.13,
+    38.77,
+    27.2,
+    29.27
+   ],
+   "mem_pct": [
+    55.58,
+    52.51,
+    55.29,
+    54.43,
+    58.74,
+    55.39,
+    54.9,
+    53.02,
+    57.71,
+    53.82,
+    56.51,
+    55.23
+   ],
+   "disk_pct": [
+    48.25,
+    47.3,
+    47.71,
+    48.4,
+    48.39,
+    48.03,
+    47.91,
+    47.43,
+    48.98,
+    47.58,
+    48.38,
+    47.75
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    102.94,
+    127.53,
+    134.84,
+    111.99,
+    124.99,
+    123.13,
+    129.47,
+    130.94,
+    101.32,
+    107.15,
+    110.48,
+    128.97
+   ],
+   "error_rate_pct": [
+    0.1,
+    0.14,
+    0.3,
+    0.06,
+    0.25,
+    0.15,
+    0.19,
+    0.27,
+    0.3,
+    0.28,
+    0.18,
+    0.17
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "search-api",
+   "version": "v1.15.6",
+   "deployed_at": "2026-12-01T12:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  },
+  {
+   "service": "payments-api",
+   "version": "v4.7.2",
+   "deployed_at": "2026-12-01T16:33:00+00:00",
+   "author": "dev-team",
+   "change_summary": "Migrate payment provider client to new SDK; config key renamed"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-03T17:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2027-03-31T17:00:00+00:00"
+  }
+ ],
+ "ground_truth": {
+  "root_cause_category": "bad_deployment",
+  "culprit_service": "payments-api",
+  "root_cause": "Deployment v4.7.2 of payments-api introduced a defect (KeyError: 'PAYMENT_PROVIDER_URL').",
+  "expected_tools": [
+   "get_recent_deployments",
+   "search_logs",
+   "get_error_summary"
+  ],
+  "fix_actions": [
+   {
+    "action": "rollback_deployment",
+    "service": "payments-api"
+   }
+  ],
+  "culprit_aliases": [
+   "payments-api"
+  ]
+ }
+}
