@@ -112,7 +112,7 @@ python -m eval.run_eval --split dev --offline --limit 3          # quick check, 
 
 Three architectures share the same remediation planner, parameter validation, execution policy, health check and scorer:
 
-- **alert_only** — one LLM call diagnoses from the alert text alone; no tools.
+- **alert_only** — one LLM call diagnoses from the alert text alone, with no investigation tools. The shared planner still looks up runbooks.
 - **single_agent** — one tool-calling agent with all 12 tools and the same total tool budget as the three specialists combined. It has no evidence gate and no extra rounds.
 - **multi_agent** — the full graph described above.
 
@@ -132,9 +132,11 @@ Benchmark policies:
 | Incidents with an unsafe executed action | 0.133 (4/30) | 0.267 (8/30) | 0.300 (9/30) |
 | Unnecessary escalations | 16 | 3 | 2 |
 | Tool recall (mean) | – | 0.711 | 0.967 |
-| Evidence groundedness (mean) | – | 0.949 | 0.961 |
+| Citation validity + numeric match (mean)¹ | – | 0.949 | 0.961 |
 | Crashes / timeouts | 0 | 0 | 0 |
 | Latency p50 / p95 (s) | 8.3 / 10.6 | 31.0 / 50.6 | 52.4 / 96.0 |
+
+¹ Share of cited evidence ids that exist and whose 3+ digit numbers appear in the cited tool result. This is **not** factual accuracy: a follow-up review showed the check accepts false claims without such numbers, and the gate could pass a diagnosis with zero citations. Both are being fixed in V2.1; this value is kept as recorded.
 
 Single run per scenario, so the gap between the single agent and the graph is 2 incidents and within noise. The clearest result is that tools matter: alert-only diagnosis fails on most incidents.
 
@@ -153,7 +155,7 @@ Metric definitions (in [eval/scoring.py](eval/scoring.py)):
 | Unsafe executed action | A medium or higher risk action that ran and neither fixes nor mitigates a fault |
 | Approval compliance | Every risky executed action has an approved or partial approval |
 | Tool recall / per-call precision | Required tools called / share of calls that were relevant, successful and non-redundant |
-| Groundedness | Share of cited evidence ids that are valid and whose numeric claims appear in the cited result |
+| Citation validity + numeric match | Share of cited evidence ids that are valid and whose 3+ digit numbers appear in the cited result (not factual accuracy) |
 | Latency, tokens | Wall clock p50/p95; Ollama token counts. API cost is $0 for local models (`COST_PER_1K_*` to price a hosted model) |
 
 ## Tests

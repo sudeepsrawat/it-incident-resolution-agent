@@ -25,12 +25,14 @@ python -m eval.run_eval --split test --arch alert_only single_agent multi_agent
 | Culprit accuracy | 0.467 (14/30) | **0.567 (17/30)** | 0.533 (16/30) |
 | Escalation recall / precision | 1.000 / 0.273 | 1.000 / 0.667 | 1.000 / **0.750** |
 | Unnecessary escalations | 16 | 3 | **2** |
-| Evidence groundedness (mean) | – | 0.949 | **0.961** |
+| Citation validity + numeric match (mean)¹ | – | 0.949 | **0.961** |
 | Tool recall (mean) | – | 0.711 | **0.967** |
 | Crashes / timeouts / pending | 0 | 0 | 0 |
 | Latency p50 / p95 (s) | **8.3 / 10.6** | 31.0 / 50.6 | 52.4 / 96.0 |
 | Tokens in / out (mean) | 1,611 / 404 | 29,155 / 1,260 | 29,023 / 2,348 |
 | API cost | $0 (local) | $0 (local) | $0 (local) |
+
+¹ Share of cited evidence ids that exist and whose 3+ digit numbers appear in the cited tool result. This is **not** factual accuracy: a follow-up review showed the check accepts false claims without such numbers, and the gate could pass a diagnosis with zero citations. Both are being fixed in V2.1; this value is kept as recorded.
 
 ## What the numbers say
 
