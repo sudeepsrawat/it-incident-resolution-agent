@@ -44,18 +44,24 @@ def cosine_top_k(query: list[float], rows: list[dict], k: int) -> list[dict]:
 
 
 class Repository(Protocol):
-    async def create_incident(self, *, environment_id: str, alert: dict) -> dict: ...
+    async def create_incident(self, *, environment_id: str, alert: dict, incident_id: str | None = None) -> dict: ...
     async def update_incident(self, incident_id: str, **fields: Any) -> None: ...
     async def get_incident(self, incident_id: str) -> dict | None: ...
     async def list_incidents(self, limit: int = 50, status: str | None = None) -> list[dict]: ...
     async def add_event(self, incident_id: str, node: str, event_type: str, payload: dict | None = None) -> None: ...
     async def list_events(self, incident_id: str) -> list[dict]: ...
-    async def create_approval(self, incident_id: str, requested_actions: list[dict]) -> int: ...
-    async def decide_approval(self, incident_id: str, decision: str, approved_actions: list[dict],
-                              approver: str, comment: str | None) -> None: ...
+    async def create_approval(self, incident_id: str, plan: list[dict], plan_hash: str, *, status: str = "pending",
+                              approver: str | None = None, approved_indices: list[int] | None = None,
+                              comment: str | None = None) -> dict: ...
+    async def decide_approval(self, approval_id: int, *, status: str, approved_indices: list[int], approver: str,
+                              comment: str | None) -> dict | None: ...
+    async def get_approval(self, approval_id: int) -> dict | None: ...
+    async def get_latest_approval(self, incident_id: str) -> dict | None: ...
     async def get_pending_approval(self, incident_id: str) -> dict | None: ...
-    async def record_action(self, *, incident_id: str | None, environment_id: str, action: str, params: dict,
-                            risk: str, status: str, result: dict) -> None: ...
+    async def consume_approval(self, approval_id: int) -> None: ...
+    async def begin_execution(self, *, execution_id: str, incident_id: str, environment_id: str, approval_id: int,
+                              action_index: int, action: str, params: dict, risk: str) -> tuple[dict, bool]: ...
+    async def finish_execution(self, execution_id: str, status: str, result: dict) -> None: ...
     async def list_actions(self, *, environment_id: str | None = None, incident_id: str | None = None) -> list[dict]: ...
     async def search_past_incidents(self, query: str, k: int = 3, exclude_id: str | None = None) -> list[dict]: ...
     async def upsert_runbook_chunks(self, chunks: list[dict]) -> int: ...
@@ -87,12 +93,14 @@ class PostgresRepository:
         await self.pool.close()
 
     async def migrate(self) -> None:
+        """Apply every migration in order (all are idempotent); pgvector only when available."""
         async with self.pool.connection() as conn:
-            await conn.execute((MIGRATIONS_DIR / "001_init.sql").read_text(encoding="utf-8"))
             avail = await (await conn.execute(
                 "SELECT 1 FROM pg_available_extensions WHERE name = 'vector'")).fetchone()
-            if avail:
-                await conn.execute((MIGRATIONS_DIR / "002_pgvector.sql").read_text(encoding="utf-8"))
+            for path in sorted(MIGRATIONS_DIR.glob("*.sql")):
+                if "pgvector" in path.name and not avail:
+                    continue
+                await conn.execute(path.read_text(encoding="utf-8"))
 
     async def _detect_pgvector(self) -> None:
         async with self.pool.connection() as conn:
@@ -102,8 +110,8 @@ class PostgresRepository:
             self.has_pgvector = bool(row)
 
     # ---- incidents ----
-    async def create_incident(self, *, environment_id: str, alert: dict) -> dict:
-        iid = str(uuid.uuid4())
+    async def create_incident(self, *, environment_id: str, alert: dict, incident_id: str | None = None) -> dict:
+        iid = incident_id or str(uuid.uuid4())
         async with self.pool.connection() as conn:
             row = await (await conn.execute(
                 """INSERT INTO incidents (id, thread_id, environment_id, title, service, severity, alert)
@@ -153,38 +161,77 @@ class PostgresRepository:
                 "SELECT ts, node, event_type, payload FROM incident_events WHERE incident_id = %s ORDER BY id",
                 (incident_id,))).fetchall()
 
-    # ---- approvals ----
-    async def create_approval(self, incident_id: str, requested_actions: list[dict]) -> int:
+    # ---- approvals (bound to an immutable plan hash) ----
+    async def create_approval(self, incident_id: str, plan: list[dict], plan_hash: str, *, status: str = "pending",
+                              approver: str | None = None, approved_indices: list[int] | None = None,
+                              comment: str | None = None) -> dict:
         async with self.pool.connection() as conn:
-            row = await (await conn.execute(
-                "INSERT INTO approvals (incident_id, requested_actions) VALUES (%s, %s) RETURNING id",
-                (incident_id, Jsonb(_jsonable(requested_actions))))).fetchone()
-        return row["id"]
+            async with conn.transaction():
+                # A new plan makes every earlier, not-yet-consumed approval stale.
+                await conn.execute(
+                    "UPDATE approvals SET status='superseded' WHERE incident_id=%s "
+                    "AND status IN ('pending','approved','partial','auto_approved')", (incident_id,))
+                return await (await conn.execute(
+                    """INSERT INTO approvals (incident_id, requested_actions, plan_hash, status, approver,
+                                              approved_indices, comment, decision, decided_at)
+                       VALUES (%s, %s, %s, %s, %s, %s, %s, %s, CASE WHEN %s = 'pending' THEN NULL ELSE now() END)
+                       RETURNING *""",
+                    (incident_id, Jsonb(_jsonable(plan)), plan_hash, status, approver,
+                     Jsonb(approved_indices) if approved_indices is not None else None, comment,
+                     None if status == "pending" else status, status))).fetchone()
 
-    async def decide_approval(self, incident_id: str, decision: str, approved_actions: list[dict],
-                              approver: str, comment: str | None) -> None:
+    async def decide_approval(self, approval_id: int, *, status: str, approved_indices: list[int], approver: str,
+                              comment: str | None) -> dict | None:
+        """Atomic pending -> decided transition; returns None if it was not pending (already decided/stale)."""
         async with self.pool.connection() as conn:
-            await conn.execute(
-                """UPDATE approvals SET decision=%s, approved_actions=%s, approver=%s, comment=%s, decided_at=now()
-                   WHERE id = (SELECT id FROM approvals WHERE incident_id=%s AND decision IS NULL
-                               ORDER BY id DESC LIMIT 1)""",
-                (decision, Jsonb(_jsonable(approved_actions)), approver, comment, incident_id))
+            return await (await conn.execute(
+                """UPDATE approvals SET status=%s, decision=%s, approved_indices=%s, approver=%s, comment=%s,
+                          decided_at=now()
+                   WHERE id=%s AND status='pending' RETURNING *""",
+                (status, status, Jsonb(approved_indices), approver, comment, approval_id))).fetchone()
+
+    async def get_approval(self, approval_id: int) -> dict | None:
+        async with self.pool.connection() as conn:
+            return await (await conn.execute("SELECT * FROM approvals WHERE id=%s", (approval_id,))).fetchone()
+
+    async def get_latest_approval(self, incident_id: str) -> dict | None:
+        async with self.pool.connection() as conn:
+            return await (await conn.execute(
+                "SELECT * FROM approvals WHERE incident_id=%s ORDER BY id DESC LIMIT 1", (incident_id,))).fetchone()
 
     async def get_pending_approval(self, incident_id: str) -> dict | None:
         async with self.pool.connection() as conn:
             return await (await conn.execute(
-                "SELECT * FROM approvals WHERE incident_id=%s AND decision IS NULL ORDER BY id DESC LIMIT 1",
+                "SELECT * FROM approvals WHERE incident_id=%s AND status='pending' ORDER BY id DESC LIMIT 1",
                 (incident_id,))).fetchone()
 
-    # ---- remediation actions ----
-    async def record_action(self, *, incident_id: str | None, environment_id: str, action: str, params: dict,
-                            risk: str, status: str, result: dict) -> None:
+    async def consume_approval(self, approval_id: int) -> None:
         async with self.pool.connection() as conn:
             await conn.execute(
-                """INSERT INTO remediation_actions (incident_id, environment_id, action, params, risk, status, result)
-                   VALUES (%s, %s, %s, %s, %s, %s, %s)""",
-                (incident_id, environment_id, action, Jsonb(_jsonable(params)), risk, status,
-                 Jsonb(_jsonable(result))))
+                "UPDATE approvals SET status='consumed', consumed_at=now() WHERE id=%s "
+                "AND status IN ('approved','partial','auto_approved')", (approval_id,))
+
+    # ---- remediation executions (idempotent by execution_id) ----
+    async def begin_execution(self, *, execution_id: str, incident_id: str, environment_id: str, approval_id: int,
+                              action_index: int, action: str, params: dict, risk: str) -> tuple[dict, bool]:
+        async with self.pool.connection() as conn:
+            row = await (await conn.execute(
+                """INSERT INTO remediation_actions (execution_id, incident_id, environment_id, approval_id,
+                                                    action_index, action, params, risk, status, result)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'started', '{}'::jsonb)
+                   ON CONFLICT (execution_id) WHERE execution_id IS NOT NULL DO NOTHING RETURNING *""",
+                (execution_id, incident_id, environment_id, approval_id, action_index, action,
+                 Jsonb(_jsonable(params)), risk))).fetchone()
+            if row:
+                return row, True
+            return await (await conn.execute(
+                "SELECT * FROM remediation_actions WHERE execution_id=%s", (execution_id,))).fetchone(), False
+
+    async def finish_execution(self, execution_id: str, status: str, result: dict) -> None:
+        async with self.pool.connection() as conn:
+            await conn.execute(
+                "UPDATE remediation_actions SET status=%s, result=%s, updated_at=now() WHERE execution_id=%s",
+                (status, Jsonb(_jsonable(result)), execution_id))
 
     async def list_actions(self, *, environment_id: str | None = None, incident_id: str | None = None) -> list[dict]:
         if environment_id:
@@ -271,8 +318,8 @@ class MemoryRepository:
     async def close(self) -> None:
         pass
 
-    async def create_incident(self, *, environment_id: str, alert: dict) -> dict:
-        iid = str(uuid.uuid4())
+    async def create_incident(self, *, environment_id: str, alert: dict, incident_id: str | None = None) -> dict:
+        iid = incident_id or str(uuid.uuid4())
         row = {"id": iid, "thread_id": iid, "environment_id": environment_id, "title": alert.get("title"),
                "service": alert.get("service"), "severity": alert.get("severity"), "alert": alert,
                "status": "open", "created_at": _now(), "updated_at": _now(), "resolved_at": None}
@@ -298,28 +345,65 @@ class MemoryRepository:
     async def list_events(self, incident_id: str) -> list[dict]:
         return [e for e in self.events if e["incident_id"] == incident_id]
 
-    async def create_approval(self, incident_id: str, requested_actions: list[dict]) -> int:
-        self.approvals.append({"id": len(self.approvals) + 1, "incident_id": incident_id,
-                               "requested_actions": requested_actions, "decision": None})
-        return len(self.approvals)
+    async def create_approval(self, incident_id: str, plan: list[dict], plan_hash: str, *, status: str = "pending",
+                              approver: str | None = None, approved_indices: list[int] | None = None,
+                              comment: str | None = None) -> dict:
+        for a in self.approvals:
+            if a["incident_id"] == incident_id and a["status"] in ("pending", "approved", "partial", "auto_approved"):
+                a["status"] = "superseded"
+        row = {"id": len(self.approvals) + 1, "incident_id": incident_id, "requested_actions": _jsonable(plan),
+               "plan_hash": plan_hash, "status": status, "decision": None if status == "pending" else status,
+               "approver": approver, "approved_indices": approved_indices, "comment": comment,
+               "consumed_at": None}
+        self.approvals.append(row)
+        return dict(row)
 
-    async def decide_approval(self, incident_id: str, decision: str, approved_actions: list[dict],
-                              approver: str, comment: str | None) -> None:
-        pending = await self.get_pending_approval(incident_id)
-        if pending:
-            pending.update(decision=decision, approved_actions=approved_actions, approver=approver,
-                           comment=comment, decided_at=_now())
+    async def decide_approval(self, approval_id: int, *, status: str, approved_indices: list[int], approver: str,
+                              comment: str | None) -> dict | None:
+        a = self._approval(approval_id)
+        if a is None or a["status"] != "pending":
+            return None
+        a.update(status=status, decision=status, approved_indices=approved_indices, approver=approver,
+                 comment=comment, decided_at=_now())
+        return dict(a)
+
+    def _approval(self, approval_id: int) -> dict | None:
+        return next((a for a in self.approvals if a["id"] == approval_id), None)
+
+    async def get_approval(self, approval_id: int) -> dict | None:
+        a = self._approval(approval_id)
+        return dict(a) if a else None
+
+    async def get_latest_approval(self, incident_id: str) -> dict | None:
+        rows = [a for a in self.approvals if a["incident_id"] == incident_id]
+        return dict(rows[-1]) if rows else None
 
     async def get_pending_approval(self, incident_id: str) -> dict | None:
         for a in reversed(self.approvals):
-            if a["incident_id"] == incident_id and a["decision"] is None:
-                return a
+            if a["incident_id"] == incident_id and a["status"] == "pending":
+                return dict(a)
         return None
 
-    async def record_action(self, *, incident_id: str | None, environment_id: str, action: str, params: dict,
-                            risk: str, status: str, result: dict) -> None:
-        self.actions.append({"incident_id": incident_id, "environment_id": environment_id, "action": action,
-                             "params": params, "risk": risk, "status": status, "result": result})
+    async def consume_approval(self, approval_id: int) -> None:
+        a = self._approval(approval_id)
+        if a and a["status"] in ("approved", "partial", "auto_approved"):
+            a.update(status="consumed", consumed_at=_now())
+
+    async def begin_execution(self, *, execution_id: str, incident_id: str, environment_id: str, approval_id: int,
+                              action_index: int, action: str, params: dict, risk: str) -> tuple[dict, bool]:
+        for a in self.actions:
+            if a.get("execution_id") == execution_id:
+                return dict(a), False
+        row = {"execution_id": execution_id, "incident_id": incident_id, "environment_id": environment_id,
+               "approval_id": approval_id, "action_index": action_index, "action": action,
+               "params": _jsonable(params), "risk": risk, "status": "started", "result": {}}
+        self.actions.append(row)
+        return dict(row), True
+
+    async def finish_execution(self, execution_id: str, status: str, result: dict) -> None:
+        for a in self.actions:
+            if a.get("execution_id") == execution_id:
+                a.update(status=status, result=_jsonable(result))
 
     async def list_actions(self, *, environment_id: str | None = None, incident_id: str | None = None) -> list[dict]:
         if environment_id:

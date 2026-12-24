@@ -1,4 +1,8 @@
-"""MCP server exposing the incident investigation + remediation tools.
+"""MCP server exposing the READ-ONLY incident investigation and verification tools.
+
+Remediation is intentionally not exposed: every remediation must pass the execution policy
+(``incident_agent.remediation``), which checks a persisted approval bound to the exact incident,
+plan, action and parameters. Exposing an execute tool here would bypass that boundary.
 
 Run:  python -m mcp_server.server            (streamable HTTP on :8765/mcp)
       python -m mcp_server.server --stdio    (for MCP desktop clients)
@@ -112,13 +116,6 @@ async def search_runbooks(environment_id: str, query: str, k: int = 3, incident_
 @mcp.tool(description=catalog.TOOLS_BY_NAME["search_past_incidents"].description)
 async def search_past_incidents(environment_id: str, query: str, k: int = 3, incident_id: str | None = None) -> dict:
     return await catalog.search_past_incidents(_ctx(environment_id, incident_id), query, k)
-
-
-@mcp.tool(description="Execute a remediation action from the action catalog. Callers MUST obtain human approval "
-                      "for medium/high risk actions before calling this.")
-async def execute_action(environment_id: str, action: str, params: dict | None = None,
-                         incident_id: str | None = None) -> dict:
-    return await catalog.execute_action(_ctx(environment_id, incident_id), action, params or {})
 
 
 @mcp.tool(description="Check whether a service is healthy (post-remediation verification).")

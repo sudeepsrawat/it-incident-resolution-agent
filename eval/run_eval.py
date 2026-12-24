@@ -32,7 +32,7 @@ RESULTS_DIR = ROOT_DIR / "eval" / "results"
 
 async def run_one(svc: IncidentService, scenario_id: str, run_tag: str) -> dict:
     sc = load_scenario(scenario_id)
-    row = await svc.create_incident(sc["alert"], f"{scenario_id}@{run_tag}")
+    row = await svc.create_incident(sc["alert"], scenario_id)
     iid = str(row["id"])
     t0 = time.perf_counter()
     out = await svc.start(iid)

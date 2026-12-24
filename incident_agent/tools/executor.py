@@ -1,4 +1,6 @@
-"""Tool transports: call tools in-process, or through the MCP server.
+"""Tool transports for read-only investigation/verification tools: in-process or via the MCP server.
+
+Remediation is deliberately NOT available here; see ``incident_agent.remediation``.
 
 Both transports receive the same (name, args) from the agent and inject the
 ``environment_id`` / ``incident_id`` from graph state.
@@ -22,8 +24,6 @@ class ToolError(Exception):
 
 class ToolExecutor(Protocol):
     async def call(self, name: str, args: dict, *, environment_id: str, incident_id: str | None) -> dict: ...
-    async def execute_action(self, action: str, params: dict, *, environment_id: str,
-                             incident_id: str | None) -> dict: ...
     async def check_health(self, service: str, *, environment_id: str, incident_id: str | None) -> dict: ...
 
 
@@ -44,10 +44,6 @@ class LocalToolExecutor:
         except ValidationError as e:
             raise ToolError(f"invalid arguments for {name}: {e.errors(include_url=False)}") from e
         return await spec.fn(self._ctx(environment_id, incident_id), **parsed.model_dump())
-
-    async def execute_action(self, action: str, params: dict, *, environment_id: str,
-                             incident_id: str | None) -> dict:
-        return await catalog.execute_action(self._ctx(environment_id, incident_id), action, params)
 
     async def check_health(self, service: str, *, environment_id: str, incident_id: str | None) -> dict:
         return await catalog.check_service_health(self._ctx(environment_id, incident_id), service)
@@ -86,11 +82,6 @@ class MCPToolExecutor:
             raise ToolError(f"unknown tool '{name}'. Available: {sorted(TOOLS_BY_NAME)}")
         return await self._call(name, {**(args or {}), "environment_id": environment_id,
                                        "incident_id": incident_id})
-
-    async def execute_action(self, action: str, params: dict, *, environment_id: str,
-                             incident_id: str | None) -> dict:
-        return await self._call("execute_action", {"action": action, "params": params,
-                                                   "environment_id": environment_id, "incident_id": incident_id})
 
     async def check_health(self, service: str, *, environment_id: str, incident_id: str | None) -> dict:
         return await self._call("check_service_health", {"service": service, "environment_id": environment_id,

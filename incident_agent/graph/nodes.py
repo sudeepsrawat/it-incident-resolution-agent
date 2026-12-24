@@ -21,6 +21,7 @@ from incident_agent.graph.state import (
     TriageOutput, as_dict,
 )
 from incident_agent.llm import ainvoke_with_retry, cost_usd, structured_call, usage_record
+from incident_agent.remediation import AuthorizationError, plan_hash
 from incident_agent.simulation.taxonomy import (
     RISK_ORDER, RootCause, action_risk, requires_approval, validate_action,
 )
@@ -279,63 +280,94 @@ async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) ->
 
 
 async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
-    """Human-in-the-loop. NOTE: on resume LangGraph re-runs this node from the top,
-    so everything before ``interrupt()`` must be idempotent."""
+    """Human-in-the-loop, persisted and bound to the exact plan (``plan_hash``).
+
+    LangGraph re-runs this node from the top on resume (and after a crash), so everything is
+    idempotent: an existing approval for the same plan hash is reused, and the pending->decided
+    transition is atomic in the repository."""
     deps = runtime.context
     iid = state["incident_id"]
     plan = state["remediation_plan"]
+    phash = plan_hash(plan)
+    latest = await deps.repo.get_latest_approval(iid)
+    same_plan = latest is not None and latest.get("plan_hash") == phash and latest["status"] != "superseded"
+
     if not any(a["requires_approval"] for a in plan):
-        decision = {"decision": "auto_approved", "approver": "policy", "approved_indices": list(range(len(plan))),
-                    "comment": "all actions below approval risk threshold"}
+        appr = latest if same_plan else await deps.repo.create_approval(
+            iid, plan, phash, status="auto_approved", approver="policy", approved_indices=list(range(len(plan))),
+            comment="all actions below approval risk threshold")
+        decision = _approval_view(appr)
         await _emit(deps, iid, "approval_gate", "auto_approved", decision)
         return {"approval": decision}
 
-    if not await deps.repo.get_pending_approval(iid):
-        await deps.repo.create_approval(iid, plan)
+    if same_plan:
+        appr = latest
+    else:
+        appr = await deps.repo.create_approval(iid, plan, phash)
         await deps.repo.update_incident(iid, status="awaiting_approval", remediation_plan=plan,
                                         root_cause_category=state["diagnosis"]["root_cause_category"],
                                         root_cause=state["diagnosis"]["root_cause"],
                                         confidence=state["diagnosis"]["confidence"])
-        await _emit(deps, iid, "approval_gate", "approval_requested", {"plan": plan})
+        await _emit(deps, iid, "approval_gate", "approval_requested", {"plan": plan, "approval_id": appr["id"]})
 
-    response = interrupt({
-        "type": "approval_request", "incident_id": iid, "diagnosis": state["diagnosis"], "plan": plan,
-        "instructions": "Resume with {'decision': 'approve'|'reject'|'partial', 'approved_indices': [...], "
-                        "'approver': str, 'comment': str}",
-    })
+    if appr["status"] == "pending":
+        response = interrupt({
+            "type": "approval_request", "incident_id": iid, "approval_id": appr["id"], "plan_hash": phash,
+            "diagnosis": state["diagnosis"], "assessment": state.get("assessment"), "plan": plan,
+            "instructions": "Resume with {'decision': 'approve'|'reject'|'partial', 'approved_indices': [...], "
+                            "'approver': str, 'comment': str}",
+        })
+        status, idx = normalize_decision(response, len(plan))
+        decided = await deps.repo.decide_approval(
+            appr["id"], status=status, approved_indices=idx,
+            approver=str((response or {}).get("approver") or "unknown"), comment=(response or {}).get("comment"))
+        appr = decided or await deps.repo.get_approval(appr["id"])  # None => decided concurrently/earlier
+        await deps.repo.update_incident(iid, status="remediating")
+        await _emit(deps, iid, "approval_gate", "decided", _approval_view(appr))
+    return {"approval": _approval_view(appr)}
 
-    decision = (response or {}).get("decision", "reject")
+
+def normalize_decision(response: dict | None, n_actions: int) -> tuple[str, list[int]]:
+    """Fail closed: anything malformed is a rejection. Indices are de-duplicated and range-checked."""
+    response = response or {}
+    decision = response.get("decision")
     if decision == "approve":
-        idx = list(range(len(plan)))
-    elif decision == "partial":
-        idx = [i for i in response.get("approved_indices", []) if 0 <= i < len(plan)]
-    else:
-        # Rejected: low-risk actions (e.g. escalate) may still proceed.
-        idx = [i for i, a in enumerate(plan) if not a["requires_approval"]]
-    result = {"decision": decision, "approver": response.get("approver", "unknown"),
-              "comment": response.get("comment"), "approved_indices": idx}
-    await deps.repo.decide_approval(iid, decision, [plan[i] for i in idx], result["approver"], result["comment"])
-    await deps.repo.update_incident(iid, status="remediating")
-    await _emit(deps, iid, "approval_gate", "decided", result)
-    return {"approval": result}
+        return "approved", list(range(n_actions))
+    if decision == "partial":
+        raw = response.get("approved_indices") or []
+        idx = sorted({i for i in raw if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < n_actions})
+        if not idx or len(idx) != len(raw):  # duplicates / out-of-range / non-int => reject the whole decision
+            return "rejected", []
+        return "partial", idx
+    return "rejected", []
+
+
+def _approval_view(appr: dict) -> dict:
+    return {"approval_id": appr["id"], "plan_hash": appr["plan_hash"], "decision": appr["status"],
+            "approver": appr.get("approver"), "comment": appr.get("comment"),
+            "approved_indices": list(appr.get("approved_indices") or [])}
 
 
 async def execute_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    """Runs approved actions through the execution policy, which re-validates the stored approval."""
     deps = runtime.context
     iid = state["incident_id"]
     plan = state["remediation_plan"]
+    appr = state["approval"]
     results = []
-    for i in state["approval"]["approved_indices"]:
+    for i in sorted(set(appr["approved_indices"])):
         a = plan[i]
         try:
-            r = await deps.tools.execute_action(a["action"], a.get("params", {}),
-                                                environment_id=state["environment_id"], incident_id=iid)
-        except Exception as e:  # noqa: BLE001
-            r = {"status": "failed", "error": f"{type(e).__name__}: {e}"}
-        results.append({"index": i, "action": a["action"], "params": a.get("params", {}), **r})
+            r = await deps.remediation.execute(incident_id=iid, approval_id=appr["approval_id"], action_index=i,
+                                               action=a["action"], params=a.get("params", {}))
+        except AuthorizationError as e:
+            r = {"status": "rejected", "error": str(e)}
+        results.append({"index": i, "action": a["action"], "params": a.get("params", {}), "risk": a["risk"], **r})
         await _emit(deps, iid, "execute_remediation", "action_executed", results[-1])
         if r.get("status") != "succeeded" and RISK_ORDER[a["risk"]] >= RISK_ORDER["medium"]:
             break  # stop the sequence after a failed disruptive step
+    if appr["decision"] in ("approved", "partial", "auto_approved"):
+        await deps.remediation.consume(appr["approval_id"])
     return {"action_results": results}
 
 

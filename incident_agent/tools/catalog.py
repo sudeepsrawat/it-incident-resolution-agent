@@ -4,7 +4,8 @@ Every tool is an async function ``fn(ctx, **args) -> dict``. ``ToolSpec`` holds 
 LLM-facing schema (without ``environment_id``, which the runtime injects from graph
 state so the model can't address the wrong environment).
 
-The same functions are exposed over MCP by ``mcp_server/server.py``.
+The same functions are exposed over MCP by ``mcp_server/server.py``. All tools here are read-only;
+remediation goes exclusively through ``incident_agent.remediation.RemediationExecutor``.
 """
 from __future__ import annotations
 
@@ -19,7 +20,6 @@ from pydantic import BaseModel, Field
 from incident_agent.persistence.repository import Repository
 from incident_agent.rag import Embedder, hybrid_search
 from incident_agent.simulation.environment import fix_matches, load_scenario
-from incident_agent.simulation.taxonomy import ACTION_CATALOG, action_risk
 
 
 @dataclass
@@ -251,21 +251,7 @@ async def search_past_incidents(ctx: ToolContext, query: str, k: int = 3) -> dic
                          "remediation": r.get("remediation_plan")} for r in rows]}
 
 
-# ------------------------------------------------------------------ remediation (not bound to LLMs)
-async def execute_action(ctx: ToolContext, action: str, params: dict | None = None) -> dict:
-    params = params or {}
-    if action not in ACTION_CATALOG:
-        return {"status": "failed", "error": f"unknown action '{action}'"}
-    sc = load_scenario(ctx.environment_id)
-    # Simulated execution: always "succeeds" mechanically; whether it fixes the
-    # incident is decided by check_service_health against the scenario.
-    result = {"status": "succeeded", "message": f"{action} executed with {params}",
-              "executed_at": _now(sc).isoformat()}
-    await ctx.repo.record_action(incident_id=ctx.incident_id, environment_id=ctx.environment_id, action=action,
-                                 params=params, risk=action_risk(action), status=result["status"], result=result)
-    return result
-
-
+# ------------------------------------------------------------------ verification (read-only)
 async def check_service_health(ctx: ToolContext, service: str) -> dict:
     sc = load_scenario(ctx.environment_id)
     applied = [a for a in await ctx.repo.list_actions(environment_id=ctx.environment_id)

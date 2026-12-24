@@ -52,7 +52,7 @@ class FakeChatModel(BaseChatModel):
 
 
 def oracle_models(scenario_id: str, *, first_confidence: float = 0.9, failing_tool: str | None = None,
-                  call_unknown_tool: bool = False):
+                  call_unknown_tool: bool = False, plan_override: list[dict] | None = None):
     """Fake models that 'know' the ground truth of a scenario: they test the plumbing, not intelligence."""
     from incident_agent.llm import Models
 
@@ -100,6 +100,8 @@ def oracle_models(scenario_id: str, *, first_confidence: float = 0.9, failing_to
                 needs_more_investigation=conf < 0.6,
                 follow_ups=[{"specialist": "database", "question": "check locks"}] if conf < 0.6 else [])
         if schema is RemediationOutput:
+            if plan_override is not None:
+                return RemediationOutput(actions=plan_override)
             fix = gt["fix_actions"][0]
             params = {k: str(v) for k, v in fix.items() if k != "action"}
             from incident_agent.simulation.taxonomy import ACTION_CATALOG

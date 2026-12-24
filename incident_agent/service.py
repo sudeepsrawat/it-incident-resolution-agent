@@ -20,7 +20,8 @@ from incident_agent.graph.state import AgentDeps
 from incident_agent.llm import Models, build_embedder, build_models
 from incident_agent.persistence.repository import MemoryRepository, PostgresRepository, Repository
 from incident_agent.rag import Embedder
-from incident_agent.simulation.environment import load_scenario
+from incident_agent.remediation import RemediationExecutor
+from incident_agent.simulation.environment import load_scenario, scenario_id_of
 from incident_agent.tools.executor import LocalToolExecutor, MCPToolExecutor, ToolExecutor
 
 log = logging.getLogger(__name__)
@@ -37,6 +38,7 @@ class IncidentService:
                  checkpointer: Any, embedder: Embedder):
         self.settings, self.repo, self.tools, self.models = settings, repo, tools, models
         self.embedder = embedder
+        self.remediation = RemediationExecutor(repo, settings)
         self.graph = compile_graph(checkpointer)
         self._tasks: dict[str, asyncio.Task] = {}
         self._stack: AsyncExitStack | None = None
@@ -102,7 +104,7 @@ class IncidentService:
         except KeyError:
             services = []
         return AgentDeps(settings=self.settings, repo=self.repo, tools=self.tools, models=self.models,
-                         known_services=services)
+                         remediation=self.remediation, known_services=services)
 
     async def snapshot(self, incident_id: str) -> dict:
         """Current graph position: pending interrupt (approval) and next nodes."""
@@ -112,7 +114,13 @@ class IncidentService:
 
     # ------------------------------------------------------------------ running
     async def create_incident(self, alert: dict, environment_id: str) -> dict:
-        return await self.repo.create_incident(environment_id=environment_id, alert=alert)
+        """Every incident gets its own isolated environment ``<scenario>@<incident>``, whatever the
+        caller passes, so remediation state can never leak between incidents."""
+        base = scenario_id_of(environment_id)
+        load_scenario(base, self.settings.scenarios_dir)  # raises KeyError for unknown environments
+        iid = str(uuid.uuid4())
+        return await self.repo.create_incident(environment_id=f"{base}@{iid.split('-')[0]}", alert=alert,
+                                               incident_id=iid)
 
     async def run(self, incident_id: str, graph_input: Any) -> dict:
         """Run (or resume) until the graph finishes or pauses on an interrupt."""

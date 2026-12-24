@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from incident_agent.config import Settings
 from incident_agent.llm import Models
 from incident_agent.persistence.repository import Repository
+from incident_agent.remediation import RemediationExecutor
 from incident_agent.simulation.taxonomy import ACTION_CATALOG, RootCause
 from incident_agent.tools.executor import ToolExecutor
 
@@ -56,6 +57,7 @@ class AgentDeps:
     repo: Repository
     tools: ToolExecutor
     models: Models
+    remediation: RemediationExecutor
     known_services: list[str] = field(default_factory=list)
 
 

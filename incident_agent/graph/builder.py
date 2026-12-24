@@ -27,7 +27,7 @@ def build_graph() -> StateGraph:
     g.add_node("next_round", N.next_round)
     g.add_node("plan_remediation", N.plan_remediation, retry_policy=LLM_NODE_RETRY)
     g.add_node("approval_gate", N.approval_gate, retry_policy=DB_RETRY)
-    g.add_node("execute_remediation", N.execute_remediation)
+    g.add_node("execute_remediation", N.execute_remediation, retry_policy=DB_RETRY)  # safe: idempotent
     g.add_node("verify", N.verify)
     g.add_node("report", N.report, retry_policy=DB_RETRY)
 

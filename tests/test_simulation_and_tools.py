@@ -66,13 +66,19 @@ async def test_tool_argument_validation(executor):
         await ex.call("no_such_tool", {}, environment_id="disk_full-00", incident_id=None)
 
 
+async def _record(repo, env, action, params, n):
+    await repo.begin_execution(execution_id=f"{env}:{n}", incident_id=None, environment_id=env, approval_id=0,
+                               action_index=n, action=action, params=params, risk="low")
+    await repo.finish_execution(f"{env}:{n}", "succeeded", {"status": "succeeded"})
+
+
 async def test_health_check_depends_on_correct_fix(executor):
-    ex, _ = executor
+    ex, repo = executor
     env = "disk_full-00@t1"
     svc = load_scenario(env)["alert"]["service"]
-    await ex.execute_action("restart_service", {"service": svc}, environment_id=env, incident_id=None)
+    await _record(repo, env, "restart_service", {"service": svc}, 0)
     assert not (await ex.check_health(svc, environment_id=env, incident_id=None))["healthy"]
-    await ex.execute_action("cleanup_disk", {"service": svc}, environment_id=env, incident_id=None)
+    await _record(repo, env, "cleanup_disk", {"service": svc}, 1)
     assert (await ex.check_health(svc, environment_id=env, incident_id=None))["healthy"]
     # A different run suffix is an isolated environment.
     assert not (await ex.check_health(svc, environment_id="disk_full-00@t2", incident_id=None))["healthy"]

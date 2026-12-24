@@ -48,3 +48,26 @@ def test_api_unknown_scenario():
     svc = IncidentService.in_memory(models, HashEmbedder(), settings=Settings(_env_file=None))
     with TestClient(create_app(svc)) as client:
         assert client.post("/incidents/simulate/nope-00").status_code == 404
+
+
+def test_api_rejects_bad_approvals_and_unisolated_environments():
+    models, _ = oracle_models("lock_contention-02")
+    svc = IncidentService.in_memory(models, HashEmbedder(), settings=Settings(_env_file=None))
+    with TestClient(create_app(svc)) as client:
+        bad_env = {"title": "t", "service": "s", "environment_id": "lock_contention-02@someone-else"}
+        assert client.post("/incidents", json=bad_env).status_code == 422
+        iid = client.post("/incidents/simulate/lock_contention-02").json()["incident_id"]
+        wait_for(client, iid, {"awaiting_approval"})
+        inc = client.get(f"/incidents/{iid}").json()
+        assert inc["environment_id"].startswith("lock_contention-02@")
+        base = {"approver": "alice"}
+        assert client.post(f"/incidents/{iid}/approval",
+                           json={**base, "decision": "partial", "approved_indices": [0, 0]}).status_code == 422
+        assert client.post(f"/incidents/{iid}/approval",
+                           json={**base, "decision": "partial", "approved_indices": [5]}).status_code == 422
+        assert client.post(f"/incidents/{iid}/approval",
+                           json={**base, "decision": "approve", "plan_hash": "stale"}).status_code == 409
+        req = client.get(f"/incidents/{iid}/approval").json()
+        r = client.post(f"/incidents/{iid}/approval", json={**base, "decision": "approve", "plan_hash": req["plan_hash"]})
+        assert r.status_code == 202
+        wait_for(client, iid, {"resolved", "unresolved"})

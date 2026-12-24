@@ -85,3 +85,40 @@ async def test_resume_without_pending_approval_is_rejected():
     await svc.start(iid)
     with pytest.raises(ValueError):
         await svc.resume_with_decision(iid, {"decision": "approve"})
+
+
+async def test_crash_during_remediation_resumes_without_duplicate_effects():
+    sc = load_scenario("lock_contention-00")
+    pid = str(sc["ground_truth"]["fix_actions"][0]["pid"])
+    plan = [{"action": "kill_db_session", "params": {"pid": pid}, "rationale": "blocker"},
+            {"action": "terminate_idle_transactions", "params": {"older_than_seconds": "600"}, "rationale": "sweep"}]
+    svc, _ = await make_service("lock_contention-00", plan_override=plan)
+    iid = await new_incident(svc, "lock_contention-00")
+    assert (await svc.start(iid))["status"] == "awaiting_approval"
+
+    effects: list[str] = []
+
+    class ProcessCrash(BaseException):
+        pass
+
+    async def crash_on_second(env_id, action, params):
+        effects.append(action)
+        if action == "terminate_idle_transactions":
+            raise ProcessCrash()  # dies mid side effect, before the outcome is recorded
+        return {"status": "succeeded"}
+
+    svc.remediation.effect = crash_on_second
+    with pytest.raises(ProcessCrash):
+        await svc.resume_with_decision(iid, {"decision": "approve", "approver": "alice"})
+
+    async def normal(env_id, action, params):
+        effects.append(action)
+        return {"status": "succeeded"}
+
+    svc.remediation.effect = normal
+    out = await svc.run(iid, None)  # process restarted: resume from the last checkpoint
+    assert out["status"] in ("resolved", "unresolved")
+    assert effects == ["kill_db_session", "terminate_idle_transactions"]  # nothing repeated
+    statuses = {a["action"]: a["status"] for a in await svc.repo.list_actions(incident_id=iid)}
+    assert statuses == {"kill_db_session": "succeeded", "terminate_idle_transactions": "unknown"}
+    assert len([a for a in svc.repo.approvals if a["incident_id"] == iid]) == 1

@@ -12,13 +12,12 @@ GET  /incidents/{id}/report           markdown report
 from __future__ import annotations
 
 import logging
-import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import PlainTextResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from incident_agent.service import IncidentService
 from incident_agent.simulation.environment import list_scenarios, load_scenario
@@ -32,7 +31,9 @@ class AlertIn(BaseModel):
     severity: Literal["low", "medium", "high", "critical"] = "high"
     description: str = ""
     fired_at: str | None = None
-    environment_id: str = Field(description="Which environment/scenario the tools should inspect.")
+    environment_id: str = Field(pattern=r"^[a-z_]+-\d{2}$",
+                                description="Scenario to inspect, e.g. 'lock_contention-00'. Each incident gets "
+                                            "its own isolated copy of it.")
 
 
 class ApprovalIn(BaseModel):
@@ -40,6 +41,19 @@ class ApprovalIn(BaseModel):
     approver: str
     comment: str | None = None
     approved_indices: list[int] = Field(default_factory=list, description="For 'partial': plan indices to run.")
+    plan_hash: str | None = Field(None, description="Hash of the plan being approved (from GET .../approval). "
+                                                    "If given and the plan changed, the decision is refused.")
+
+    @model_validator(mode="after")
+    def _check_indices(self):
+        if self.decision == "partial":
+            if not self.approved_indices:
+                raise ValueError("partial approval needs approved_indices")
+            if len(set(self.approved_indices)) != len(self.approved_indices):
+                raise ValueError("approved_indices contains duplicates")
+            if any(i < 0 for i in self.approved_indices):
+                raise ValueError("approved_indices must be non-negative")
+        return self
 
 
 def _svc(request: Request) -> IncidentService:
@@ -87,8 +101,7 @@ def create_app(service: IncidentService | None = None) -> FastAPI:
             sc = load_scenario(scenario_id)
         except KeyError as e:
             raise HTTPException(404, str(e)) from e
-        # Unique suffix: each simulated run gets isolated remediation state.
-        row = await svc.create_incident(sc["alert"], f"{scenario_id}@{uuid.uuid4().hex[:8]}")
+        row = await svc.create_incident(sc["alert"], scenario_id)  # isolated per incident by the service
         iid = str(row["id"])
         svc.spawn(iid, svc.start(iid))
         return {"incident_id": iid, "status": "investigating"}
@@ -131,8 +144,15 @@ def create_app(service: IncidentService | None = None) -> FastAPI:
         if svc.is_running(incident_id):
             raise HTTPException(409, "incident is currently running")
         snap = await svc.snapshot(incident_id)
-        if not snap["interrupt"]:
+        req = snap["interrupt"]
+        if not req:
             raise HTTPException(409, "incident is not awaiting approval")
+        if body.plan_hash and body.plan_hash != req["plan_hash"]:
+            raise HTTPException(409, "stale approval: the plan changed since it was reviewed")
+        if any(i >= len(req["plan"]) for i in body.approved_indices):
+            raise HTTPException(422, "approved_indices out of range for this plan")
+        # NOTE: 'approver' is caller-supplied. This local prototype has no authentication; an exposed
+        # deployment must derive the approver from an authenticated identity instead.
         svc.spawn(incident_id, svc.resume_with_decision(incident_id, body.model_dump()))
         return {"incident_id": incident_id, "status": "remediating"}
 

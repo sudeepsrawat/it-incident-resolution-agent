@@ -10,7 +10,6 @@ import argparse
 import asyncio
 import json
 import logging
-import uuid
 
 from incident_agent.service import IncidentService, selector_loop_factory
 from incident_agent.simulation.environment import list_scenarios, load_scenario
@@ -37,7 +36,7 @@ async def main(args) -> None:
     svc = await IncidentService.create()
     try:
         sc = load_scenario(args.scenario)
-        row = await svc.create_incident(sc["alert"], f"{args.scenario}@{uuid.uuid4().hex[:8]}")
+        row = await svc.create_incident(sc["alert"], args.scenario)
         iid = str(row["id"])
         print(f"incident {iid}: {sc['alert']['title']}\ninvestigating... (local models can take a few minutes)")
         out = await svc.start(iid)
