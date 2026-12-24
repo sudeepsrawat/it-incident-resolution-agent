@@ -70,13 +70,18 @@ async def test_low_confidence_triggers_second_round():
     assert any(f["round"] == 1 and f["specialist"] == "database" for f in snap["values"]["findings"])
 
 
-async def test_tool_errors_are_survivable():
+async def test_all_tools_failing_escalates_instead_of_remediating():
     svc, _ = await make_service("disk_full-02", call_unknown_tool=True)
     iid = await new_incident(svc, "disk_full-02")
     out = await svc.start(iid)
-    assert out["status"] == "resolved"
-    calls = (await svc.snapshot(iid))["values"]["tool_calls"]
-    assert calls and all(not c["ok"] for c in calls)
+    assert out["status"] == "escalated"
+    vals = (await svc.snapshot(iid))["values"]
+    assert vals["tool_calls"] and all(not c["ok"] for c in vals["tool_calls"])
+    assert all(c["error_type"] == "unknown_tool" for c in vals["tool_calls"])
+    assert vals["round"] == 1  # used the second round before giving up
+    assert [p["action"] for p in vals["remediation_plan"]] == ["escalate"]
+    assert not vals["assessment"]["sufficient"]
+    assert [a["action"] for a in svc.repo.actions] == ["escalate"]
 
 
 async def test_resume_without_pending_approval_is_rejected():

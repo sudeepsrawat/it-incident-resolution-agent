@@ -15,6 +15,7 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, Tool
 from langgraph.runtime import Runtime
 from langgraph.types import Command, Send, interrupt
 
+from incident_agent.evidence import assess, bound_json, evidence_id, observed_text, tool_message
 from incident_agent.graph import prompts as P
 from incident_agent.graph.state import (
     SPECIALISTS, AgentDeps, DiagnosisOutput, FindingOutput, IncidentState, RemediationOutput, SpecialistInput,
@@ -29,7 +30,6 @@ from incident_agent.tools.catalog import openai_schema, tools_for
 from incident_agent.tools.executor import ToolError
 
 log = logging.getLogger(__name__)
-MAX_TOOL_RESULT_CHARS = 2500
 SPECIALIST_NODE = {s: f"{s}_agent" for s in SPECIALISTS}
 
 
@@ -39,11 +39,6 @@ async def _emit(deps: AgentDeps, incident_id: str, node: str, event_type: str, p
         await deps.repo.add_event(incident_id, node, event_type, payload or {})
     except Exception:  # noqa: BLE001
         log.exception("failed to record event %s/%s", node, event_type)
-
-
-def _truncate(obj: dict) -> str:
-    s = json.dumps(obj, default=str)
-    return s if len(s) <= MAX_TOOL_RESULT_CHARS else s[:MAX_TOOL_RESULT_CHARS] + '... [truncated]"}'
 
 
 # ============================================================================ intake / triage
@@ -98,6 +93,7 @@ def dispatch_specialists(state: IncidentState) -> list[Send]:
 def make_specialist(name: str):
     specs = tools_for(name)
     tool_schemas = [openai_schema(t) for t in specs]
+    allowed = {t.name for t in specs}  # enforced by the executor, not just by what the model is shown
 
     async def specialist(payload: SpecialistInput, runtime: Runtime[AgentDeps]) -> dict:
         deps = runtime.context
@@ -109,13 +105,16 @@ def make_specialist(name: str):
         if payload["prior_findings"]:
             prior = "Findings so far from other specialists:\n" + "\n".join(
                 f"- [{f['specialist']}] {f['summary']}" for f in payload["prior_findings"])
-        msgs = [SystemMessage(P.SPECIALIST_SYSTEM[name]),
+        msgs = [SystemMessage(P.SPECIALIST_SYSTEM[name] + P.UNTRUSTED_NOTE),
                 HumanMessage(P.SPECIALIST_USER.format(alert=P.alert_block(payload["alert"]),
                                                       triage_summary=payload["triage"].get("summary", ""),
                                                       focus=payload["focus"] or "general investigation",
                                                       services=", ".join(deps.known_services), prior=prior))]
         usage: list[dict] = []
         calls: list[dict] = []
+        evidence: list[dict] = []
+        seen: dict[str, str] = {}  # (tool,args) -> evidence id, to detect redundant repeats
+        executed = 0
         llm = deps.models.agent.bind_tools(tool_schemas)
         try:
             for _step in range(s.max_tool_calls_per_specialist + 1):
@@ -125,26 +124,50 @@ def make_specialist(name: str):
                 msgs.append(ai)
                 if not ai.tool_calls:
                     break
-                if len(calls) >= s.max_tool_calls_per_specialist:
-                    # Budget exhausted: answer the pending calls so the transcript stays valid.
-                    for tc in ai.tool_calls:
-                        msgs.append(ToolMessage("Tool budget exhausted; conclude now.", tool_call_id=tc["id"]))
-                    break
                 for tc in ai.tool_calls:
+                    name_, args = tc.get("name"), tc.get("args")
+                    rec = {"specialist": name, "round": rnd, "tool": name_, "args": args if isinstance(args, dict) else {}}
+                    if executed >= s.max_tool_calls_per_specialist:
+                        # Budget is enforced per individual call, including inside one batch.
+                        rec.update(ok=False, error="tool call budget exhausted", error_type="budget_exceeded")
+                        calls.append(rec)
+                        msgs.append(ToolMessage("Tool budget exhausted; this call was NOT executed. Conclude now.",
+                                                tool_call_id=tc["id"]))
+                        continue
+                    key = f"{name_}:{json.dumps(rec['args'], sort_keys=True, default=str)}"
+                    if key in seen:
+                        executed += 1
+                        rec.update(ok=True, redundant=True, evidence_id=seen[key])
+                        calls.append(rec)
+                        msgs.append(ToolMessage(f"Duplicate call: identical to evidence_id={seen[key]}; reuse that "
+                                                f"result.", tool_call_id=tc["id"], name=name_))
+                        continue
+                    executed += 1
+                    eid = evidence_id(name, rnd, executed)
                     t1 = time.perf_counter()
-                    rec = {"specialist": name, "round": rnd, "tool": tc["name"], "args": tc.get("args", {})}
+                    result = None
                     try:
-                        result = await deps.tools.call(tc["name"], tc.get("args") or {},
-                                                       environment_id=payload["environment_id"], incident_id=iid)
-                        content, rec["ok"] = _truncate(result), True
-                    except ToolError as e:  # bad args/unknown tool -> let the model self-correct
-                        content, rec["ok"], rec["error"] = f"ERROR: {e}", False, str(e)
+                        raw = await deps.tools.call(name_, args or {}, environment_id=payload["environment_id"],
+                                                    incident_id=iid, allowed=allowed)
+                        result = bound_json(raw)
+                        content = tool_message(eid, result)
+                        rec.update(ok=True)
+                    except ToolError as e:  # bad args/unknown/not-allowed tool -> let the model self-correct
+                        content = f"[evidence_id={eid}] ERROR ({e.kind}): {e}"
+                        rec.update(ok=False, error=str(e), error_type=e.kind)
                     except Exception as e:  # noqa: BLE001 - tool backend failure
-                        content, rec["ok"], rec["error"] = f"ERROR: tool failed ({type(e).__name__}: {e})", False, str(e)
-                    rec["latency_ms"] = round((time.perf_counter() - t1) * 1000)
+                        content = f"[evidence_id={eid}] ERROR (backend_error): {type(e).__name__}: {e}"
+                        rec.update(ok=False, error=str(e), error_type="backend_error")
+                    rec.update(evidence_id=eid, latency_ms=round((time.perf_counter() - t1) * 1000))
+                    seen[key] = eid
                     calls.append(rec)
-                    msgs.append(ToolMessage(content, tool_call_id=tc["id"], name=tc["name"]))
+                    evidence.append({"id": eid, "specialist": name, "round": rnd, "tool": name_,
+                                     "args": rec["args"], "ok": rec["ok"], "result": result,
+                                     "error": rec.get("error")})
+                    msgs.append(ToolMessage(content, tool_call_id=tc["id"], name=name_ if isinstance(name_, str) else ""))
                     await _emit(deps, iid, node, "tool_call", rec)
+                if executed >= s.max_tool_calls_per_specialist:
+                    break
 
             msgs.append(HumanMessage(P.FINDING_INSTRUCTION.format(categories=P.categories_block())))
             finding_out, u = await structured_call(deps.models.agent, FindingOutput, msgs, node=node)
@@ -157,7 +180,8 @@ def make_specialist(name: str):
                        "evidence": [], "suspected_root_causes": [], "ruled_out": [], "confidence": 0.0}
             errors = [{"node": node, "round": rnd, "error": f"{type(e).__name__}: {e}"}]
         await _emit(deps, iid, node, "completed", {"round": rnd, "finding": finding, "tool_calls": len(calls)})
-        return {"findings": [finding], "tool_calls": calls, "llm_usage": usage, "errors": errors}
+        return {"findings": [finding], "tool_calls": calls, "evidence": evidence, "llm_usage": usage,
+                "errors": errors}
 
     specialist.__name__ = SPECIALIST_NODE[name]
     return specialist
@@ -170,7 +194,7 @@ async def synthesize(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
     findings_txt = "\n\n".join(
         f"[{f['specialist']}{' - REFERENCE ONLY, not evidence' if f['specialist'] == 'knowledge' else ''}"
         f" | round {f['round']} | confidence {f.get('confidence', 0):.2f} | {f['status']}]\n"
-        f"Summary: {f['summary']}\nEvidence:\n" + "\n".join(f"  - {e}" for e in f.get("evidence", [])) +
+        f"Summary: {f['summary']}\nEvidence:\n" + "\n".join(_fmt_evidence(e) for e in f.get("evidence", [])) +
         (f"\nRuled out: {', '.join(f.get('ruled_out', []))}" if f.get("ruled_out") else "") +
         f"\nSuspects: {', '.join(f.get('suspected_root_causes', []))}"
         for f in state.get("findings", []))
@@ -185,20 +209,34 @@ async def synthesize(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
         diag = {"root_cause_category": RootCause.UNKNOWN.value, "root_cause": "Synthesis failed",
                 "culprit_service": state["alert"].get("service", ""), "evidence": [], "confidence": 0.0,
                 "alternative_hypotheses": [], "needs_more_investigation": False, "follow_ups": []}
-    goto = route_after_synthesis(diag, rnd, deps)
-    await _emit(deps, state["incident_id"], "synthesize", "completed", {"round": rnd, "diagnosis": diag, "next": goto})
-    return Command(update={"diagnosis": diag, "llm_usage": usage, "errors": errors}, goto=goto)
+    assessment = assess(diag, state.get("findings", []), state.get("evidence", []),
+                        confidence_threshold=deps.settings.confidence_threshold)
+    goto = route_after_synthesis(diag, assessment, rnd, deps)
+    await _emit(deps, state["incident_id"], "synthesize", "completed",
+                {"round": rnd, "diagnosis": diag, "assessment": assessment, "next": goto})
+    return Command(update={"diagnosis": diag, "assessment": assessment, "llm_usage": usage, "errors": errors},
+                   goto=goto)
 
 
-def route_after_synthesis(diag: dict, rnd: int, deps: AgentDeps) -> str:
-    """Loop back for another investigation round only when confidence is low AND there is
-    something concrete to ask AND the round budget allows it."""
-    s = deps.settings
-    low_conf = diag["confidence"] < s.confidence_threshold or diag.get("needs_more_investigation")
-    follow = [f for f in diag.get("follow_ups", []) if f["specialist"] in SPECIALIST_NODE]
-    if low_conf and follow and rnd + 1 < s.max_investigation_rounds:
-        return "next_round"
-    return "plan_remediation"
+def _fmt_evidence(e) -> str:
+    if isinstance(e, dict):
+        return f"  - [{e.get('evidence_id')}] {e.get('observation')}"
+    return f"  - {e}"
+
+
+def route_after_synthesis(diag: dict, assessment: dict, rnd: int, deps: AgentDeps) -> str:
+    """Deterministic decision gate (never 'out of rounds, so remediate anyway'):
+
+    * evidence sufficient                       -> plan_remediation (unless the model asks for more and budget remains)
+    * evidence insufficient and rounds remain   -> next_round
+    * evidence insufficient and budget exhausted -> escalate (no automated remediation)
+    """
+    rounds_left = rnd + 1 < deps.settings.max_investigation_rounds
+    if assessment["sufficient"]:
+        wants_more = diag.get("needs_more_investigation") and any(
+            f["specialist"] in SPECIALIST_NODE for f in diag.get("follow_ups", []))
+        return "next_round" if (wants_more and rounds_left) else "plan_remediation"
+    return "next_round" if rounds_left else "escalate"
 
 
 async def next_round(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
@@ -212,7 +250,27 @@ def dispatch_follow_ups(state: IncidentState) -> list[Send]:
     for f in state["diagnosis"].get("follow_ups", []):
         if f["specialist"] in SPECIALIST_NODE:
             focus[f["specialist"]] = (focus.get(f["specialist"], "") + " " + f["question"]).strip()
+    if not focus:  # gate wants more evidence but the model gave no questions: ask the investigators
+        d = state["diagnosis"]
+        gaps = "; ".join((state.get("assessment") or {}).get("reasons", []))
+        q = (f"Find concrete tool evidence that confirms or rules out '{d['root_cause_category']}' "
+             f"({d['root_cause']}). Gaps: {gaps}")
+        focus = {"logs": q, "database": q}
     return _specialist_sends(state, list(focus), focus, round_=state["round"])
+
+
+# ============================================================================ escalation
+async def escalate(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    """Safe exit when evidence is insufficient: page a human, take no technical action."""
+    deps = runtime.context
+    a = state.get("assessment") or {}
+    reason = "; ".join(a.get("reasons", [])) or "insufficient verified evidence"
+    plan = [{"action": "escalate",
+             "params": {"team": "sre-oncall", "reason": f"Automated diagnosis not verified: {reason}"},
+             "rationale": "Evidence gate failed after the investigation budget was spent; no disruptive action.",
+             "risk": action_risk("escalate"), "requires_approval": False}]
+    await _emit(deps, state["incident_id"], "escalate", "escalated", {"reasons": a.get("reasons", [])})
+    return {"remediation_plan": plan, "outcome_path": "escalation"}
 
 
 # ============================================================================ remediation
@@ -236,8 +294,11 @@ async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) ->
     d = state["diagnosis"]
     findings = state.get("findings", [])
     knowledge = "\n".join(f["summary"] for f in findings if f["specialist"] == "knowledge") or "(none)"
-    evidence = "\n".join(f"- [{f['specialist']}] {e}" for f in findings if f["specialist"] != "knowledge"
-                         for e in f.get("evidence", [])) or "(none)"
+    evidence = "\n".join(f"- [{f['specialist']}]{_fmt_evidence(e)[3:]}" for f in findings
+                         if f["specialist"] != "knowledge" for e in f.get("evidence", [])) or "(none)"
+    observed = observed_text(state.get("evidence", []))
+    allowed_services = {x for x in (state["alert"].get("service"), d.get("culprit_service"))
+                        if x in deps.known_services}
     runbook = await _runbook_remediation(deps, state, d)
     msgs = [SystemMessage(P.REMEDIATION_SYSTEM.format(actions=P.actions_block())),
             HumanMessage(P.REMEDIATION_USER.format(diagnosis=json.dumps(d, indent=1), knowledge=knowledge,
@@ -251,7 +312,8 @@ async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) ->
             out, u = await structured_call(deps.models.agent, RemediationOutput, msgs, node="plan_remediation")
             usage += u
             proposed = [as_dict(a) for a in out.actions]
-            problems = {i: validate_action(a["action"], a["params"], deps.known_services)
+            problems = {i: validate_action(a["action"], a["params"], deps.known_services, observed=observed,
+                                           allowed_services=allowed_services)
                         for i, a in enumerate(proposed)}
             problems = {i: p for i, p in problems.items() if p}
             if not problems:
@@ -276,7 +338,7 @@ async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) ->
     plan = [{**a, "risk": action_risk(a["action"]), "requires_approval": requires_approval(a["action"], threshold)}
             for a in proposed]
     await _emit(deps, state["incident_id"], "plan_remediation", "completed", {"plan": plan})
-    return {"remediation_plan": plan, "llm_usage": usage, "errors": errors}
+    return {"remediation_plan": plan, "outcome_path": "remediation", "llm_usage": usage, "errors": errors}
 
 
 async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
@@ -377,7 +439,9 @@ async def verify(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
                 and r["action"] != "escalate"]
     service = state["alert"].get("service") or state["diagnosis"].get("culprit_service", "")
     if not executed:
-        v = {"healthy": False, "service": service, "note": "no remediation executed"}
+        note = ("escalated to humans; no technical remediation" if state.get("outcome_path") == "escalation"
+                else "no remediation executed")
+        v = {"healthy": False, "service": service, "note": note}
     else:
         try:
             v = await deps.tools.check_health(service, environment_id=state["environment_id"],
@@ -389,10 +453,31 @@ async def verify(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
 
 
 # ============================================================================ report
+def final_status(state: IncidentState) -> str:
+    """resolved: verified healthy. unresolved: a human rejected the plan (manual handling).
+    escalated: anything else - insufficient evidence, failed/partial remediation. Escalation
+    is a hand-off to humans, never counted as technical recovery."""
+    if (state.get("verification") or {}).get("healthy"):
+        return "resolved"
+    if (state.get("approval") or {}).get("decision") == "rejected":
+        return "unresolved"
+    return "escalated"
+
+
+def _evidence_line(e, records: dict[str, dict]) -> str:
+    if not isinstance(e, dict):
+        return f"- {e}"
+    rec = records.get(e.get("evidence_id"))
+    src = (f"`{rec['tool']}({json.dumps(rec['args'], default=str)})`" if rec else "**unverified reference**")
+    return f"- [{e.get('evidence_id')}] {e.get('observation')} - {src}"
+
+
 def _render_report(state: IncidentState, summary: str, metrics: dict) -> str:
     d, a, v = state["diagnosis"], state.get("approval", {}), state.get("verification", {})
+    records = {r["id"]: r for r in state.get("evidence", [])}
+    asm = state.get("assessment") or {}
     lines = [f"# Incident Report: {state['alert'].get('title')}", "",
-             f"**Status:** {'RESOLVED' if v.get('healthy') else 'UNRESOLVED'}  ",
+             f"**Status:** {final_status(state).upper()}  ",
              f"**Severity:** {state.get('triage', {}).get('severity', state['alert'].get('severity'))}  ",
              f"**Service:** {state['alert'].get('service')}  ",
              f"**Incident ID:** {state['incident_id']}", "",
@@ -400,7 +485,11 @@ def _render_report(state: IncidentState, summary: str, metrics: dict) -> str:
              "## Root cause",
              f"**Category:** `{d['root_cause_category']}` (confidence {d['confidence']:.0%})  ",
              f"**Culprit:** {d.get('culprit_service')}", "", d["root_cause"], "",
-             "### Evidence", *[f"- {e}" for e in d.get("evidence", [])], ""]
+             "### Evidence (cited tool results)", *[_evidence_line(e, records) for e in d.get("evidence", [])], "",
+             "### Evidence gate",
+             f"Sufficient: **{asm.get('sufficient')}**; verified references: {', '.join(asm.get('verified_evidence', [])) or 'none'}"
+             f"; groundedness {asm.get('groundedness', 0):.0%}",
+             *[f"- {r}" for r in asm.get("reasons", [])], ""]
     if d.get("alternative_hypotheses"):
         lines += ["### Alternatives considered",
                   *[f"- `{h['category']}`: {h['why_less_likely']}" for h in d["alternative_hypotheses"]], ""]
@@ -457,12 +546,13 @@ async def report(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
         "errors": len(state.get("errors", [])),
     }
     md = _render_report(state, summary.strip(), metrics)
-    healthy = bool(state.get("verification", {}).get("healthy"))
+    status = final_status(state)
+    healthy = status == "resolved"
     await deps.repo.update_incident(
-        iid, status="resolved" if healthy else "unresolved", triage=state.get("triage"),
+        iid, status=status, triage=state.get("triage"),
         findings=state.get("findings"), root_cause_category=d["root_cause_category"], root_cause=d["root_cause"],
         confidence=d["confidence"], remediation_plan=state.get("remediation_plan"),
         verification=state.get("verification"), report_md=md, metrics=metrics,
         resolved_at=datetime.now(timezone.utc) if healthy else None)
     await _emit(deps, iid, "report", "completed", {"metrics": metrics})
-    return {"report_md": md, "status": "resolved" if healthy else "unresolved", "llm_usage": report_usage}
+    return {"report_md": md, "status": status, "llm_usage": report_usage}

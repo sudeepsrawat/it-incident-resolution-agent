@@ -28,9 +28,12 @@ class IncidentState(TypedDict, total=False):
     triage: dict
     findings: Annotated[list[dict], operator.add]
     tool_calls: Annotated[list[dict], operator.add]
+    evidence: Annotated[list[dict], operator.add]  # one record per executed tool call, id-addressable
     llm_usage: Annotated[list[dict], operator.add]
     errors: Annotated[list[dict], operator.add]
     diagnosis: dict
+    assessment: dict          # deterministic evidence check of the diagnosis
+    outcome_path: str         # "remediation" | "escalation"
     remediation_plan: list[dict]
     approval: dict
     action_results: Annotated[list[dict], operator.add]
@@ -73,9 +76,14 @@ class TriageOutput(BaseModel):
     knowledge_focus: str = Field(description="Search query for runbooks / past incidents.")
 
 
+class EvidenceItem(BaseModel):
+    evidence_id: str = Field(description="The evidence_id of the tool result this observation comes from, e.g. 'D0.2'.")
+    observation: str = Field(description="The concrete observation (metric value, log message, pid, version).")
+
+
 class FindingOutput(BaseModel):
     summary: str = Field(description="What you found, in 2-4 sentences. Cite concrete numbers/log lines.")
-    evidence: list[str] = Field(description="Concrete observations (metric values, log messages, pids, versions).")
+    evidence: list[EvidenceItem] = Field(description="Observations, each citing the evidence_id it came from.")
     suspected_root_causes: list[RootCause] = Field(description="Categories consistent with your evidence.",
                                                    max_length=3)
     ruled_out: list[str] = Field(default_factory=list, description="Things you checked that look healthy.")
@@ -96,7 +104,8 @@ class DiagnosisOutput(BaseModel):
     root_cause_category: RootCause
     root_cause: str = Field(description="Specific root cause: what failed, where, and why.")
     culprit_service: str = Field(description="Service/component at fault (e.g. 'orders-api', 'stripe-gateway').")
-    evidence: list[str]
+    evidence: list[EvidenceItem] = Field(description="Supporting observations, each citing an evidence_id shown "
+                                                     "in the findings.")
     confidence: float = Field(ge=0, le=1)
     alternative_hypotheses: list[Alternative] = Field(default_factory=list, max_length=3)
     needs_more_investigation: bool

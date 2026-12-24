@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import re
 from typing import Any, Callable
 
 from langchain_core.language_models import BaseChatModel
@@ -51,8 +52,22 @@ class FakeChatModel(BaseChatModel):
         return RunnableLambda(run)
 
 
+def _tool_evidence_ids(messages) -> list[str]:
+    ids = []
+    for m in messages:
+        if isinstance(m, ToolMessage) and "ERROR" not in m.content:
+            ids += re.findall(r"\[evidence_id=([A-Z]\d+\.\d+)\]", m.content)
+    return ids
+
+
+def _cited_ids(messages) -> list[str]:
+    text = " ".join(m.content for m in messages if isinstance(m.content, str))
+    return sorted(set(re.findall(r"\[([LD]\d+\.\d+)\]", text)))
+
+
 def oracle_models(scenario_id: str, *, first_confidence: float = 0.9, failing_tool: str | None = None,
-                  call_unknown_tool: bool = False, plan_override: list[dict] | None = None):
+                  call_unknown_tool: bool = False, plan_override: list[dict] | None = None,
+                  diagnosis_category: str | None = None, tool_batch: list[dict] | None = None):
     """Fake models that 'know' the ground truth of a scenario: they test the plumbing, not intelligence."""
     from incident_agent.llm import Models
 
@@ -65,6 +80,8 @@ def oracle_models(scenario_id: str, *, first_confidence: float = 0.9, failing_to
         if not bound:
             return AIMessage(content="Summary: the incident was handled.")
         if n_tool_msgs == 0:
+            if tool_batch is not None:
+                return AIMessage(content="", tool_calls=[{**c, "id": f"c{next(_ids)}"} for c in tool_batch])
             if call_unknown_tool:
                 return AIMessage(content="", tool_calls=[{"name": "nonexistent_tool", "args": {}, "id": f"c{next(_ids)}"}])
             wanted = [t for t in gt["expected_tools"] if t in bound] or bound[:1]
@@ -89,14 +106,18 @@ def oracle_models(scenario_id: str, *, first_confidence: float = 0.9, failing_to
                                 specialists=["logs", "database", "knowledge"], logs_focus="errors",
                                 database_focus="db health", knowledge_focus=sc["alert"]["title"])
         if schema is FindingOutput:
-            return FindingOutput(summary="observed symptoms", evidence=["evidence line"],
-                                 suspected_root_causes=[gt["root_cause_category"]], confidence=0.8)
+            ids = _tool_evidence_ids(messages)
+            return FindingOutput(summary="observed symptoms",
+                                 evidence=[{"evidence_id": i, "observation": "observed in tool output"} for i in ids],
+                                 suspected_root_causes=[gt["root_cause_category"]] if ids else [],
+                                 confidence=0.8 if ids else 0.2)
         if schema is DiagnosisOutput:
             state["synth_calls"] += 1
             conf = first_confidence if state["synth_calls"] == 1 else 0.9
             return DiagnosisOutput(
-                root_cause_category=gt["root_cause_category"], root_cause=gt["root_cause"],
-                culprit_service=gt["culprit_service"], evidence=["e1"], confidence=conf,
+                root_cause_category=diagnosis_category or gt["root_cause_category"], root_cause=gt["root_cause"],
+                culprit_service=gt["culprit_service"],
+                evidence=[{"evidence_id": i, "observation": "cited"} for i in _cited_ids(messages)], confidence=conf,
                 needs_more_investigation=conf < 0.6,
                 follow_ups=[{"specialist": "database", "question": "check locks"}] if conf < 0.6 else [])
         if schema is RemediationOutput:

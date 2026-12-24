@@ -6,6 +6,7 @@ always looked up here, never taken from model output.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from enum import StrEnum
 
@@ -78,12 +79,21 @@ ACTION_CATALOG: dict[str, ActionSpec] = {
 }
 
 
-INT_PARAMS = {"pid", "replicas", "older_than_seconds"}
+INT_PARAMS = {"pid": (1, 10_000_000), "replicas": (1, 50), "older_than_seconds": (60, 86_400)}
 SERVICE_PARAMS = {"service"}
+# Identifiers that must have been observed in current-incident tool output.
+GROUNDED_PARAMS = {"pid", "table", "domain", "dependency"}
 
 
-def validate_action(action_name: str, params: dict, known_services: list[str]) -> list[str]:
-    """Return human-readable problems with a proposed action (empty list = valid)."""
+def validate_action(action_name: str, params: dict, known_services: list[str], *,
+                    observed: str | None = None, allowed_services: set[str] | None = None) -> list[str]:
+    """Return human-readable problems with a proposed action (empty list = valid).
+
+    ``observed``: lowercase blob of current-incident tool output; identifiers (pids, tables,
+    domains, dependencies) must appear in it. ``allowed_services``: services the incident
+    implicates (alert service, diagnosed culprit) - targets outside it are refused, which also
+    blocks injected instructions like "roll back some-other-service".
+    """
     spec = ACTION_CATALOG.get(action_name)
     if spec is None:
         return [f"unknown action '{action_name}'"]
@@ -92,12 +102,27 @@ def validate_action(action_name: str, params: dict, known_services: list[str]) -
         v = str(params.get(p, "")).strip()
         if not v:
             errors.append(f"{action_name}: missing parameter '{p}'")
-        elif v.startswith(("$", "<", "{")) or v.lower() in {p, "none", "null", "n/a", "unknown"}:
+            continue
+        if v.startswith(("$", "<", "{")) or v.lower() in {p, "none", "null", "n/a", "unknown"}:
             errors.append(f"{action_name}: parameter '{p}' is a placeholder ('{v}'); use a concrete value from the evidence")
-        elif p in INT_PARAMS and not v.isdigit():
-            errors.append(f"{action_name}: parameter '{p}' must be an integer, got '{v}'")
-        elif p in SERVICE_PARAMS and known_services and v not in known_services:
-            errors.append(f"{action_name}: unknown service '{v}'; must be one of {known_services}")
+            continue
+        if p in INT_PARAMS:
+            lo, hi = INT_PARAMS[p]
+            if not v.isdigit():
+                errors.append(f"{action_name}: parameter '{p}' must be an integer, got '{v}'")
+                continue
+            if not lo <= int(v) <= hi:
+                errors.append(f"{action_name}: parameter '{p}'={v} outside allowed range {lo}-{hi}")
+        if p in SERVICE_PARAMS:
+            if known_services and v not in known_services:
+                errors.append(f"{action_name}: unknown service '{v}'; must be one of {known_services}")
+            elif allowed_services is not None and v not in allowed_services:
+                errors.append(f"{action_name}: service '{v}' is not implicated by this incident "
+                              f"(allowed: {sorted(allowed_services)})")
+        if p in GROUNDED_PARAMS and observed is not None:
+            pattern = rf"\b{re.escape(v.lower())}\b"
+            if not re.search(pattern, observed):
+                errors.append(f"{action_name}: {p} '{v}' was not observed in this incident's tool results")
     extra = set(params) - set(spec.params)
     if extra:
         errors.append(f"{action_name}: unexpected parameters {sorted(extra)}")
