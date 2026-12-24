@@ -204,6 +204,7 @@ async def synthesize(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
             HumanMessage(P.SYNTHESIS_USER.format(alert=P.alert_block(state["alert"]), round=rnd,
                                                  findings=findings_txt or "(no findings)",
                                                  evidence_index=evidence_index(state.get("evidence", [])),
+                                                 gate_feedback=gate_feedback(state),
                                                  remediation_so_far=remediation_so_far(state)))]
     try:
         out, usage = await structured_call(deps.models.synthesis, DiagnosisOutput, msgs, node="synthesize")
@@ -227,6 +228,16 @@ def evidence_index(evidence: list[dict]) -> str:
     rows = [f"- {e['id']}: {e['tool']}({json.dumps(e.get('args') or {}, default=str)}) [{e['specialist']}]"
             for e in current_evidence(evidence).values()]
     return "\n".join(rows) or "(none)"
+
+
+def gate_feedback(state: IncidentState) -> str:
+    """Why the previous diagnosis was refused by the evidence gate (same feedback the gated baseline gets)."""
+    a = state.get("assessment") or {}
+    if not a or a.get("sufficient") or not a.get("reasons"):
+        return ""
+    return ("\nYour previous diagnosis was refused by the evidence gate: " + "; ".join(a["reasons"]) +
+            ".\nFix this: cite records that directly show the cause, and copy values exactly as the tool "
+            "returned them (do not put derived ratios or rounded figures in `value`).\n")
 
 
 def remediation_so_far(state: IncidentState) -> str:

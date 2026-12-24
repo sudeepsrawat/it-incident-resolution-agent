@@ -99,7 +99,7 @@ Specialist findings (round {round}):
 
 Evidence index (tool results you may cite):
 {evidence_index}
-{remediation_so_far}"""
+{gate_feedback}{remediation_so_far}"""
 
 
 REMEDIATION_SYSTEM = """You are an SRE planning remediation for a diagnosed incident.

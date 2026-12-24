@@ -169,3 +169,11 @@ async def test_recovery_is_bounded_and_escalates_when_nothing_new_is_eligible():
     assert out["status"] == "escalated" and vals["recovery_cycles"] == 1
     assert [a["action"] for a in svc.repo.actions] == ["rollback_deployment", "escalate"]  # not repeated
     assert any("already executed" in r["reason"] for r in vals["policy_rejections"])
+
+
+def test_refused_diagnosis_reasons_reach_the_next_synthesis():
+    from incident_agent.graph.nodes import gate_feedback
+    assert gate_feedback({}) == ""
+    assert gate_feedback({"assessment": {"sufficient": True, "reasons": []}}) == ""
+    fb = gate_feedback({"assessment": {"sufficient": False, "reasons": ["value 4.3 not in L0.2"]}})
+    assert "refused by the evidence gate" in fb and "value 4.3 not in L0.2" in fb
