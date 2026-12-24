@@ -84,6 +84,8 @@ async def main(args) -> None:
     ids = list_scenarios()
     if args.category:
         ids = [i for i in ids if i.startswith(args.category)]
+    if args.holdout:  # variant 0 of each category was used while tuning prompts
+        ids = [i for i in ids if int(i.rsplit("-", 1)[1]) > 0]
     if args.variants:
         ids = [i for i in ids if int(i.rsplit("-", 1)[1]) < args.variants]
     if args.limit:
@@ -92,7 +94,8 @@ async def main(args) -> None:
     tag = run_id[:8]
     config = {"run_id": run_id, "agent_model": s.agent_model, "fast_model": s.fast_model,
               "tool_backend": s.tool_backend, "max_rounds": s.max_investigation_rounds,
-              "confidence_threshold": s.confidence_threshold, "scenarios": ids}
+              "confidence_threshold": s.confidence_threshold, "holdout": args.holdout,
+              "offline": args.offline, "scenarios": ids}
     results = []
     try:
         for n, sid in enumerate(ids, 1):
@@ -129,6 +132,7 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--category", default="")
     ap.add_argument("--variants", type=int, default=0, help="only the first N variants of each category")
+    ap.add_argument("--holdout", action="store_true", help="skip variant 0 (used for prompt tuning)")
     ap.add_argument("--offline", action="store_true", help="in-memory repo + checkpointer")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)

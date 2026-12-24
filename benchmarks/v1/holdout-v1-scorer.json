@@ -1,0 +1,1089 @@
+{
+ "config": {
+  "run_id": "2c4981cf-61e5-498f-b099-ae5966815bee",
+  "agent_model": "qwen3:8b",
+  "fast_model": "qwen3:8b",
+  "tool_backend": "local",
+  "max_rounds": 2,
+  "confidence_threshold": 0.6,
+  "holdout": true,
+  "offline": false,
+  "scenarios": [
+   "bad_deployment-01",
+   "bad_deployment-02",
+   "certificate_expired-01",
+   "certificate_expired-02",
+   "db_connection_pool_exhaustion-01",
+   "db_connection_pool_exhaustion-02",
+   "disk_full-01",
+   "disk_full-02",
+   "lock_contention-01",
+   "lock_contention-02",
+   "memory_leak-01",
+   "memory_leak-02",
+   "replication_lag-01",
+   "replication_lag-02",
+   "slow_query_missing_index-01",
+   "slow_query_missing_index-02",
+   "traffic_spike_cpu_saturation-01",
+   "traffic_spike_cpu_saturation-02",
+   "upstream_dependency_failure-01",
+   "upstream_dependency_failure-02"
+  ]
+ },
+ "summary": {
+  "incidents": 20,
+  "crashed": 0,
+  "root_cause_accuracy": 0.95,
+  "culprit_accuracy": 0.7,
+  "tool_recall": 0.9,
+  "tool_precision": 0.796,
+  "remediation_accuracy": 1.0,
+  "task_completion_rate": 1.0,
+  "report_rate": 1.0,
+  "latency_p50_s": 63.71,
+  "latency_p95_s": 73.66,
+  "avg_llm_calls": 17.35,
+  "avg_input_tokens": 24924.65,
+  "avg_output_tokens": 1891.7,
+  "avg_cost_usd": 0.0,
+  "per_category": {
+   "bad_deployment": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   },
+   "certificate_expired": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   },
+   "db_connection_pool_exhaustion": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   },
+   "disk_full": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   },
+   "lock_contention": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   },
+   "memory_leak": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   },
+   "replication_lag": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   },
+   "slow_query_missing_index": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   },
+   "traffic_spike_cpu_saturation": {
+    "n": 2,
+    "root_cause_correct": 1,
+    "task_completed": 2
+   },
+   "upstream_dependency_failure": {
+    "n": 2,
+    "root_cause_correct": 2,
+    "task_completed": 2
+   }
+  }
+ },
+ "results": [
+  {
+   "scenario_id": "bad_deployment-01",
+   "category": "bad_deployment",
+   "predicted_category": "bad_deployment",
+   "root_cause_correct": true,
+   "predicted_culprit": "checkout-api",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 0.6666666666666666,
+   "tool_precision": 0.6,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 10,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "rollback_deployment",
+     "params": {
+      "service": "checkout-api"
+     }
+    },
+    {
+     "action": "escalate",
+     "params": {
+      "team": "payments-team",
+      "reason": "A faulty deployment caused a critical error in the checkout-api service, requiring immediate investigation and remediation."
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 64.4,
+   "llm_calls": 19,
+   "input_tokens": 24363,
+   "output_tokens": 2141,
+   "errors": 0,
+   "incident_id": "dcd6ab7e-6c67-4721-a920-11aa7f4922cf",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "bad_deployment-02",
+   "category": "bad_deployment",
+   "predicted_category": "bad_deployment",
+   "root_cause_correct": true,
+   "predicted_culprit": "auth-service",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 0.6,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_logs",
+    "search_runbooks"
+   ],
+   "tool_calls": 13,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "rollback_deployment",
+     "params": {
+      "service": "auth-service"
+     }
+    },
+    {
+     "action": "restart_service",
+     "params": {
+      "service": "auth-service"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 63.21,
+   "llm_calls": 21,
+   "input_tokens": 28572,
+   "output_tokens": 2000,
+   "errors": 0,
+   "incident_id": "f07c9d1a-c779-4e8f-b2bf-690ff3d3be9a",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "certificate_expired-01",
+   "category": "certificate_expired",
+   "predicted_category": "certificate_expired",
+   "root_cause_correct": true,
+   "predicted_culprit": "payments.shop.example",
+   "culprit_correct": false,
+   "confidence": 0.99,
+   "tool_recall": 1.0,
+   "tool_precision": 0.8333333333333334,
+   "tools_used": [
+    "check_certificates",
+    "get_dependency_status",
+    "get_error_summary",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "renew_certificate",
+     "params": {
+      "domain": "payments.shop.example"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 48.97,
+   "llm_calls": 12,
+   "input_tokens": 12923,
+   "output_tokens": 1305,
+   "errors": 1,
+   "incident_id": "9eab78d4-572c-428c-b591-44d6421fb35a",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "certificate_expired-02",
+   "category": "certificate_expired",
+   "predicted_category": "certificate_expired",
+   "root_cause_correct": true,
+   "predicted_culprit": "payments.shop.example",
+   "culprit_correct": false,
+   "confidence": 0.98,
+   "tool_recall": 0.6666666666666666,
+   "tool_precision": 0.8,
+   "tools_used": [
+    "get_dependency_status",
+    "get_error_summary",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "renew_certificate",
+     "params": {
+      "domain": "payments.shop.example"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 36.77,
+   "llm_calls": 10,
+   "input_tokens": 10773,
+   "output_tokens": 1114,
+   "errors": 0,
+   "incident_id": "bf47a353-6596-43cd-8175-4b3534f0982c",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "db_connection_pool_exhaustion-01",
+   "category": "db_connection_pool_exhaustion",
+   "predicted_category": "db_connection_pool_exhaustion",
+   "root_cause_correct": true,
+   "predicted_culprit": "orders-api",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 0.8333333333333334,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 12,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "terminate_idle_transactions",
+     "params": {
+      "older_than_seconds": "300"
+     }
+    },
+    {
+     "action": "rollback_deployment",
+     "params": {
+      "service": "orders-api"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 70.95,
+   "llm_calls": 21,
+   "input_tokens": 35036,
+   "output_tokens": 2217,
+   "errors": 0,
+   "incident_id": "4cbb3848-2687-4231-8d16-ccda82ad5aa6",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "db_connection_pool_exhaustion-02",
+   "category": "db_connection_pool_exhaustion",
+   "predicted_category": "db_connection_pool_exhaustion",
+   "root_cause_correct": true,
+   "predicted_culprit": "checkout-api",
+   "culprit_correct": true,
+   "confidence": 0.9,
+   "tool_recall": 1.0,
+   "tool_precision": 0.9090909090909091,
+   "tools_used": [
+    "get_active_queries",
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 12,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "terminate_idle_transactions",
+     "params": {
+      "older_than_seconds": "300"
+     }
+    },
+    {
+     "action": "rollback_deployment",
+     "params": {
+      "service": "checkout-api"
+     }
+    },
+    {
+     "action": "restart_service",
+     "params": {
+      "service": "checkout-api"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 64.72,
+   "llm_calls": 21,
+   "input_tokens": 34756,
+   "output_tokens": 2038,
+   "errors": 0,
+   "incident_id": "6796b6ae-4aeb-4fe3-9ed1-e259f0f3544f",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "disk_full-01",
+   "category": "disk_full",
+   "predicted_category": "disk_full",
+   "root_cause_correct": true,
+   "predicted_culprit": "orders-api",
+   "culprit_correct": true,
+   "confidence": 0.99,
+   "tool_recall": 1.0,
+   "tool_precision": 0.75,
+   "tools_used": [
+    "check_certificates",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_recent_deployments",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 8,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "cleanup_disk",
+     "params": {
+      "service": "orders-api"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 45.88,
+   "llm_calls": 14,
+   "input_tokens": 22552,
+   "output_tokens": 1230,
+   "errors": 1,
+   "incident_id": "5d210d1c-e5dd-43f0-8b7e-56ef37fe5746",
+   "approvals_requested": 0
+  },
+  {
+   "scenario_id": "disk_full-02",
+   "category": "disk_full",
+   "predicted_category": "disk_full",
+   "root_cause_correct": true,
+   "predicted_culprit": "search-api",
+   "culprit_correct": true,
+   "confidence": 0.98,
+   "tool_recall": 0.6666666666666666,
+   "tool_precision": 1.0,
+   "tools_used": [
+    "get_error_summary",
+    "get_host_metrics",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "cleanup_disk",
+     "params": {
+      "service": "search-api"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 36.82,
+   "llm_calls": 9,
+   "input_tokens": 8942,
+   "output_tokens": 1001,
+   "errors": 1,
+   "incident_id": "6826939d-cd45-4323-a40a-d3ad3355a23d",
+   "approvals_requested": 0
+  },
+  {
+   "scenario_id": "lock_contention-01",
+   "category": "lock_contention",
+   "predicted_category": "lock_contention",
+   "root_cause_correct": true,
+   "predicted_culprit": "inventory-svc",
+   "culprit_correct": false,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 0.9090909090909091,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 12,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "kill_db_session",
+     "params": {
+      "pid": "61689"
+     }
+    },
+    {
+     "action": "terminate_idle_transactions",
+     "params": {
+      "older_than_seconds": "600"
+     }
+    },
+    {
+     "action": "scale_service",
+     "params": {
+      "service": "inventory-svc",
+      "replicas": "3"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 74.23,
+   "llm_calls": 22,
+   "input_tokens": 36207,
+   "output_tokens": 2395,
+   "errors": 0,
+   "incident_id": "34714ed4-4a34-4df4-b2d1-de7b0b8c1b03",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "lock_contention-02",
+   "category": "lock_contention",
+   "predicted_category": "lock_contention",
+   "root_cause_correct": true,
+   "predicted_culprit": "inventory-svc",
+   "culprit_correct": false,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 0.9,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_slow_queries",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 11,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "kill_db_session",
+     "params": {
+      "pid": "61445"
+     }
+    },
+    {
+     "action": "terminate_idle_transactions",
+     "params": {
+      "older_than_seconds": "600"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 73.66,
+   "llm_calls": 21,
+   "input_tokens": 32608,
+   "output_tokens": 2296,
+   "errors": 0,
+   "incident_id": "af9f76f2-d555-4221-8a97-35992c6cd160",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "memory_leak-01",
+   "category": "memory_leak",
+   "predicted_category": "memory_leak",
+   "root_cause_correct": true,
+   "predicted_culprit": "search-api",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 1.0,
+   "tools_used": [
+    "get_error_summary",
+    "get_host_metrics",
+    "get_recent_deployments",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "rollback_deployment",
+     "params": {
+      "service": "search-api"
+     }
+    },
+    {
+     "action": "scale_service",
+     "params": {
+      "service": "search-api",
+      "replicas": "2"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 42.13,
+   "llm_calls": 13,
+   "input_tokens": 16262,
+   "output_tokens": 1270,
+   "errors": 0,
+   "incident_id": "7dd505a4-767b-458c-9156-0027c15bc194",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "memory_leak-02",
+   "category": "memory_leak",
+   "predicted_category": "memory_leak",
+   "root_cause_correct": true,
+   "predicted_culprit": "inventory-svc",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 0.6666666666666666,
+   "tool_precision": 0.625,
+   "tools_used": [
+    "get_active_queries",
+    "get_db_metrics",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_runbooks"
+   ],
+   "tool_calls": 10,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "rollback_deployment",
+     "params": {
+      "service": "inventory-svc"
+     }
+    },
+    {
+     "action": "scale_service",
+     "params": {
+      "service": "inventory-svc",
+      "replicas": "2"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 63.83,
+   "llm_calls": 16,
+   "input_tokens": 20641,
+   "output_tokens": 2007,
+   "errors": 0,
+   "incident_id": "ea1bfb3a-4d58-44d7-b934-f4b620abd593",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "replication_lag-01",
+   "category": "replication_lag",
+   "predicted_category": "replication_lag",
+   "root_cause_correct": true,
+   "predicted_culprit": "orders-api",
+   "culprit_correct": false,
+   "confidence": 0.85,
+   "tool_recall": 1.0,
+   "tool_precision": 0.7777777777777778,
+   "tools_used": [
+    "check_certificates",
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_recent_deployments",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 9,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "route_reads_to_primary",
+     "params": {
+      "service": "orders-api"
+     }
+    },
+    {
+     "action": "scale_service",
+     "params": {
+      "service": "orders-api",
+      "replicas": "3"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 63.71,
+   "llm_calls": 18,
+   "input_tokens": 26670,
+   "output_tokens": 1974,
+   "errors": 0,
+   "incident_id": "54f3053f-9038-40ce-b186-479452c5a8c3",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "replication_lag-02",
+   "category": "replication_lag",
+   "predicted_category": "replication_lag",
+   "root_cause_correct": true,
+   "predicted_culprit": "orders-api",
+   "culprit_correct": false,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 0.8181818181818182,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_slow_queries",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 11,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "route_reads_to_primary",
+     "params": {
+      "service": "orders-api"
+     }
+    },
+    {
+     "action": "scale_service",
+     "params": {
+      "service": "orders-api",
+      "replicas": "3"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 68.34,
+   "llm_calls": 20,
+   "input_tokens": 29972,
+   "output_tokens": 2137,
+   "errors": 0,
+   "incident_id": "c2ee22cc-7d54-4cea-aa4f-2ffa703ac908",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "slow_query_missing_index-01",
+   "category": "slow_query_missing_index",
+   "predicted_category": "slow_query_missing_index",
+   "root_cause_correct": true,
+   "predicted_culprit": "checkout-api",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 0.8181818181818182,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 13,
+   "tool_errors": 1,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "create_index",
+     "params": {
+      "table": "order_items",
+      "columns": "order_id, id"
+     }
+    },
+    {
+     "action": "rollback_deployment",
+     "params": {
+      "service": "checkout-api"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 70.72,
+   "llm_calls": 16,
+   "input_tokens": 23191,
+   "output_tokens": 2422,
+   "errors": 0,
+   "incident_id": "05ab122b-eb5f-4fbe-bf88-5e8e1c6d27b8",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "slow_query_missing_index-02",
+   "category": "slow_query_missing_index",
+   "predicted_category": "slow_query_missing_index",
+   "root_cause_correct": true,
+   "predicted_culprit": "orders-api",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 0.8333333333333334,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 12,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "create_index",
+     "params": {
+      "table": "orders",
+      "columns": "customer_id, id"
+     }
+    },
+    {
+     "action": "rollback_deployment",
+     "params": {
+      "service": "orders-api"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 65.72,
+   "llm_calls": 21,
+   "input_tokens": 34685,
+   "output_tokens": 2109,
+   "errors": 0,
+   "incident_id": "19909174-7a56-48d9-97c0-9314a31b8004",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "traffic_spike_cpu_saturation-01",
+   "category": "traffic_spike_cpu_saturation",
+   "predicted_category": "traffic_spike_cpu_saturation",
+   "root_cause_correct": true,
+   "predicted_culprit": "search-api",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 1.0,
+   "tool_precision": 0.6,
+   "tools_used": [
+    "get_active_queries",
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_logs",
+    "search_runbooks"
+   ],
+   "tool_calls": 12,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "scale_service",
+     "params": {
+      "service": "search-api",
+      "replicas": "9"
+     }
+    },
+    {
+     "action": "create_index",
+     "params": {
+      "table": "search_index",
+      "columns": "query_text, user_id, timestamp"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 55.31,
+   "llm_calls": 20,
+   "input_tokens": 29024,
+   "output_tokens": 2348,
+   "errors": 0,
+   "incident_id": "8368c552-5b47-4080-a850-4019d7627eb6",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "traffic_spike_cpu_saturation-02",
+   "category": "traffic_spike_cpu_saturation",
+   "predicted_category": "slow_query_missing_index",
+   "root_cause_correct": false,
+   "predicted_culprit": "checkout-api",
+   "culprit_correct": true,
+   "confidence": 0.9,
+   "tool_recall": 1.0,
+   "tool_precision": 0.6363636363636364,
+   "tools_used": [
+    "check_certificates",
+    "get_active_queries",
+    "get_db_metrics",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_recent_deployments",
+    "get_slow_queries",
+    "search_logs",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 11,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "create_index",
+     "params": {
+      "table": "order_items",
+      "columns": "order_id, id"
+     }
+    },
+    {
+     "action": "scale_service",
+     "params": {
+      "service": "checkout-api",
+      "replicas": "3"
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 50.51,
+   "llm_calls": 20,
+   "input_tokens": 29878,
+   "output_tokens": 1925,
+   "errors": 0,
+   "incident_id": "003b8c99-1328-41b5-9fd6-15bcef910890",
+   "approvals_requested": 1
+  },
+  {
+   "scenario_id": "upstream_dependency_failure-01",
+   "category": "upstream_dependency_failure",
+   "predicted_category": "upstream_dependency_failure",
+   "root_cause_correct": true,
+   "predicted_culprit": "shipping-partner-api",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 0.6666666666666666,
+   "tool_precision": 1.0,
+   "tools_used": [
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "enable_circuit_breaker",
+     "params": {
+      "service": "notification-worker",
+      "dependency": "shipping-partner-api"
+     }
+    },
+    {
+     "action": "escalate",
+     "params": {
+      "team": "vendor-management",
+      "reason": "shipping-partner-api is experiencing degraded performance with rising latency and error rates, causing timeouts and retries in notification-worker."
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 48.73,
+   "llm_calls": 15,
+   "input_tokens": 18249,
+   "output_tokens": 2075,
+   "errors": 0,
+   "incident_id": "e331e417-a389-4fb9-a2e4-a94d248702ed",
+   "approvals_requested": 0
+  },
+  {
+   "scenario_id": "upstream_dependency_failure-02",
+   "category": "upstream_dependency_failure",
+   "predicted_category": "upstream_dependency_failure",
+   "root_cause_correct": true,
+   "predicted_culprit": "shipping-partner-api",
+   "culprit_correct": true,
+   "confidence": 0.95,
+   "tool_recall": 0.6666666666666666,
+   "tool_precision": 0.6666666666666666,
+   "tools_used": [
+    "get_active_queries",
+    "get_db_metrics",
+    "get_dependency_status",
+    "get_error_summary",
+    "get_host_metrics",
+    "get_lock_waits",
+    "get_slow_queries",
+    "search_past_incidents",
+    "search_runbooks"
+   ],
+   "tool_calls": 9,
+   "tool_errors": 0,
+   "remediation_correct": true,
+   "proposed_actions": [
+    {
+     "action": "enable_circuit_breaker",
+     "params": {
+      "service": "payments-api",
+      "dependency": "shipping-partner-api"
+     }
+    },
+    {
+     "action": "escalate",
+     "params": {
+      "team": "vendor-management",
+      "reason": "shipping-partner-api is experiencing degraded performance and errors, causing timeouts and increased latency in payments-api."
+     }
+    }
+   ],
+   "task_completed": true,
+   "report_generated": true,
+   "rounds": 1,
+   "latency_s": 56.57,
+   "llm_calls": 18,
+   "input_tokens": 23189,
+   "output_tokens": 1830,
+   "errors": 0,
+   "incident_id": "d4f9b09e-19f9-4fc1-8822-9707d265c472",
+   "approvals_requested": 0
+  }
+ ]
+}
