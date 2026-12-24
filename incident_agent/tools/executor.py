@@ -54,12 +54,12 @@ class ToolExecutor(Protocol):
 
 
 class LocalToolExecutor:
-    def __init__(self, repo: Repository, embedder: Embedder):
-        self.repo, self.embedder = repo, embedder
+    def __init__(self, repo: Repository, embedder: Embedder, history_enabled: bool = True):
+        self.repo, self.embedder, self.history_enabled = repo, embedder, history_enabled
 
     def _ctx(self, environment_id: str, incident_id: str | None) -> ToolContext:
         return ToolContext(environment_id=environment_id, repo=self.repo, embedder=self.embedder,
-                           incident_id=incident_id)
+                           incident_id=incident_id, history_enabled=self.history_enabled)
 
     async def call(self, name: str, args: dict, *, environment_id: str, incident_id: str | None,
                    allowed: set[str] | None = None) -> dict:

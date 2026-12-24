@@ -274,14 +274,14 @@ async def escalate(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
 
 
 # ============================================================================ remediation
-async def _runbook_remediation(deps: AgentDeps, state: IncidentState, d: dict) -> str:
+async def _runbook_remediation(deps: AgentDeps, environment_id: str, incident_id: str, d: dict) -> str:
     """Deterministic retrieval of runbook remediation guidance for the diagnosed category."""
     if d["root_cause_category"] == RootCause.UNKNOWN.value:
         return "(none)"
     query = f"{d['root_cause_category'].replace('_', ' ')} remediation {d['root_cause']}"
     try:
         res = await deps.tools.call("search_runbooks", {"query": query, "k": 4},
-                                    environment_id=state["environment_id"], incident_id=state["incident_id"])
+                                    environment_id=environment_id, incident_id=incident_id)
     except Exception as e:  # noqa: BLE001 - guidance is optional
         log.warning("runbook lookup failed: %s", e)
         return "(unavailable)"
@@ -289,21 +289,22 @@ async def _runbook_remediation(deps: AgentDeps, state: IncidentState, d: dict) -
     return "\n\n".join(f"### {h['title']} - {h['section']}\n{h['content']}" for h in hits[:2]) or "(none)"
 
 
-async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
-    deps = runtime.context
-    d = state["diagnosis"]
-    findings = state.get("findings", [])
+async def propose_plan(deps: AgentDeps, *, incident_id: str, environment_id: str, alert: dict, diagnosis: dict,
+                       findings: list[dict], evidence: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """LLM proposes actions; deterministic validation (catalog, ranges, grounding in observed
+    tool output, implicated services) with one repair round; risk always from the catalog.
+    Shared by the graph and the benchmark baselines. Returns (plan, usage, errors)."""
+    d = diagnosis
     knowledge = "\n".join(f["summary"] for f in findings if f["specialist"] == "knowledge") or "(none)"
-    evidence = "\n".join(f"- [{f['specialist']}]{_fmt_evidence(e)[3:]}" for f in findings
-                         if f["specialist"] != "knowledge" for e in f.get("evidence", [])) or "(none)"
-    observed = observed_text(state.get("evidence", []))
-    allowed_services = {x for x in (state["alert"].get("service"), d.get("culprit_service"))
-                        if x in deps.known_services}
-    runbook = await _runbook_remediation(deps, state, d)
+    ev_txt = "\n".join(f"- [{f['specialist']}]{_fmt_evidence(e)[3:]}" for f in findings
+                       if f["specialist"] != "knowledge" for e in f.get("evidence", [])) or "(none)"
+    observed = observed_text(evidence)
+    allowed_services = {x for x in (alert.get("service"), d.get("culprit_service")) if x in deps.known_services}
+    runbook = await _runbook_remediation(deps, environment_id, incident_id, d)
     msgs = [SystemMessage(P.REMEDIATION_SYSTEM.format(actions=P.actions_block())),
             HumanMessage(P.REMEDIATION_USER.format(diagnosis=json.dumps(d, indent=1), knowledge=knowledge,
-                                                   runbook=runbook,
-                                                   evidence=evidence, services=", ".join(deps.known_services)))]
+                                                   runbook=runbook, evidence=ev_txt,
+                                                   services=", ".join(deps.known_services)))]
     errors: list[dict] = []
     usage: list[dict] = []
     proposed: list[dict] = []
@@ -318,8 +319,7 @@ async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) ->
             problems = {i: p for i, p in problems.items() if p}
             if not problems:
                 break
-            await _emit(deps, state["incident_id"], "plan_remediation", "invalid_plan",
-                        {"attempt": attempt, "problems": problems})
+            await _emit(deps, incident_id, "plan_remediation", "invalid_plan", {"attempt": attempt, "problems": problems})
             if attempt == 0:
                 msgs += [AIMessage(out.model_dump_json()),
                          HumanMessage("Fix these problems and return the full corrected plan:\n" +
@@ -333,12 +333,21 @@ async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) ->
     if not proposed:
         proposed = [{"action": "escalate", "params": {"team": "sre-oncall", "reason": d.get("root_cause", "")},
                      "rationale": "No safe automated remediation identified."}]
-    # Risk comes from the catalog, never from the model.
     threshold = deps.settings.approval_risk_threshold
     plan = [{**a, "risk": action_risk(a["action"]), "requires_approval": requires_approval(a["action"], threshold)}
             for a in proposed]
+    return plan, usage, errors
+
+
+async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    deps = runtime.context
+    plan, usage, errors = await propose_plan(
+        deps, incident_id=state["incident_id"], environment_id=state["environment_id"], alert=state["alert"],
+        diagnosis=state["diagnosis"], findings=state.get("findings", []), evidence=state.get("evidence", []))
     await _emit(deps, state["incident_id"], "plan_remediation", "completed", {"plan": plan})
-    return {"remediation_plan": plan, "outcome_path": "remediation", "llm_usage": usage, "errors": errors}
+    only_escalation = all(a["action"] == "escalate" for a in plan)
+    return {"remediation_plan": plan, "outcome_path": "escalation" if only_escalation else "remediation",
+            "llm_usage": usage, "errors": errors}
 
 
 async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:

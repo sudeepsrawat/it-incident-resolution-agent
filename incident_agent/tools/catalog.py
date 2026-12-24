@@ -29,6 +29,7 @@ class ToolContext:
     repo: Repository
     embedder: Embedder
     incident_id: str | None = None
+    history_enabled: bool = True
 
 
 def _series_summary(values: list[float]) -> dict:
@@ -246,6 +247,8 @@ async def search_runbooks(ctx: ToolContext, query: str, k: int = 3) -> dict:
 
 
 async def search_past_incidents(ctx: ToolContext, query: str, k: int = 3) -> dict:
+    if not ctx.history_enabled:
+        return {"results": [], "note": "incident history is disabled for this run"}
     rows = await ctx.repo.search_past_incidents(query, k=k, exclude_id=ctx.incident_id)
     return {"results": [{"title": r["title"], "root_cause_category": r.get("root_cause_category"),
                          "root_cause": r.get("root_cause"), "status": r.get("status"),

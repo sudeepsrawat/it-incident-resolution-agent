@@ -48,7 +48,7 @@ mcp = FastMCP("incident-tools", host=os.getenv("MCP_HOST", "127.0.0.1"), port=in
 
 def _ctx(environment_id: str, incident_id: str | None) -> ToolContext:
     return ToolContext(environment_id=environment_id, repo=_state["repo"], embedder=_state["embedder"],
-                       incident_id=incident_id)
+                       incident_id=incident_id, history_enabled=get_settings().incident_history_enabled)
 
 
 Level = Literal["ERROR", "WARN", "INFO", "DEBUG"]

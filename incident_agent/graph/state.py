@@ -103,7 +103,10 @@ class Alternative(BaseModel):
 class DiagnosisOutput(BaseModel):
     root_cause_category: RootCause
     root_cause: str = Field(description="Specific root cause: what failed, where, and why.")
-    culprit_service: str = Field(description="Service/component at fault (e.g. 'orders-api', 'stripe-gateway').")
+    culprit_service: str = Field(description=(
+        "The most specific component at fault, as precise as the evidence allows: the alerting service only if "
+        "the fault is inside it; otherwise the actual culprit, e.g. an external dependency name, a database "
+        "replica, or a blocking DB session ('pid 4242'). Use 'unknown' when the root cause is unknown."))
     evidence: list[EvidenceItem] = Field(description="Supporting observations, each citing an evidence_id shown "
                                                      "in the findings.")
     confidence: float = Field(ge=0, le=1)

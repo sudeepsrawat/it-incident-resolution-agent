@@ -66,7 +66,7 @@ class IncidentService:
         await checkpointer.setup()
         embedder = build_embedder(s)
         tools: ToolExecutor = (MCPToolExecutor(s.mcp_url) if s.tool_backend == "mcp"
-                               else LocalToolExecutor(repo, embedder))
+                               else LocalToolExecutor(repo, embedder, s.incident_history_enabled))
         svc = cls(settings=s, repo=repo, tools=tools, models=build_models(s), checkpointer=checkpointer,
                   embedder=embedder)
         svc._stack = stack
@@ -76,7 +76,8 @@ class IncidentService:
     def in_memory(cls, models: Models, embedder: Embedder, settings: Settings | None = None) -> "IncidentService":
         """Test/offline wiring: in-memory repo and checkpointer."""
         repo = MemoryRepository()
-        return cls(settings=settings or get_settings(), repo=repo, tools=LocalToolExecutor(repo, embedder),
+        s = settings or get_settings()
+        return cls(settings=s, repo=repo, tools=LocalToolExecutor(repo, embedder, s.incident_history_enabled),
                    models=models, checkpointer=InMemorySaver(), embedder=embedder)
 
     async def close(self) -> None:

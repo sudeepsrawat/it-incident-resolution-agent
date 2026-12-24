@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     tool_backend: Literal["local", "mcp"] = "local"
     mcp_url: str = "http://localhost:8765/mcp"
 
+    # Past-incident retrieval. Disable for clean benchmarks so earlier evaluated incidents
+    # (including variants of the same scenario) cannot leak into later runs.
+    incident_history_enabled: bool = True
     max_investigation_rounds: int = 2
     max_tool_calls_per_specialist: int = 6
     confidence_threshold: float = 0.6
