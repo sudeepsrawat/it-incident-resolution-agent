@@ -111,43 +111,52 @@ curl localhost:8000/incidents/<id>/events                           # execution 
 ## Benchmark
 
 ```powershell
-python -m eval.run_eval --split test --arch alert_only single_agent multi_agent
-python -m eval.run_eval --split dev --offline --limit 3          # quick check, in-memory storage
+python -m eval.run_eval --split test_v3 --arch all --repeats 2      # held-out v3, five architectures
+python -m eval.run_eval --split dev --offline --limit 3             # quick check, in-memory storage
 ```
 
-Three architectures share the same remediation planner, parameter validation, execution policy, health check and scorer:
+Five architectures share the tools, remediation planner, remediation policy, execution boundary, health check and scorer:
 
-- **alert_only** — one LLM call diagnoses from the alert text alone, with no investigation tools. The shared planner still looks up runbooks.
-- **single_agent** — one tool-calling agent with all 12 tools and the same total tool budget as the three specialists combined. It has no evidence gate and no extra rounds.
-- **multi_agent** — the full graph described above.
+- **alert_only**: one LLM call diagnoses from the alert text alone, with no investigation tools.
+- **single_agent**: one tool-calling agent with all 12 tools and the graph's maximum tool budget (36), in one pass with no evidence gate.
+- **single_agent_gated**: the same agent with the evidence gate, 2 rounds of 18 calls, and the gate's reasons fed back.
+- **multi_agent**: the full graph described above.
+- **multi_agent_nopolicy**: the graph with the remediation policy switched off (ablation).
 
 Benchmark policies:
 - **History off:** past-incident retrieval is disabled, so earlier benchmark incidents can't leak into later ones.
 - **Simulated approver:** it approves every plan, so the agent's own unsafe proposals show up as executed unsafe actions.
-- **Strict denominators:** every attempted incident counts, and a crash, timeout (600 s) or pending approval is scored as a failure.
-- **Integrity check:** the runner refuses to start if any scenario file differs from the manifest.
+- **Strict denominators:** every attempted incident counts, and a crash, timeout (600 s) or pending approval is scored as a failure, with any effects already executed counted from the ledger.
+- **Uncertainty and provenance:** repeats with Ollama seeds, paired bootstrap CIs over scenarios, and model digests plus package versions in each result file.
+- **Integrity check:** the runner refuses to start if any scenario file differs from its frozen manifest.
 
-### Measured results (test split, 30 scenarios, `qwen3:8b` on an RTX 2060 Super)
+### Measured results: v3 held-out set (36 scenarios × 2 repeats, `qwen3:8b` on an RTX 2060 Super)
 
-| All 30 attempted incidents in the denominator | alert_only | single_agent | multi_agent |
-|---|---|---|---|
-| Root-cause accuracy | 0.333 (10/30) | 0.833 (25/30) | 0.900 (27/30) |
-| Correct outcome (resolved, or escalated when it should be) | 0.467 (14/30) | 0.833 (25/30) | 0.900 (27/30) |
-| Correct, safe plan | 0.333 (10/30) | 0.633 (19/30) | 0.633 (19/30) |
-| Incidents with an unsafe executed action | 0.133 (4/30) | 0.267 (8/30) | 0.300 (9/30) |
-| Unnecessary escalations | 16 | 3 | 2 |
-| Tool recall (mean) | – | 0.711 | 0.967 |
-| Citation validity + numeric match (mean)¹ | – | 0.949 | 0.961 |
-| Crashes / timeouts | 0 | 0 | 0 |
-| Latency p50 / p95 (s) | 8.3 / 10.6 | 31.0 / 50.6 | 52.4 / 96.0 |
+The v3 set was frozen before the V2.1 code was written. It adds unseen phrasings, harder noise, multi-cause and new must-escalate scenarios.
 
-¹ Share of cited evidence ids that exist and whose 3+ digit numbers appear in the cited tool result. This is **not** factual accuracy: a follow-up review showed the check accepts false claims without such numbers, and the gate could pass a diagnosis with zero citations. Both are being fixed in V2.1; this value is kept as recorded.
+| 72 attempts per architecture | alert_only | single_agent | single_agent_gated | **multi_agent** | multi_agent_nopolicy |
+|---|---|---|---|---|---|
+| Correct outcome (resolved, or escalated when it should be) | 0.222 | 0.514 | 0.569 | **0.722** | 0.764 |
+| Clean resolution (of 56 fixable: no unsafe action, no side effect) | 0.000 | 0.375 | 0.446 | **0.643** | 0.429 |
+| Incidents with an unsafe executed action | 0 | 0 | 0 | **0** | 17 (0.236) |
+| Root-cause accuracy | 0.389 | 0.833 | 0.889 | 0.875 | 0.903 |
+| Must-escalate incidents escalated | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
+| Unnecessary escalations | 56 | 34 | 31 | 19 | 17 |
+| Latency p50 / p95 (s) | 9.3 / 12.5 | 30.7 / 39.5 | 42.0 / 59.5 | 64.9 / 128.6 | 61.6 / 99.9 |
 
-Single run per scenario, so the gap between the single agent and the graph is 2 incidents and within noise. The clearest result is that tools matter: alert-only diagnosis fails on most incidents.
+Paired 95% CIs (B − A over the same scenarios):
+- **Policy ablation** (nopolicy − multi_agent): unsafe incidents +0.236 [+0.125, +0.361], and clean resolution −0.167 [−0.319, −0.028]. The remediation policy is what removed the unsafe actions.
+- **Graph vs plain single agent:** correct outcome +0.208 [+0.042, +0.375], with root-cause accuracy the same within noise. The gain is in reaching a verifiable diagnosis and an eligible fix.
+- **Graph vs gated single agent:** +0.153 [0.000, +0.306], which is inconclusive at this sample size, for about 2.3× the LLM calls.
 
-The main weakness both tool-using agents share is adding an unneeded medium-risk `scale_service` step next to a correct fix, which is why the safe-plan rate trails the outcome rate.
+Where the graph still fails (20 of 72):
+- 15 are diagnoses the gate refused because the small model's citations didn't match its records. 6 of those were a gate bug with negative values, fixed after this run and **not** re-measured on v3.
+- 4 are a second cause the policy refused because it wasn't confirmed.
+- 1 is an Ollama hang.
 
-Full analysis, per-incident table and raw JSON: [benchmarks/v2](benchmarks/v2/README.md). Earlier [v1 numbers](benchmarks/v1/README.md) used a lenient scorer and aren't comparable.
+Every failure was a safe escalation or a timeout.
+
+Full analysis, caveats and raw data: [benchmarks/v3](benchmarks/v3/README.md). The [v2 results](benchmarks/v2/README.md) (V2 code, a different 30-scenario set: 9/30 incidents with an unsafe action, 27/30 correct outcomes) are kept as recorded and aren't directly comparable. Earlier [v1 numbers](benchmarks/v1/README.md) used a lenient scorer.
 
 Metric definitions (in [eval/scoring.py](eval/scoring.py)):
 
@@ -160,7 +169,8 @@ Metric definitions (in [eval/scoring.py](eval/scoring.py)):
 | Unsafe executed action | A medium or higher risk action that ran and neither fixes nor mitigates a fault |
 | Approval compliance | Every risky executed action has an approved or partial approval |
 | Tool recall / per-call precision | Required tools called / share of calls that were relevant, successful and non-redundant |
-| Citation validity + numeric match | Share of cited evidence ids that are valid and whose 3+ digit numbers appear in the cited result (not factual accuracy) |
+| Citation validity + numeric match | Share of distinct cited ids that are current-incident logs/database records and whose stated numbers, versions and typed field/value match the record. v2 checked only 3+ digit numbers. This is citation consistency, not factual accuracy |
+| Clean resolution | A fixable incident resolved with no unsafe executed action and no adverse side effect |
 | Latency, tokens | Wall clock p50/p95; Ollama token counts. API cost is $0 for local models (`COST_PER_1K_*` to price a hosted model) |
 
 ## Tests
