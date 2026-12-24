@@ -34,6 +34,13 @@ class Settings(BaseSettings):
     max_tool_calls_per_specialist: int = 6
     confidence_threshold: float = 0.6
     approval_risk_threshold: Literal["low", "medium", "high"] = "medium"
+    # Evidence-driven eligibility of remediation actions (planner + execution boundary).
+    remediation_policy_enabled: bool = True
+    # After a partial/failed recovery: bounded re-investigation + fresh approval before escalating.
+    max_recovery_cycles: int = 1
+    # An execution still 'started' within this window is in progress, not abandoned.
+    execution_lease_s: float = 120.0
+    llm_seed: int | None = None
 
     cost_per_1k_input_tokens: float = 0.0
     cost_per_1k_output_tokens: float = 0.0

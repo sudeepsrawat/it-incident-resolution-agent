@@ -29,7 +29,8 @@ def build_graph() -> StateGraph:
     g.add_node("escalate", N.escalate)
     g.add_node("approval_gate", N.approval_gate, retry_policy=DB_RETRY)
     g.add_node("execute_remediation", N.execute_remediation, retry_policy=DB_RETRY)  # safe: idempotent
-    g.add_node("verify", N.verify)
+    g.add_node("verify", N.verify, destinations=("report", "recover"))
+    g.add_node("recover", N.recover)
     g.add_node("report", N.report, retry_policy=DB_RETRY)
 
     g.add_edge(START, "intake")
@@ -44,7 +45,8 @@ def build_graph() -> StateGraph:
     g.add_edge("escalate", "approval_gate")  # escalation-only plan: low risk, auto-approved by policy
     g.add_edge("approval_gate", "execute_remediation")
     g.add_edge("execute_remediation", "verify")
-    g.add_edge("verify", "report")
+    # verify routes itself: report, or (incomplete recovery, budget left) recover -> re-investigate
+    g.add_conditional_edges("recover", N.dispatch_recovery, specialist_nodes)
     g.add_edge("report", END)
     return g
 

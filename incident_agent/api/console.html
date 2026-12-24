@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident console</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e3e2dd; --accent:#2457c5;
+          --ok:#1f7a4d; --warn:#9a6400; --bad:#b3261e; --chip:#efeeea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header .note { color:var(--muted); font-size:12px; }
+  nav button { background:none; border:0; padding:6px 10px; border-radius:6px; cursor:pointer; color:var(--muted); font:inherit; }
+  nav button.on { background:var(--chip); color:var(--ink); }
+  main { display:grid; grid-template-columns: 300px 1fr; gap:16px; padding:16px 20px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 10px; font-weight:600; }
+  select, input[type=text] { width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  button.primary { background:var(--accent); color:#fff; border:0; padding:8px 12px; border-radius:6px; cursor:pointer; font:inherit; }
+  button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); padding:8px 12px; border-radius:6px; cursor:pointer; font:inherit; }
+  button:disabled { opacity:.5; cursor:default; }
+  .list { margin-top:12px; max-height:60vh; overflow:auto; }
+  .list div { padding:6px 8px; border-radius:6px; cursor:pointer; }
+  .list div:hover, .list div.on { background:var(--chip); }
+  .muted { color:var(--muted); }
+  .status { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:var(--chip); }
+  .status.resolved { background:#e3f2ea; color:var(--ok); } .status.escalated, .status.unresolved { background:#fbefd9; color:var(--warn); }
+  .status.failed { background:#f9e1df; color:var(--bad); } .status.awaiting_approval { background:#e4ebfa; color:var(--accent); }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  .stack > * + * { margin-top:16px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code, .mono { font-family: ui-monospace, Consolas, monospace; font-size:12px; }
+  .timeline { max-height:420px; overflow:auto; }
+  .ev { display:grid; grid-template-columns: 70px 150px 1fr; gap:8px; padding:4px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  .report { white-space:pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size:12px; max-height:520px; overflow:auto; }
+  .empty { color:var(--muted); padding:20px 0; text-align:center; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Incident console</h1>
+  <nav><button id="tab-inc" class="on">Incidents</button><button id="tab-bench">Benchmarks</button></nav>
+  <span class="note">Simulated environment. Local only. Approver identity is not authenticated.</span>
+</header>
+
+<main id="view-inc">
+  <section class="panel">
+    <h2>New incident</h2>
+    <select id="scenario"></select>
+    <div style="margin-top:8px"><button class="primary" id="start">Simulate incident</button></div>
+    <h2 style="margin-top:18px">History</h2>
+    <div class="list" id="incidents"></div>
+  </section>
+  <section class="stack" id="detail"><div class="panel empty">Select or start an incident.</div></section>
+</main>
+
+<main id="view-bench" class="hidden" style="grid-template-columns:1fr">
+  <section class="panel"><h2>Recorded benchmarks</h2><div id="bench"></div>
+  <p class="muted">Values come from committed result files under <code>benchmarks/</code>. Nothing here is recomputed or estimated.</p></section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const api = async (path, opts) => { const r = await fetch(path, opts); if (!r.ok) throw new Error(`${r.status} ${await r.text()}`); return r.headers.get("content-type")?.includes("json") ? r.json() : r.text(); };
+let current = null, timer = null;
+
+$("tab-inc").onclick = () => { $("view-inc").classList.remove("hidden"); $("view-bench").classList.add("hidden"); $("tab-inc").classList.add("on"); $("tab-bench").classList.remove("on"); };
+$("tab-bench").onclick = async () => { $("view-bench").classList.remove("hidden"); $("view-inc").classList.add("hidden"); $("tab-bench").classList.add("on"); $("tab-inc").classList.remove("on"); await loadBench(); };
+
+async function loadScenarios() {
+  const rows = await api("/scenarios");
+  $("scenario").innerHTML = rows.map(s => `<option value="${esc(s.id)}">${esc(s.id)} - ${esc(s.alert.title)}</option>`).join("");
+}
+async function loadIncidents() {
+  const rows = await api("/incidents?limit=30");
+  $("incidents").innerHTML = rows.map(i => `<div data-id="${esc(i.id)}" class="${i.id === current ? "on" : ""}">
+      <span class="status ${esc(i.status)}">${esc(i.status)}</span> ${esc(i.title || (i.alert || {}).title || i.id)}<br>
+      <span class="muted mono">${esc(String(i.id).slice(0, 8))} - ${esc(i.environment_id)}</span></div>`).join("") || `<div class="muted">none yet</div>`;
+  $("incidents").querySelectorAll("div[data-id]").forEach(d => d.onclick = () => open(d.dataset.id));
+}
+$("start").onclick = async () => {
+  $("start").disabled = true;
+  try { const r = await api(`/incidents/simulate/${encodeURIComponent($("scenario").value)}`, {method: "POST"}); await open(r.incident_id); }
+  catch (e) { alert(e.message); } finally { $("start").disabled = false; }
+};
+
+async function open(id) {
+  current = id; clearInterval(timer);
+  await refresh(); timer = setInterval(refresh, 1500);
+}
+
+function evLine(e) {
+  const p = e.payload || {}; let txt = "";
+  if (e.event_type === "tool_call") txt = `<span class="${p.ok ? "ok" : "bad"}">${esc(p.evidence_id || "")}</span> <code>${esc(p.tool)}(${esc(JSON.stringify(p.args || {}))})</code> ${p.redundant ? "<span class=warn>duplicate</span>" : ""} ${p.error ? `<span class=bad>${esc(p.error)}</span>` : ""}`;
+  else if (e.node === "synthesize" && p.diagnosis) txt = `diagnosis <b>${esc(p.diagnosis.root_cause_category)}</b> (${Math.round((p.diagnosis.confidence || 0) * 100)}%) - gate ${p.assessment?.sufficient ? "<span class=ok>sufficient</span>" : "<span class=warn>insufficient</span>"} -> ${esc(p.next)}`;
+  else if (e.event_type === "policy_rejected") txt = (p.rejected || []).map(r => `<span class=warn>refused</span> <code>${esc(r.action)}</code>: ${esc(r.reason)}`).join("<br>");
+  else if (e.node === "verify") txt = `health: <b>${esc(p.state || (p.healthy ? "healthy" : "not healthy"))}</b> ${esc(p.note || "")} -> ${esc(p.next || "")}`;
+  else if (e.node === "execute_remediation") txt = `<code>${esc(p.action)}</code> ${esc(JSON.stringify(p.params || {}))} -> <b>${esc(p.status)}</b>`;
+  else if (e.node === "execution_policy") txt = `<span class=bad>execution refused</span>: ${esc(p.reason)}`;
+  else txt = esc(Object.keys(p).length ? JSON.stringify(p).slice(0, 180) : "");
+  const t = new Date(e.ts).toLocaleTimeString();
+  return `<div class="ev"><span class="muted">${esc(t)}</span><span><b>${esc(e.node)}</b> <span class="muted">${esc(e.event_type)}</span></span><span>${txt}</span></div>`;
+}
+
+function approvalPanel(req) {
+  const rows = req.plan.map((a, i) => {
+    const j = a.justification || {};
+    return `<tr><td><input type="checkbox" class="pick" value="${i}" checked></td><td><code>${esc(a.action)}</code></td>
+      <td class="mono">${esc(JSON.stringify(a.params || {}))}</td><td>${esc(a.risk)}${a.requires_approval ? "" : " (auto)"}</td>
+      <td>${esc(j.observed || j.rule || "-")} <span class="muted mono">${esc((j.evidence_ids || []).join(", "))}</span></td></tr>`;
+  }).join("");
+  const asm = req.assessment || {};
+  return `<div class="panel"><h2>Approval required</h2>
+    <p><b>${esc(req.diagnosis.root_cause_category)}</b>: ${esc(req.diagnosis.root_cause)}</p>
+    <p class="muted">Evidence gate: ${asm.sufficient ? "sufficient" : "insufficient"}; verified ${esc((asm.verified_evidence || []).join(", ") || "none")}.
+      ${(asm.support_signals || []).map(s => `<br>signal ${esc(s)}`).join("")}</p>
+    <table><tr><th></th><th>Action</th><th>Params</th><th>Risk</th><th>Justified by (observed)</th></tr>${rows}</table>
+    <p class="muted mono">approval ${esc(req.approval_id)} - plan_hash ${esc(req.plan_hash.slice(0, 16))}...</p>
+    <div style="display:flex; gap:8px; align-items:center">
+      <input type="text" id="approver" placeholder="Your name" style="max-width:200px">
+      <button class="primary" data-d="approve">Approve all</button>
+      <button class="secondary" data-d="partial">Approve selected</button>
+      <button class="secondary" data-d="reject">Reject</button></div></div>`;
+}
+
+async function decide(req, decision) {
+  const approver = $("approver").value.trim();
+  if (!approver) { alert("Enter your name"); return; }
+  const idx = [...document.querySelectorAll(".pick:checked")].map(x => +x.value);
+  const body = {decision, approver, approval_id: req.approval_id, plan_hash: req.plan_hash,
+                approved_indices: decision === "partial" ? idx : []};
+  try { await api(`/incidents/${current}/approval`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)}); }
+  catch (e) { alert(e.message); }
+  await refresh();
+}
+
+async function refresh() {
+  if (!current) return;
+  const id = current;
+  const [inc, events] = await Promise.all([api(`/incidents/${id}`), api(`/incidents/${id}/events`)]);
+  let req = null, report = null;
+  if (inc.status === "awaiting_approval" && !inc.running) req = await api(`/incidents/${id}/approval`).catch(() => null);
+  if (inc.report_md) report = inc.report_md;
+  const diag = [...events].reverse().find(e => e.node === "synthesize" && e.payload?.diagnosis)?.payload;
+  const cites = (diag?.diagnosis?.evidence || []).map(c => `<tr><td class="mono">${esc(c.evidence_id)}</td><td>${esc(c.observation)}</td></tr>`).join("");
+  const health = [...events].reverse().find(e => e.node === "verify")?.payload;
+  $("detail").innerHTML = `
+    <div class="panel"><h2>Incident</h2>
+      <div style="display:flex; gap:12px; align-items:center"><span class="status ${esc(inc.status)}">${esc(inc.status)}</span>
+      <b>${esc(inc.title || inc.alert?.title)}</b> ${inc.running ? '<span class="muted">running...</span>' : ""}</div>
+      <p class="muted mono">${esc(id)} - ${esc(inc.environment_id)}</p></div>
+    ${req ? approvalPanel(req) : ""}
+    <div class="grid2">
+      <div class="panel"><h2>Timeline (${events.length} events)</h2><div class="timeline">${events.map(evLine).join("") || '<div class="empty">waiting...</div>'}</div></div>
+      <div class="stack">
+        <div class="panel"><h2>Cited evidence</h2>${cites ? `<table><tr><th>Id</th><th>Observation</th></tr>${cites}</table>` : '<div class="muted">no diagnosis yet</div>'}
+          ${diag?.assessment ? `<p class="muted">Citation validity ${Math.round((diag.assessment.groundedness || 0) * 100)}% (consistency with cited results, not proof of truth).</p>
+          ${(diag.assessment.reasons || []).map(r => `<div class="warn">- ${esc(r)}</div>`).join("")}` : ""}</div>
+        <div class="panel"><h2>Health verification</h2>${health ? `<b>${esc(health.state || (health.healthy ? "healthy" : "not healthy"))}</b> - ${esc(health.note || "")}
+          ${(health.adverse_effects || []).map(a => `<div class="bad">${esc(a)}</div>`).join("")}` : '<div class="muted">not yet verified</div>'}</div>
+      </div></div>
+    ${report ? `<div class="panel"><h2>Report</h2><div class="report">${esc(report)}</div></div>` : ""}`;
+  if (req) document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => decide(req, b.dataset.d));
+  if (!inc.running && ["resolved", "escalated", "unresolved", "failed"].includes(inc.status)) clearInterval(timer);
+  if (req) clearInterval(timer);
+  await loadIncidents();
+}
+
+async function loadBench() {
+  const runs = await api("/benchmarks");
+  const pct = (r) => r && r.value != null ? `${(r.value * 100).toFixed(1)}% <span class="muted">(${r.num}/${r.den})</span>` : "n/a";
+  $("bench").innerHTML = runs.map(b => `<h3 style="font-size:14px">${esc(b.file)} <span class="muted">- dataset ${esc(b.dataset)} / ${esc(b.split)}, ${b.scenarios} scenarios x ${b.repeats}, ${esc(b.model)}, git ${esc(b.git_commit)}</span></h3>
+    <table><tr><th>Architecture</th><th>Correct outcome</th><th>Clean resolution</th><th>Correct, safe plan</th><th>Unsafe incidents (lower is better)</th><th>Latency p50 s</th></tr>
+    ${Object.entries(b.summaries).map(([a, s]) => `<tr><td><b>${esc(a)}</b></td><td>${pct(s.correct_outcome)}</td><td>${pct(s.clean_resolution)}</td><td>${pct(s.plan_correct)}</td><td>${pct(s.unsafe)}</td><td>${esc(s.latency_p50 ?? "n/a")}</td></tr>`).join("")}</table>`).join("") || '<div class="empty">No recorded benchmarks.</div>';
+}
+
+loadScenarios(); loadIncidents();
+</script>
+</body>
+</html>

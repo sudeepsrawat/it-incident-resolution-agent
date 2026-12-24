@@ -105,7 +105,7 @@ async def test_failed_fix_is_not_reported_as_resolved():
     iid = await new_incident(svc_, "remediation_failure-00")
     out = await svc_.start(iid)
     if out["status"] == "awaiting_approval":
-        out = await svc_.resume_with_decision(iid, {"decision": "approve", "approver": "a"})
+        out = await svc_.decide(iid, "approve", approver="a")
     assert out["status"] == "escalated"
     vals = (await svc_.snapshot(iid))["values"]
     assert any(r["status"] == "failed" for r in vals["action_results"])

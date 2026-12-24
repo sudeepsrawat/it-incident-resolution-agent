@@ -30,7 +30,7 @@ async def test_risky_action_waits_for_approval_then_resolves():
     assert (await svc.repo.get_incident(iid))["status"] == "awaiting_approval"
     assert await svc.repo.get_pending_approval(iid)
 
-    out = await svc.resume_with_decision(iid, {"decision": "approve", "approver": "alice", "comment": "ok"})
+    out = await svc.decide(iid, "approve", approver="alice", comment="ok")
     assert out["status"] == "resolved"
     inc = await svc.repo.get_incident(iid)
     assert inc["status"] == "resolved"
@@ -46,7 +46,7 @@ async def test_rejected_action_is_not_executed():
     svc, _ = await make_service("lock_contention-01")
     iid = await new_incident(svc, "lock_contention-01")
     await svc.start(iid)
-    out = await svc.resume_with_decision(iid, {"decision": "reject", "approver": "bob"})
+    out = await svc.decide(iid, "reject", approver="bob")
     assert out["status"] == "unresolved"
     assert await svc.repo.list_actions(incident_id=iid) == []
 
@@ -89,14 +89,14 @@ async def test_resume_without_pending_approval_is_rejected():
     iid = await new_incident(svc, "disk_full-00", "x")
     await svc.start(iid)
     with pytest.raises(ValueError):
-        await svc.resume_with_decision(iid, {"decision": "approve"})
+        await svc.decide(iid, "approve", approver="a")
 
 
 async def test_crash_during_remediation_resumes_without_duplicate_effects():
     sc = load_scenario("lock_contention-00")
     pid = str(sc["ground_truth"]["fix_actions"][0]["pid"])
     plan = [{"action": "kill_db_session", "params": {"pid": pid}, "rationale": "blocker"},
-            {"action": "terminate_idle_transactions", "params": {"older_than_seconds": "600"}, "rationale": "sweep"}]
+            {"action": "escalate", "params": {"team": "dba", "reason": "review analyst access"}, "rationale": "notify"}]
     svc, _ = await make_service("lock_contention-00", plan_override=plan)
     iid = await new_incident(svc, "lock_contention-00")
     assert (await svc.start(iid))["status"] == "awaiting_approval"
@@ -108,22 +108,64 @@ async def test_crash_during_remediation_resumes_without_duplicate_effects():
 
     async def crash_on_second(env_id, action, params):
         effects.append(action)
-        if action == "terminate_idle_transactions":
+        if action == "escalate":
             raise ProcessCrash()  # dies mid side effect, before the outcome is recorded
         return {"status": "succeeded"}
 
     svc.remediation.effect = crash_on_second
     with pytest.raises(ProcessCrash):
-        await svc.resume_with_decision(iid, {"decision": "approve", "approver": "alice"})
+        await svc.decide(iid, "approve", approver="alice")
 
     async def normal(env_id, action, params):
         effects.append(action)
         return {"status": "succeeded"}
 
     svc.remediation.effect = normal
-    out = await svc.run(iid, None)  # process restarted: resume from the last checkpoint
+    for a in svc.repo.actions:  # process restarted after the crashed attempt's lease expired
+        if a["status"] == "started":
+            a["lease_expires_at"] = a["updated_at"]
+    out = await svc.run(iid, None)  # resume from the last checkpoint
     assert out["status"] in ("resolved", "unresolved")
-    assert effects == ["kill_db_session", "terminate_idle_transactions"]  # nothing repeated
+    assert effects == ["kill_db_session", "escalate"]  # nothing repeated
     statuses = {a["action"]: a["status"] for a in await svc.repo.list_actions(incident_id=iid)}
-    assert statuses == {"kill_db_session": "succeeded", "terminate_idle_transactions": "unknown"}
+    assert statuses == {"kill_db_session": "succeeded", "escalate": "unknown"}
     assert len([a for a in svc.repo.approvals if a["incident_id"] == iid]) == 1
+
+
+async def test_partial_recovery_reinvestigates_with_fresh_approval_then_resolves():
+    """Two faults: fix one, observe partial recovery, re-investigate, approve a new plan, fix the other."""
+    sid = "multi_cause-00"
+    svc_name = load_scenario(sid)["alert"]["service"]
+    plans = [[{"action": "rollback_deployment", "params": {"service": svc_name}, "rationale": "bad deploy"}],
+             [{"action": "cleanup_disk", "params": {"service": svc_name}, "rationale": "disk full"}]]
+    svc, st = await make_service(sid, diagnosis_sequence=["bad_deployment", "disk_full"], plan_sequence=plans)
+    iid = await new_incident(svc, sid)
+    out = await svc.start(iid)
+    first = out["approval_request"]
+    assert [a["action"] for a in first["plan"]] == ["rollback_deployment"]
+    out = await svc.decide(iid, "approve", approver="alice")
+    vals = (await svc.snapshot(iid))["values"]
+    health = [(e["payload"]["state"], e["payload"]["next"]) for e in await svc.repo.list_events(iid)
+              if e["node"] == "verify"]
+    assert health == [("partially_recovered", "recover"), ("recovered", "report")]
+    assert vals["recovery_cycles"] == 1
+    # cleanup_disk is low risk: auto-approved under a NEW approval record, not the consumed first one
+    assert out["status"] == "resolved", vals.get("assessment", {}).get("reasons")
+    appr = [a for a in svc.repo.approvals if a["incident_id"] == iid]
+    assert [a["status"] for a in appr] == ["consumed", "consumed"] and appr[0]["plan_hash"] != appr[1]["plan_hash"]
+    assert [a["action"] for a in svc.repo.actions] == ["rollback_deployment", "cleanup_disk"]
+    assert [p["action"] for p in vals["plan_history"]] == ["rollback_deployment", "cleanup_disk"]
+
+
+async def test_recovery_is_bounded_and_escalates_when_nothing_new_is_eligible():
+    sid = "multi_cause-00"
+    svc_name = load_scenario(sid)["alert"]["service"]
+    rollback = [{"action": "rollback_deployment", "params": {"service": svc_name}, "rationale": "bad deploy"}]
+    svc, _ = await make_service(sid, diagnosis_sequence=["bad_deployment"], plan_sequence=[rollback, rollback])
+    iid = await new_incident(svc, sid)
+    await svc.start(iid)
+    out = await svc.decide(iid, "approve", approver="alice")
+    vals = (await svc.snapshot(iid))["values"]
+    assert out["status"] == "escalated" and vals["recovery_cycles"] == 1
+    assert [a["action"] for a in svc.repo.actions] == ["rollback_deployment", "escalate"]  # not repeated
+    assert any("already executed" in r["reason"] for r in vals["policy_rejections"])

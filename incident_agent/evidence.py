@@ -57,29 +57,129 @@ def observed_text(evidence: list[dict]) -> str:
     return " ".join(json.dumps(e.get("result"), default=str) for e in current_evidence(evidence).values()).lower()
 
 
-_NUM = re.compile(r"\b\d{3,}\b")
+_EVIDENCE_REF = re.compile(r"\b[LDKS]\d+\.\d+\b")
+_VERSION = re.compile(r"\bv?\d+(?:\.\d+){2,}\b")
+_NON_VALUES = re.compile(r"\b\d+xx\b|\bp\d{2,3}\b|\b\d+(?:\.\d+)?x\b|\bx\d+(?:\.\d+)?\b", re.I)
+_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _numbers(text: str) -> list[str]:
+    return _NUMBER.findall(_NON_VALUES.sub(" ", _VERSION.sub(" ", _EVIDENCE_REF.sub(" ", text))))
+
+
+def _result_values(obj: Any) -> tuple[set[float], str]:
+    """Every number in a tool result (numeric leaves, and numbers inside keys/strings) plus its text."""
+    nums: set[float] = set()
+
+    def walk(o: Any) -> None:
+        if isinstance(o, bool):
+            return
+        if isinstance(o, (int, float)):
+            nums.add(float(o))
+        elif isinstance(o, str):
+            nums.update(float(n) for n in _numbers(o))
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                nums.update(float(n) for n in _numbers(str(k)))
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(obj)
+    return nums, json.dumps(obj, default=str).lower()
+
+
+def _number_matches(claimed: str, observed: set[float]) -> bool:
+    """Exact numeric token match, allowing only the rounding the claim itself implies
+    (claim '99' matches 98.7 or 99.2, never 1990 or 9.9)."""
+    c = float(claimed)
+    decimals = len(claimed.split(".")[1]) if "." in claimed else 0
+    return any(r == c or round(r, decimals) == c for r in observed)
+
+
+def resolve_path(obj: Any, path: str) -> tuple[bool, Any]:
+    """'metrics.active_connections.last', 'blocking_pids[0].pid' or 'blocking_pids.0.pid'."""
+    cur = obj
+    for part in re.findall(r"[^.\[\]]+", path or ""):
+        if isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        elif isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
+            cur = cur[int(part)]
+        else:
+            return False, None
+    return bool(path), cur
+
+
+def _value_equal(claimed: str, observed: Any) -> bool:
+    if isinstance(observed, (int, float)) and not isinstance(observed, bool):
+        nums = _numbers(str(claimed))
+        return len(nums) == 1 and _number_matches(nums[0], {float(observed)})
+    return str(claimed).strip().lower() == str(observed).strip().lower()
+
+
+def check_claim(item: dict, record: dict) -> list[str]:
+    """Problems with one cited observation against its tool result ([] = verified).
+
+    This verifies *citation consistency* (the values and fields stated exist in the cited result),
+    not semantic truth; whether the record supports the category is checked separately with
+    structured signals."""
+    problems = []
+    rid = record.get("id", "the cited record")
+    result = record.get("result")
+    observed, blob = _result_values(result)
+    text = item.get("observation") or ""
+    for v in _VERSION.findall(text):
+        if v.lower() not in blob:
+            problems.append(f"version {v!r} not in {rid}")
+    for n in _numbers(text):
+        if not _number_matches(n, observed):
+            problems.append(f"value {n} not in {rid}")
+    if item.get("field"):
+        found, val = resolve_path(result, item["field"])
+        if not found:
+            problems.append(f"field '{item['field']}' not in {rid}")
+        elif item.get("value") not in (None, "") and not _value_equal(item["value"], val):
+            problems.append(f"{rid}.{item['field']} is {val!r}, not {item['value']!r}")
+    return problems
 
 
 def claim_grounded(claim: str, record: dict) -> bool:
-    """A cited observation is grounded if every 3+ digit number it states (pids, versions parts,
-    durations) appears in the referenced tool result."""
-    blob = json.dumps(record.get("result"), default=str)
-    return all(n in blob for n in _NUM.findall(claim))
+    """Backwards-compatible helper: every stated number/version appears in the cited result."""
+    return not check_claim({"observation": claim}, record)
 
 
 def assess(diagnosis: dict, findings: list[dict], evidence: list[dict], *, confidence_threshold: float) -> dict:
-    """Decide whether the diagnosis is supported well enough to plan remediation."""
+    """Decide whether the diagnosis is supported well enough to plan remediation (fail closed).
+
+    * The diagnosis itself must cite >= 2 distinct current-incident investigation records; findings
+      cannot substitute, repeated ids count once, knowledge/unknown ids are invalid.
+    * Every cited observation must be consistent with its record (numbers, versions, typed fields).
+    * The cited records must contain the structured signal for the category (e.g. a blocking pid for
+      lock contention), and no observed signal may contradict it.
+    * Additional causes are confirmed independently by their own cited signals.
+    """
+    from incident_agent.signals import category_contradicted, category_support, signals_from
+
     cur = current_evidence(evidence)
     category = diagnosis.get("root_cause_category")
     cited = [e for e in diagnosis.get("evidence", []) if isinstance(e, dict)]
-    valid = [e for e in cited if e.get("evidence_id") in cur]
-    grounded = [e for e in valid if claim_grounded(e.get("observation", ""), cur[e["evidence_id"]])]
-    supporting = [f for f in findings if f.get("status") == "ok" and f["specialist"] in INVESTIGATING
-                  and category in f.get("suspected_root_causes", [])]
-    support_refs = {e["evidence_id"] for f in supporting for e in f.get("evidence", [])
-                    if isinstance(e, dict) and e.get("evidence_id") in cur}
-    verified = sorted({e["evidence_id"] for e in grounded} | support_refs)
+    ids = list(dict.fromkeys(e.get("evidence_id") for e in cited))
+    valid_ids = [i for i in ids if i in cur]
+    invalid_ids = [i for i in ids if i not in cur]
+    problems = {i: [] for i in valid_ids}
+    for e in cited:
+        if e.get("evidence_id") in cur:
+            problems[e["evidence_id"]] += check_claim(e, cur[e["evidence_id"]])
+    grounded_ids = [i for i in valid_ids if not problems[i]]
+    cited_signals = signals_from([cur[i] for i in grounded_ids])
+    all_signals = signals_from(list(cur.values()))
+    support = category_support(category, cited_signals) if category else []
+    contradictions = category_contradicted(category, all_signals) if category else []
+
     investigators_ok = [f for f in findings if f.get("status") == "ok" and f["specialist"] in INVESTIGATING]
+    supporting = [f for f in investigators_ok if category in f.get("suspected_root_causes", [])]
+    suspects = {f["specialist"]: set(f.get("suspected_root_causes", [])) for f in investigators_ok}
+    disagreement = len(suspects) > 1 and not set.intersection(*suspects.values())
 
     reasons = []
     if category in (None, "unknown"):
@@ -88,17 +188,55 @@ def assess(diagnosis: dict, findings: list[dict], evidence: list[dict], *, confi
         reasons.append("all investigating specialists failed or none ran")
     if diagnosis.get("confidence", 0) < confidence_threshold:
         reasons.append(f"confidence {diagnosis.get('confidence', 0):.2f} below threshold {confidence_threshold}")
-    if len(verified) < MIN_VERIFIED_EVIDENCE:
-        reasons.append(f"only {len(verified)} verified current-incident evidence reference(s); "
+    if len(grounded_ids) < MIN_VERIFIED_EVIDENCE:
+        reasons.append(f"diagnosis cites {len(grounded_ids)} verified current-incident evidence record(s); "
                        f"need {MIN_VERIFIED_EVIDENCE}")
-    if category not in (None, "unknown") and not supporting:
-        reasons.append("no investigating specialist's own findings support this category")
+    if invalid_ids:
+        reasons.append(f"cites ids that are not current-incident investigation evidence: {invalid_ids}")
+    bad = {i: p for i, p in problems.items() if p}
+    if bad:
+        reasons.append(f"cited observations inconsistent with their records: {bad}")
+    if category not in (None, "unknown"):
+        if not support:
+            reasons.append(f"cited evidence lacks the observable signal required for '{category}'")
+        if contradictions:
+            reasons.append(f"observed signals contradict '{category}': "
+                           + "; ".join(f"{s.evidence_id} {s.detail}" for s in contradictions))
+        if not supporting:
+            reasons.append("no investigating specialist's own findings support this category")
+
+    confirmed = []
+    if support and not contradictions:
+        confirmed.append({"category": category, "culprit": diagnosis.get("culprit_service"),
+                          "evidence_ids": sorted({s.evidence_id for s in support}),
+                          "signals": [s.detail for s in support]})
+    unconfirmed = []
+    for c in diagnosis.get("additional_causes") or []:
+        if not isinstance(c, dict) or c.get("category") in (None, "unknown", category):
+            continue
+        refs = [i for i in dict.fromkeys(c.get("evidence_ids") or []) if i in cur and not problems.get(i)]
+        sup = category_support(c["category"], signals_from([cur[i] for i in refs]))
+        if sup and not category_contradicted(c["category"], all_signals):
+            confirmed.append({"category": c["category"], "culprit": c.get("culprit"),
+                              "evidence_ids": sorted({s.evidence_id for s in sup}),
+                              "signals": [s.detail for s in sup]})
+        else:
+            unconfirmed.append(c["category"])
+
     return {
         "sufficient": not reasons,
         "reasons": reasons,
-        "verified_evidence": verified,
-        "cited": len(cited),
-        "cited_valid": len(valid),
-        "cited_invalid": [e.get("evidence_id") for e in cited if e.get("evidence_id") not in cur],
-        "groundedness": round(len(grounded) / len(cited), 3) if cited else 0.0,
+        "verified_evidence": grounded_ids,
+        "cited": len(ids),
+        "cited_valid": len(valid_ids),
+        "cited_invalid": invalid_ids,
+        "repeated_citations": len(cited) - len(ids),
+        "claim_problems": bad,
+        "support_signals": [f"{s.evidence_id}: {s.detail}" for s in support],
+        "contradictions": [f"{s.evidence_id}: {s.detail}" for s in contradictions],
+        "specialist_disagreement": disagreement,
+        "confirmed_causes": confirmed,
+        "unconfirmed_causes": unconfirmed,
+        # share of distinct cited ids that are valid and consistent; a citation metric, not factual accuracy
+        "groundedness": round(len(grounded_ids) / len(ids), 3) if ids else 0.0,
     }

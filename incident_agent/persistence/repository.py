@@ -11,10 +11,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol
 
+from datetime import timedelta
+
 import numpy as np
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from psycopg_pool import AsyncConnectionPool
+
+EXECUTABLE = ("approved", "partial", "auto_approved")
 
 MIGRATIONS_DIR = Path(__file__).parent / "migrations"
 
@@ -52,7 +56,7 @@ class Repository(Protocol):
     async def list_events(self, incident_id: str) -> list[dict]: ...
     async def create_approval(self, incident_id: str, plan: list[dict], plan_hash: str, *, status: str = "pending",
                               approver: str | None = None, approved_indices: list[int] | None = None,
-                              comment: str | None = None) -> dict: ...
+                              comment: str | None = None, context: dict | None = None) -> dict: ...
     async def decide_approval(self, approval_id: int, *, status: str, approved_indices: list[int], approver: str,
                               comment: str | None) -> dict | None: ...
     async def get_approval(self, approval_id: int) -> dict | None: ...
@@ -60,7 +64,12 @@ class Repository(Protocol):
     async def get_pending_approval(self, incident_id: str) -> dict | None: ...
     async def consume_approval(self, approval_id: int) -> None: ...
     async def begin_execution(self, *, execution_id: str, incident_id: str, environment_id: str, approval_id: int,
-                              action_index: int, action: str, params: dict, risk: str) -> tuple[dict, bool]: ...
+                              action_index: int, action: str, params: dict, risk: str,
+                              lease_s: float = 120.0) -> tuple[dict | None, bool]:
+        """Reserve an execution. Returns (existing row, False) for a known execution_id,
+        (None, False) if the approval is no longer the current executable one, else (new row, True).
+        The approval check and the reservation happen atomically per incident."""
+        ...
     async def finish_execution(self, execution_id: str, status: str, result: dict) -> None: ...
     async def list_actions(self, *, environment_id: str | None = None, incident_id: str | None = None) -> list[dict]: ...
     async def search_past_incidents(self, query: str, k: int = 3, exclude_id: str | None = None) -> list[dict]: ...
@@ -164,21 +173,23 @@ class PostgresRepository:
     # ---- approvals (bound to an immutable plan hash) ----
     async def create_approval(self, incident_id: str, plan: list[dict], plan_hash: str, *, status: str = "pending",
                               approver: str | None = None, approved_indices: list[int] | None = None,
-                              comment: str | None = None) -> dict:
+                              comment: str | None = None, context: dict | None = None) -> dict:
         async with self.pool.connection() as conn:
             async with conn.transaction():
+                await conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s::text))", (str(incident_id),))
                 # A new plan makes every earlier, not-yet-consumed approval stale.
                 await conn.execute(
                     "UPDATE approvals SET status='superseded' WHERE incident_id=%s "
                     "AND status IN ('pending','approved','partial','auto_approved')", (incident_id,))
                 return await (await conn.execute(
                     """INSERT INTO approvals (incident_id, requested_actions, plan_hash, status, approver,
-                                              approved_indices, comment, decision, decided_at)
-                       VALUES (%s, %s, %s, %s, %s, %s, %s, %s, CASE WHEN %s = 'pending' THEN NULL ELSE now() END)
+                                              approved_indices, comment, decision, decided_at, context)
+                       VALUES (%s, %s, %s, %s, %s, %s, %s, %s, CASE WHEN %s = 'pending' THEN NULL ELSE now() END, %s)
                        RETURNING *""",
                     (incident_id, Jsonb(_jsonable(plan)), plan_hash, status, approver,
                      Jsonb(approved_indices) if approved_indices is not None else None, comment,
-                     None if status == "pending" else status, status))).fetchone()
+                     None if status == "pending" else status, status,
+                     Jsonb(_jsonable(context)) if context is not None else None))).fetchone()
 
     async def decide_approval(self, approval_id: int, *, status: str, approved_indices: list[int], approver: str,
                               comment: str | None) -> dict | None:
@@ -213,19 +224,35 @@ class PostgresRepository:
 
     # ---- remediation executions (idempotent by execution_id) ----
     async def begin_execution(self, *, execution_id: str, incident_id: str, environment_id: str, approval_id: int,
-                              action_index: int, action: str, params: dict, risk: str) -> tuple[dict, bool]:
+                              action_index: int, action: str, params: dict, risk: str,
+                              lease_s: float = 120.0) -> tuple[dict | None, bool]:
         async with self.pool.connection() as conn:
-            row = await (await conn.execute(
-                """INSERT INTO remediation_actions (execution_id, incident_id, environment_id, approval_id,
-                                                    action_index, action, params, risk, status, result)
-                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'started', '{}'::jsonb)
-                   ON CONFLICT (execution_id) WHERE execution_id IS NOT NULL DO NOTHING RETURNING *""",
-                (execution_id, incident_id, environment_id, approval_id, action_index, action,
-                 Jsonb(_jsonable(params)), risk))).fetchone()
-            if row:
-                return row, True
-            return await (await conn.execute(
-                "SELECT * FROM remediation_actions WHERE execution_id=%s", (execution_id,))).fetchone(), False
+            async with conn.transaction():
+                if incident_id is not None:  # same lock as create_approval: no supersede can interleave
+                    await conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s::text))", (str(incident_id),))
+                existing = await (await conn.execute(
+                    "SELECT * FROM remediation_actions WHERE execution_id=%s", (execution_id,))).fetchone()
+                if existing:
+                    return existing, False
+                if incident_id is not None and approval_id:
+                    cur = await (await conn.execute(
+                        "SELECT id, status FROM approvals WHERE incident_id=%s ORDER BY id DESC LIMIT 1",
+                        (incident_id,))).fetchone()
+                    if not cur or cur["id"] != approval_id or cur["status"] not in EXECUTABLE:
+                        return None, False
+                row = await (await conn.execute(
+                    """INSERT INTO remediation_actions (execution_id, incident_id, environment_id, approval_id,
+                                                        action_index, action, params, risk, status, result,
+                                                        lease_expires_at)
+                       VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'started', '{}'::jsonb,
+                               now() + make_interval(secs => %s))
+                       ON CONFLICT (execution_id) WHERE execution_id IS NOT NULL DO NOTHING RETURNING *""",
+                    (execution_id, incident_id, environment_id, approval_id or None, action_index, action,
+                     Jsonb(_jsonable(params)), risk, lease_s))).fetchone()
+                if row:
+                    return row, True
+                return await (await conn.execute(
+                    "SELECT * FROM remediation_actions WHERE execution_id=%s", (execution_id,))).fetchone(), False
 
     async def finish_execution(self, execution_id: str, status: str, result: dict) -> None:
         async with self.pool.connection() as conn:
@@ -347,14 +374,14 @@ class MemoryRepository:
 
     async def create_approval(self, incident_id: str, plan: list[dict], plan_hash: str, *, status: str = "pending",
                               approver: str | None = None, approved_indices: list[int] | None = None,
-                              comment: str | None = None) -> dict:
+                              comment: str | None = None, context: dict | None = None) -> dict:
         for a in self.approvals:
             if a["incident_id"] == incident_id and a["status"] in ("pending", "approved", "partial", "auto_approved"):
                 a["status"] = "superseded"
         row = {"id": len(self.approvals) + 1, "incident_id": incident_id, "requested_actions": _jsonable(plan),
                "plan_hash": plan_hash, "status": status, "decision": None if status == "pending" else status,
                "approver": approver, "approved_indices": approved_indices, "comment": comment,
-               "consumed_at": None}
+               "consumed_at": None, "context": _jsonable(context) if context is not None else None}
         self.approvals.append(row)
         return dict(row)
 
@@ -390,20 +417,26 @@ class MemoryRepository:
             a.update(status="consumed", consumed_at=_now())
 
     async def begin_execution(self, *, execution_id: str, incident_id: str, environment_id: str, approval_id: int,
-                              action_index: int, action: str, params: dict, risk: str) -> tuple[dict, bool]:
-        for a in self.actions:
+                              action_index: int, action: str, params: dict, risk: str,
+                              lease_s: float = 120.0) -> tuple[dict | None, bool]:
+        for a in self.actions:  # single event loop: this whole method is atomic
             if a.get("execution_id") == execution_id:
                 return dict(a), False
+        if incident_id is not None and approval_id:
+            rows = [a for a in self.approvals if a["incident_id"] == incident_id]
+            if not rows or rows[-1]["id"] != approval_id or rows[-1]["status"] not in EXECUTABLE:
+                return None, False
         row = {"execution_id": execution_id, "incident_id": incident_id, "environment_id": environment_id,
                "approval_id": approval_id, "action_index": action_index, "action": action,
-               "params": _jsonable(params), "risk": risk, "status": "started", "result": {}}
+               "params": _jsonable(params), "risk": risk, "status": "started", "result": {},
+               "updated_at": _now(), "lease_expires_at": _now() + timedelta(seconds=lease_s)}
         self.actions.append(row)
         return dict(row), True
 
     async def finish_execution(self, execution_id: str, status: str, result: dict) -> None:
         for a in self.actions:
             if a.get("execution_id") == execution_id:
-                a.update(status=status, result=_jsonable(result))
+                a.update(status=status, result=_jsonable(result), updated_at=_now())
 
     async def list_actions(self, *, environment_id: str | None = None, incident_id: str | None = None) -> list[dict]:
         if environment_id:

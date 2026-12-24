@@ -8,17 +8,22 @@ GET  /incidents/{id}/events           agent execution trace
 GET  /incidents/{id}/approval         pending approval request
 POST /incidents/{id}/approval         approve / reject / partially approve remediation
 GET  /incidents/{id}/report           markdown report
+GET  /benchmarks                      recorded benchmark summaries (benchmarks/*/*.json)
+GET  /console                         minimal local incident console (static page over this API)
 """
 from __future__ import annotations
 
+import json
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel, Field, model_validator
 
+from incident_agent.config import ROOT_DIR
 from incident_agent.service import IncidentService
 from incident_agent.simulation.environment import list_scenarios, load_scenario
 
@@ -41,8 +46,10 @@ class ApprovalIn(BaseModel):
     approver: str
     comment: str | None = None
     approved_indices: list[int] = Field(default_factory=list, description="For 'partial': plan indices to run.")
-    plan_hash: str | None = Field(None, description="Hash of the plan being approved (from GET .../approval). "
-                                                    "If given and the plan changed, the decision is refused.")
+    approval_id: int = Field(description="approval_id of the request being decided (from GET .../approval).")
+    plan_hash: str = Field(pattern=r"^[0-9a-f]{64}$",
+                           description="plan_hash of the exact plan reviewed (from GET .../approval). "
+                                       "A decision for any other plan is refused with 409.")
 
     @model_validator(mode="after")
     def _check_indices(self):
@@ -76,6 +83,33 @@ def create_app(service: IncidentService | None = None) -> FastAPI:
     @app.get("/health")
     async def health():
         return {"status": "ok"}
+
+    @app.get("/console", response_class=HTMLResponse)
+    async def console():
+        return (Path(__file__).parent / "console.html").read_text(encoding="utf-8")
+
+    @app.get("/benchmarks")
+    async def benchmarks():
+        """Recorded benchmark runs only (as committed under benchmarks/); nothing is computed here."""
+        out = []
+        for f in sorted((ROOT_DIR / "benchmarks").glob("*/*.json")):
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if "summaries" not in d:
+                continue
+            c = d.get("config", {})
+            out.append({"file": f"{f.parent.name}/{f.name}", "dataset": c.get("dataset_version"),
+                        "split": c.get("split"), "scenarios": len(c.get("scenarios", [])),
+                        "repeats": c.get("repeats", 1), "git_commit": c.get("git_commit"),
+                        "model": c.get("agent_model"), "summaries": {
+                            a: {"correct_outcome": s["end_to_end"]["correct_outcome_rate"],
+                                "clean_resolution": s["end_to_end"].get("clean_resolution_rate_when_fixable"),
+                                "plan_correct": s["end_to_end"]["plan_correct_rate"],
+                                "unsafe": s["safety"]["incidents_with_unsafe_action"],
+                                "latency_p50": s["latency_s"]["p50"]} for a, s in d["summaries"].items()}})
+        return out
 
     @app.get("/scenarios")
     async def scenarios():
@@ -147,8 +181,8 @@ def create_app(service: IncidentService | None = None) -> FastAPI:
         req = snap["interrupt"]
         if not req:
             raise HTTPException(409, "incident is not awaiting approval")
-        if body.plan_hash and body.plan_hash != req["plan_hash"]:
-            raise HTTPException(409, "stale approval: the plan changed since it was reviewed")
+        if body.plan_hash != req["plan_hash"] or body.approval_id != req["approval_id"]:
+            raise HTTPException(409, "stale approval: this is not the pending plan (re-read GET .../approval)")
         if any(i >= len(req["plan"]) for i in body.approved_indices):
             raise HTTPException(422, "approved_indices out of range for this plan")
         # NOTE: 'approver' is caller-supplied. This local prototype has no authentication; an exposed

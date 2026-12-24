@@ -9,12 +9,18 @@ Every execution must reference a persisted approval, and the policy re-checks it
 * the requested ``action`` and ``params`` are exactly the approved plan item at ``action_index``,
   and that index was approved,
 * ``auto_approved`` (policy) approvals only cover actions below the approval risk threshold,
-* the action exists in the catalog (unknown actions fail closed).
+* the action exists in the catalog (unknown actions fail closed),
+* the action is *eligible*: it addresses a confirmed cause and its operational prerequisite is
+  present in the evidence stored with the approval (``incident_agent.policy``).
+
+The approval check and the reservation of the execution are atomic per incident, so a
+concurrent re-plan cannot supersede an approval between the check and the side effect.
 
 Executions are idempotent: each (incident, plan, index) has a stable ``execution_id`` with a
 unique constraint. A retry after a crash re-uses the recorded outcome instead of repeating the
-side effect; an attempt whose outcome was never recorded is reported as ``unknown`` and is not
-blindly re-run (it needs reconciliation by a human).
+side effect. An attempt still ``started`` within its lease is *in progress* (another executor is
+running it); one whose lease expired without an outcome is ``unknown`` and is never blindly re-run
+(it needs reconciliation by a human).
 
 Remediation is never exposed over MCP (the MCP server is investigation-only).
 """
@@ -23,10 +29,13 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+from datetime import datetime, timezone
 from typing import Any
 
 from incident_agent.config import Settings
 from incident_agent.persistence.repository import Repository
+from incident_agent.policy import eligibility
+from incident_agent.signals import signals_from
 from incident_agent.simulation.environment import load_scenario
 from incident_agent.simulation.taxonomy import ACTION_CATALOG, action_risk, requires_approval
 
@@ -108,11 +117,19 @@ class RemediationExecutor:
             await self._reject(incident_id, "action index was not approved", detail)
         if appr["status"] == "auto_approved" and requires_approval(action, self.settings.approval_risk_threshold):
             await self._reject(incident_id, "policy auto-approval cannot cover a risky action", detail)
+        if self.settings.remediation_policy_enabled and action != "escalate":
+            ctx = appr.get("context") or {}
+            v = eligibility(action, params, {c["category"] for c in ctx.get("confirmed_causes") or []},
+                            signals_from(ctx.get("evidence") or []))
+            if not v.ok:
+                await self._reject(incident_id, f"action not eligible under the remediation policy: {v.reason}", detail)
 
         row, created = await self.repo.begin_execution(
             execution_id=eid, incident_id=incident_id, environment_id=incident["environment_id"],
             approval_id=appr["id"], action_index=action_index, action=action, params=params,
-            risk=action_risk(action))
+            risk=action_risk(action), lease_s=self.settings.execution_lease_s)
+        if row is None:  # superseded/consumed between the checks above and the reservation
+            await self._reject(incident_id, "approval is no longer current (changed during execution)", detail)
         if not created:  # lost a race with a concurrent executor
             return await self._replay(row)
         try:
@@ -127,8 +144,15 @@ class RemediationExecutor:
 
     async def _replay(self, row: dict) -> dict:
         eid = row["execution_id"]
+        lease = row.get("lease_expires_at")
+        if isinstance(lease, str):
+            lease = datetime.fromisoformat(lease)
+        if row["status"] == "started" and lease is not None and lease > datetime.now(timezone.utc):
+            # Another executor is running it right now: report progress, do not mark it unknown.
+            return {"status": "in_progress", "execution_id": eid, "idempotent_replay": True,
+                    "note": "another executor is running this action"}
         if row["status"] == "started":
-            # Outcome never recorded (crash between side effect and bookkeeping). Do not repeat it.
+            # Lease expired without an outcome (crash between effect and bookkeeping). Do not repeat it.
             await self.repo.finish_execution(eid, "unknown", {"status": "unknown",
                                                               "error": "outcome unknown; needs reconciliation"})
             return {"status": "unknown", "execution_id": eid, "idempotent_replay": True,

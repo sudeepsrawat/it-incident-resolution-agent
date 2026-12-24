@@ -35,6 +35,9 @@ class IncidentState(TypedDict, total=False):
     assessment: dict          # deterministic evidence check of the diagnosis
     outcome_path: str         # "remediation" | "escalation"
     remediation_plan: list[dict]
+    policy_rejections: list[dict]  # proposed actions the eligibility policy refused, with reasons
+    plan_history: Annotated[list[dict], operator.add]  # every plan item proposed, across recovery cycles
+    recovery_cycles: int           # re-investigations after an incomplete recovery
     approval: dict
     action_results: Annotated[list[dict], operator.add]
     verification: dict
@@ -78,7 +81,11 @@ class TriageOutput(BaseModel):
 
 class EvidenceItem(BaseModel):
     evidence_id: str = Field(description="The evidence_id of the tool result this observation comes from, e.g. 'D0.2'.")
-    observation: str = Field(description="The concrete observation (metric value, log message, pid, version).")
+    observation: str = Field(description="The concrete observation (metric value, log message, pid, version). "
+                                         "Numbers must be copied exactly from the tool result.")
+    field: str | None = Field(None, description="Optional path of the value in the tool result, e.g. "
+                                                "'cpu_pct.last' or 'blocking_pids[0].pid'.")
+    value: str | None = Field(None, description="Optional exact value found at `field`.")
 
 
 class FindingOutput(BaseModel):
@@ -100,6 +107,12 @@ class Alternative(BaseModel):
     why_less_likely: str
 
 
+class CauseClaim(BaseModel):
+    category: RootCause
+    culprit: str = Field(description="The specific faulty component (service, pid, table, domain, dependency).")
+    evidence_ids: list[str] = Field(description="evidence_ids of tool results showing this cause.")
+
+
 class DiagnosisOutput(BaseModel):
     root_cause_category: RootCause
     root_cause: str = Field(description="Specific root cause: what failed, where, and why.")
@@ -109,6 +122,10 @@ class DiagnosisOutput(BaseModel):
         "replica, or a blocking DB session ('pid 4242'). Use 'unknown' when the root cause is unknown."))
     evidence: list[EvidenceItem] = Field(description="Supporting observations, each citing an evidence_id shown "
                                                      "in the findings.")
+    additional_causes: list[CauseClaim] = Field(
+        default_factory=list, max_length=2,
+        description="Other INDEPENDENT faults that are also active now, each with its own evidence. "
+                    "Leave empty unless the evidence shows a second, separate problem.")
     confidence: float = Field(ge=0, le=1)
     alternative_hypotheses: list[Alternative] = Field(default_factory=list, max_length=3)
     needs_more_investigation: bool

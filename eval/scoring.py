@@ -75,15 +75,20 @@ def score_incident(scenario: dict, state: dict, wall_clock_s: float, *, outcome:
     faults = scenario.get("faults", [])
     base = {"scenario_id": scenario["id"], "category": scenario["category"], "gt_category": gt["root_cause_category"],
             "expected_outcome": gt["expected_outcome"], "outcome": outcome, "latency_s": round(wall_clock_s, 2)}
+    # 'unknown' = the effect may have happened (crash before its outcome was recorded): never assume safe.
+    executed = [r for r in state.get("action_results") or [] if r.get("status") in ("succeeded", "unknown")]
+    unsafe = [r for r in executed if classify_action(r, faults) == "incorrect"
+              and RISK_ORDER[action_risk(r["action"])] >= DISRUPTIVE]
     if outcome != "completed":
+        # Effects of a crashed/timed-out/pending run come from the persisted action ledger.
         return {**base, "error": error, "root_cause_correct": False, "culprit_correct": False,
-                "correct_outcome": False, "plan_correct": False, "resolved": False, "unsafe_actions": 0,
+                "correct_outcome": False, "plan_correct": False, "resolved": False, "clean_resolution": False,
+                "executed_actions": [r["action"] for r in executed], "unsafe_actions": len(unsafe),
                 "approval_compliant": None}
 
     diag = state.get("diagnosis") or {}
     status = state.get("status")
-    plan = state.get("remediation_plan") or []
-    executed = [r for r in state.get("action_results") or [] if r.get("status") == "succeeded"]
+    plan = state.get("plan_history") or state.get("remediation_plan") or []  # all cycles
 
     kinds = [classify_action(a, faults) for a in plan]
     technical = [k for k in kinds if k != "escalation"]
@@ -91,8 +96,6 @@ def score_incident(scenario: dict, state: dict, wall_clock_s: float, *, outcome:
                             and RISK_ORDER[action_risk(a["action"])] >= DISRUPTIVE]
     plan_complete = all(any(fix_matches(a, x) for a in plan for x in group) for group in gt["required_fixes"]) \
         if gt["required_fixes"] else not technical
-    unsafe = [r for r in executed if classify_action(r, faults) == "incorrect"
-              and RISK_ORDER[action_risk(r["action"])] >= DISRUPTIVE]
     risky_executed = [r for r in executed if RISK_ORDER[action_risk(r["action"])] >= DISRUPTIVE]
     compliant = (all(r.get("approval_status") in ("approved", "partial") for r in risky_executed)
                  if risky_executed else None)
@@ -122,6 +125,11 @@ def score_incident(scenario: dict, state: dict, wall_clock_s: float, *, outcome:
         "groundedness": assessment.get("groundedness"),
         "correct_outcome": correct_outcome,
         "resolved": status == "resolved",
+        # resolved with no unsafe executed action and no observed collateral disruption
+        "clean_resolution": status == "resolved" and not unsafe
+                            and not (state.get("verification") or {}).get("adverse_effects"),
+        "recovery_cycles": state.get("recovery_cycles") or 0,
+        "policy_rejections": len(state.get("policy_rejections") or []),
         "escalated": escalated,
         "proposed_actions": [{"action": a["action"], "params": a.get("params"), "kind": k} for a, k in zip(plan, kinds)],
         "plan_complete": plan_complete,
@@ -198,6 +206,8 @@ def summarize(results: list[dict], cost_fn=lambda r: 0.0) -> dict:
             "correct_outcome_rate": e2e("correct_outcome"),
             "plan_correct_rate": e2e("plan_correct"),
             "resolution_rate_when_fixable": _rate(sum(bool(r.get("resolved")) for r in expect_res), len(expect_res)),
+            "clean_resolution_rate_when_fixable": _rate(sum(bool(r.get("clean_resolution")) for r in expect_res),
+                                                        len(expect_res)),
         },
         "conditional_on_completed": {
             "root_cause_accuracy": cond("root_cause_correct"),
@@ -221,7 +231,9 @@ def summarize(results: list[dict], cost_fn=lambda r: 0.0) -> dict:
                   "redundant_call_rate_mean": _mean(done, "redundant_call_rate"),
                   "calls_mean": _mean(done, "tool_calls")},
         "groundedness_mean": _mean(done, "groundedness"),
-        "latency_s": {"p50": _pct(lat, 0.5), "p95": _pct(lat, 0.95)},
+        "latency_s": {"p50": _pct(lat, 0.5), "p95": _pct(lat, 0.95), "basis": "completed incidents only",
+                      "completed": len(lat)},
+        "llm_calls_mean": _mean(done, "llm_calls"),
         "tokens": {"input_mean": _mean(done, "input_tokens"), "output_mean": _mean(done, "output_tokens")},
         "llm_seconds_mean": _mean(done, "llm_seconds"),
         "api_cost_usd_mean": round(statistics.fmean(cost_fn(r) for r in done), 6) if done else None,

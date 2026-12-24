@@ -22,8 +22,15 @@ async def env():
     return repo, RemediationExecutor(repo, Settings(_env_file=None)), inc["id"]
 
 
-async def approve(repo, iid, plan=PLAN, status="approved", idx=None):
-    a = await repo.create_approval(iid, plan, plan_hash(plan))
+# Evidence stored with the approval: the execution boundary re-checks eligibility against it.
+CONTEXT = {"confirmed_causes": [{"category": "lock_contention", "culprit": PID, "evidence_ids": ["D0.1"]}],
+           "evidence": [{"id": "D0.1", "specialist": "database", "ok": True, "tool": "get_lock_waits",
+                         "result": {"lock_waits": [{"blocked_pid": 1, "blocking_pid": int(PID)}],
+                                    "blocking_pids": [{"pid": int(PID), "blocked_sessions": 6}]}}]}
+
+
+async def approve(repo, iid, plan=PLAN, status="approved", idx=None, context=CONTEXT):
+    a = await repo.create_approval(iid, plan, plan_hash(plan), context=context)
     return await repo.decide_approval(a["id"], status=status, approved_indices=idx if idx is not None else
                                       list(range(len(plan))), approver="alice", comment=None)
 
@@ -160,7 +167,12 @@ async def test_crash_between_effect_and_record_is_not_repeated(env):
     with pytest.raises(ProcessCrash):
         await crashy.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
                              params={"pid": PID})
-    # After restart: the attempt is found in 'started' state and is NOT re-executed.
+    # Within the lease the attempt may still be running elsewhere: in progress, NOT re-executed.
+    r = await ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
+                         params={"pid": PID})
+    assert r["status"] == "in_progress"
+    # After the lease expires with no outcome: unknown, needs reconciliation, still NOT re-executed.
+    repo.actions[0]["lease_expires_at"] = repo.actions[0]["updated_at"]
     r = await ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
                          params={"pid": PID})
     assert r["status"] == "unknown" and "reconciliation" in r["error"]
@@ -190,3 +202,83 @@ async def test_incidents_on_same_scenario_are_isolated(env):
 ])
 def test_decision_normalization_fails_closed(resp, expected):
     assert normalize_decision(resp, 3) == expected
+
+
+# ---- V2.1: eligibility is enforced at the execution boundary, not only in the planner
+async def test_boundary_rejects_action_without_evidence_context(env):
+    repo, ex, iid = env
+    a = await approve(repo, iid, context=None)
+    with pytest.raises(AuthorizationError, match="not eligible"):
+        await ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
+                         params={"pid": PID})
+    assert repo.actions == []
+
+
+async def test_boundary_rejects_action_whose_prerequisite_is_not_observed(env):
+    repo, ex, iid = env
+    plan = [{"action": "scale_service", "params": {"service": "inventory-svc", "replicas": "6"}, "rationale": "more"}]
+    a = await approve(repo, iid, plan=plan)  # lock contention confirmed, but no CPU saturation observed
+    with pytest.raises(AuthorizationError, match="not eligible"):
+        await ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="scale_service",
+                         params={"service": "inventory-svc", "replicas": "6"})
+    assert repo.actions == []
+
+
+async def test_in_flight_execution_is_in_progress_not_unknown(env):
+    repo, ex, iid = env
+    a = await approve(repo, iid)
+    import asyncio
+    gate = asyncio.Event()
+
+    async def slow(env_id, action, params):
+        await gate.wait()
+        return {"status": "succeeded"}
+
+    ex.effect = slow
+    first = asyncio.create_task(ex.execute(incident_id=iid, approval_id=a["id"], action_index=0,
+                                           action="kill_db_session", params={"pid": PID}))
+    await asyncio.sleep(0)
+    second = await ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
+                              params={"pid": PID})
+    assert second["status"] == "in_progress"           # the live attempt is not declared abandoned
+    gate.set()
+    assert (await first)["status"] == "succeeded"
+    assert [r["status"] for r in repo.actions] == ["succeeded"]
+
+
+async def test_abandoned_execution_after_lease_is_unknown_and_not_rerun(env):
+    repo, _, iid = env
+    ex = RemediationExecutor(repo, Settings(_env_file=None, execution_lease_s=0))
+    a = await approve(repo, iid)
+    effects = []
+
+    class Crash(BaseException):
+        pass
+
+    async def crash(env_id, action, params):
+        effects.append(action)
+        raise Crash()
+
+    ex.effect = crash
+    with pytest.raises(Crash):
+        await ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
+                         params={"pid": PID})
+    r = await ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
+                         params={"pid": PID})
+    assert r["status"] == "unknown" and effects == ["kill_db_session"]
+
+
+async def test_supersede_between_check_and_reservation_is_refused(env):
+    repo, ex, iid = env
+    a = await approve(repo, iid)
+    real_begin = repo.begin_execution
+
+    async def replan_then_begin(**kw):  # a re-plan lands after the executor's checks
+        await repo.create_approval(iid, PLAN + PLAN, plan_hash(PLAN + PLAN), context=CONTEXT)
+        return await real_begin(**kw)
+
+    repo.begin_execution = replan_then_begin
+    with pytest.raises(AuthorizationError, match="no longer current"):
+        await ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
+                         params={"pid": PID})
+    assert repo.actions == []

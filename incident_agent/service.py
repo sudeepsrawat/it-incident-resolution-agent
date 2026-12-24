@@ -28,6 +28,10 @@ log = logging.getLogger(__name__)
 ACTIVE_STATUSES = ("open", "investigating", "remediating")
 
 
+class StaleDecisionError(ValueError):
+    """An approval decision that is not bound to the currently pending approval request."""
+
+
 def selector_loop_factory():
     """psycopg's async driver needs a selector event loop on Windows."""
     return asyncio.SelectorEventLoop() if sys.platform == "win32" else asyncio.new_event_loop()
@@ -147,10 +151,27 @@ class IncidentService:
                                             "alert": incident["alert"]})
 
     async def resume_with_decision(self, incident_id: str, decision: dict) -> dict:
+        """Resume a pending approval. The decision must name the exact approval and plan hash the
+        approver reviewed; anything else is refused (StaleDecisionError) before the graph runs."""
         snap = await self.snapshot(incident_id)
-        if not snap["interrupt"]:
-            raise ValueError("incident is not awaiting approval")
+        req = snap["interrupt"]
+        if not req:
+            raise StaleDecisionError("incident is not awaiting approval")
+        if decision.get("plan_hash") != req["plan_hash"] or decision.get("approval_id") != req["approval_id"]:
+            raise StaleDecisionError("decision does not match the pending approval (approval_id/plan_hash); "
+                                     "re-read the approval request")
         return await self.run(incident_id, Command(resume=decision))
+
+    async def decide(self, incident_id: str, decision: str, *, approver: str, comment: str | None = None,
+                     approved_indices: list[int] | None = None) -> dict:
+        """Convenience for trusted local callers (CLI, evaluator): bind a decision to the pending request."""
+        req = (await self.snapshot(incident_id))["interrupt"]
+        if not req:
+            raise StaleDecisionError("incident is not awaiting approval")
+        return await self.resume_with_decision(incident_id, {
+            "decision": decision, "approver": approver, "comment": comment,
+            "approved_indices": approved_indices or [], "approval_id": req["approval_id"],
+            "plan_hash": req["plan_hash"]})
 
     # ------------------------------------------------------------------ background execution (API)
     def spawn(self, incident_id: str, coro) -> None:

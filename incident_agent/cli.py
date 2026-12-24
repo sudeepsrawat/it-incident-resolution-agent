@@ -22,13 +22,17 @@ def ask_decision(req: dict) -> dict:
     for i, a in enumerate(req["plan"]):
         flag = "NEEDS APPROVAL" if a["requires_approval"] else "auto"
         print(f"  [{i}] {a['action']}({json.dumps(a['params'])}) risk={a['risk']} {flag}\n      {a['rationale']}")
+        if (a.get("justification") or {}).get("observed"):
+            print(f"      evidence: {a['justification']['observed']} {a['justification'].get('evidence_ids')}")
+    print(f"plan_hash {req['plan_hash'][:12]}... (approval {req['approval_id']})")
     ans = input("Approve? [a]ll / [r]eject / comma-separated indices: ").strip().lower()
     approver = input("Your name: ").strip() or "operator"
+    bind = {"approval_id": req["approval_id"], "plan_hash": req["plan_hash"]}  # exactly the plan shown above
     if ans in ("a", "all", "y", "yes"):
-        return {"decision": "approve", "approver": approver}
+        return {"decision": "approve", "approver": approver, **bind}
     if ans in ("r", "reject", "n", "no", ""):
-        return {"decision": "reject", "approver": approver, "comment": input("Reason: ")}
-    return {"decision": "partial", "approver": approver,
+        return {"decision": "reject", "approver": approver, "comment": input("Reason: "), **bind}
+    return {"decision": "partial", "approver": approver, **bind,
             "approved_indices": [int(x) for x in ans.split(",") if x.strip().isdigit()]}
 
 
@@ -41,9 +45,10 @@ async def main(args) -> None:
         print(f"incident {iid}: {sc['alert']['title']}\ninvestigating... (local models can take a few minutes)")
         out = await svc.start(iid)
         while out["status"] == "awaiting_approval":
-            decision = ({"decision": "approve", "approver": "cli-auto"} if args.auto_approve
-                        else ask_decision(out["approval_request"]))
-            out = await svc.resume_with_decision(iid, decision)
+            if args.auto_approve:
+                out = await svc.decide(iid, "approve", approver="cli-auto")
+            else:
+                out = await svc.resume_with_decision(iid, ask_decision(out["approval_request"]))
         print("\n" + out.get("report_md", ""))
         print(f"\n(ground truth: {sc['ground_truth']['root_cause_category']} - {sc['ground_truth']['root_cause']})")
     finally:

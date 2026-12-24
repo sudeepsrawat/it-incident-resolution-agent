@@ -41,7 +41,7 @@ def build_models(s: Settings) -> Models:
 
     def mk(model: str, reasoning: bool = False) -> ChatOllama:
         return ChatOllama(model=model, base_url=s.ollama_base_url, temperature=s.llm_temperature,
-                          num_ctx=s.llm_num_ctx, reasoning=reasoning, keep_alive="30m",
+                          num_ctx=s.llm_num_ctx, reasoning=reasoning, keep_alive="30m", seed=s.llm_seed,
                           client_kwargs={"timeout": s.llm_timeout_s})
 
     return Models(agent=mk(s.agent_model), fast=mk(s.fast_model),

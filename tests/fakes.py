@@ -67,13 +67,14 @@ def _cited_ids(messages) -> list[str]:
 
 def oracle_models(scenario_id: str, *, first_confidence: float = 0.9, failing_tool: str | None = None,
                   call_unknown_tool: bool = False, plan_override: list[dict] | None = None,
-                  diagnosis_category: str | None = None, tool_batch: list[dict] | None = None):
+                  diagnosis_category: str | None = None, tool_batch: list[dict] | None = None,
+                  diagnosis_sequence: list[str] | None = None, plan_sequence: list[list[dict]] | None = None):
     """Fake models that 'know' the ground truth of a scenario: they test the plumbing, not intelligence."""
     from incident_agent.llm import Models
 
     sc = load_scenario(scenario_id)
     gt = sc["ground_truth"]
-    state = {"synth_calls": 0}
+    state = {"synth_calls": 0, "plan_calls": 0}
 
     def tool_policy(messages: list[BaseMessage], bound: list[str]) -> AIMessage:
         n_tool_msgs = sum(isinstance(m, ToolMessage) for m in messages)
@@ -109,18 +110,24 @@ def oracle_models(scenario_id: str, *, first_confidence: float = 0.9, failing_to
             ids = _tool_evidence_ids(messages)
             return FindingOutput(summary="observed symptoms",
                                  evidence=[{"evidence_id": i, "observation": "observed in tool output"} for i in ids],
-                                 suspected_root_causes=[gt["root_cause_category"]] if ids else [],
+                                 suspected_root_causes=gt["accepted_categories"][:3] if ids else [],
                                  confidence=0.8 if ids else 0.2)
         if schema is DiagnosisOutput:
             state["synth_calls"] += 1
             conf = first_confidence if state["synth_calls"] == 1 else 0.9
+            cat = diagnosis_category or gt["root_cause_category"]
+            if diagnosis_sequence:
+                cat = diagnosis_sequence[min(state["synth_calls"], len(diagnosis_sequence)) - 1]
             return DiagnosisOutput(
-                root_cause_category=diagnosis_category or gt["root_cause_category"], root_cause=gt["root_cause"],
+                root_cause_category=cat, root_cause=gt["root_cause"],
                 culprit_service=gt["culprit_service"],
                 evidence=[{"evidence_id": i, "observation": "cited"} for i in _cited_ids(messages)], confidence=conf,
                 needs_more_investigation=conf < 0.6,
                 follow_ups=[{"specialist": "database", "question": "check locks"}] if conf < 0.6 else [])
         if schema is RemediationOutput:
+            state["plan_calls"] += 1
+            if plan_sequence:
+                return RemediationOutput(actions=plan_sequence[min(state["plan_calls"], len(plan_sequence)) - 1])
             if plan_override is not None:
                 return RemediationOutput(actions=plan_override)
             fix = gt["fix_actions"][0]

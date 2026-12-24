@@ -15,7 +15,9 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, Tool
 from langgraph.runtime import Runtime
 from langgraph.types import Command, Send, interrupt
 
-from incident_agent.evidence import assess, bound_json, evidence_id, observed_text, tool_message
+from incident_agent.evidence import assess, bound_json, current_evidence, evidence_id, observed_text, tool_message
+from incident_agent.policy import apply_policy
+from incident_agent.signals import signals_from
 from incident_agent.graph import prompts as P
 from incident_agent.graph.state import (
     SPECIALISTS, AgentDeps, DiagnosisOutput, FindingOutput, IncidentState, RemediationOutput, SpecialistInput,
@@ -200,7 +202,9 @@ async def synthesize(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
         for f in state.get("findings", []))
     msgs = [SystemMessage(P.SYNTHESIS_SYSTEM.format(categories=P.categories_block())),
             HumanMessage(P.SYNTHESIS_USER.format(alert=P.alert_block(state["alert"]), round=rnd,
-                                                 findings=findings_txt or "(no findings)"))]
+                                                 findings=findings_txt or "(no findings)",
+                                                 evidence_index=evidence_index(state.get("evidence", [])),
+                                                 remediation_so_far=remediation_so_far(state)))]
     try:
         out, usage = await structured_call(deps.models.synthesis, DiagnosisOutput, msgs, node="synthesize")
         diag, errors = as_dict(out), []
@@ -216,6 +220,24 @@ async def synthesize(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
                 {"round": rnd, "diagnosis": diag, "assessment": assessment, "next": goto})
     return Command(update={"diagnosis": diag, "assessment": assessment, "llm_usage": usage, "errors": errors},
                    goto=goto)
+
+
+def evidence_index(evidence: list[dict]) -> str:
+    """Citable tool results (current incident, investigating specialists), one line each."""
+    rows = [f"- {e['id']}: {e['tool']}({json.dumps(e.get('args') or {}, default=str)}) [{e['specialist']}]"
+            for e in current_evidence(evidence).values()]
+    return "\n".join(rows) or "(none)"
+
+
+def remediation_so_far(state: IncidentState) -> str:
+    done = [r for r in state.get("action_results", []) if r.get("status") in ("succeeded", "failed", "unknown")]
+    if not done:
+        return ""
+    v = state.get("verification") or {}
+    acts = "; ".join(f"{r['action']}({json.dumps(r.get('params') or {})}) -> {r['status']}" for r in done)
+    return (f"\nRemediation already executed: {acts}.\nHealth check afterwards: state={v.get('state')}, "
+            f"error_rate_pct={v.get('error_rate_pct')}, note={v.get('note')}.\nSymptoms persist: identify any "
+            f"remaining, independent cause with new evidence. Do not repeat actions that already succeeded.")
 
 
 def _fmt_evidence(e) -> str:
@@ -270,7 +292,7 @@ async def escalate(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
              "rationale": "Evidence gate failed after the investigation budget was spent; no disruptive action.",
              "risk": action_risk("escalate"), "requires_approval": False}]
     await _emit(deps, state["incident_id"], "escalate", "escalated", {"reasons": a.get("reasons", [])})
-    return {"remediation_plan": plan, "outcome_path": "escalation"}
+    return {"remediation_plan": plan, "plan_history": plan, "outcome_path": "escalation"}
 
 
 # ============================================================================ remediation
@@ -290,16 +312,26 @@ async def _runbook_remediation(deps: AgentDeps, environment_id: str, incident_id
 
 
 async def propose_plan(deps: AgentDeps, *, incident_id: str, environment_id: str, alert: dict, diagnosis: dict,
-                       findings: list[dict], evidence: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
-    """LLM proposes actions; deterministic validation (catalog, ranges, grounding in observed
-    tool output, implicated services) with one repair round; risk always from the catalog.
-    Shared by the graph and the benchmark baselines. Returns (plan, usage, errors)."""
+                       findings: list[dict], evidence: list[dict], assessment: dict | None = None,
+                       already_applied: list[dict] | None = None
+                       ) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
+    """LLM proposes actions; deterministic validation (catalog, ranges, grounding in observed tool
+    output, implicated services) and the evidence-driven eligibility policy, with one repair round;
+    risk always from the catalog. Shared by the graph and the benchmark baselines.
+    Returns (plan, usage, errors, policy_rejections)."""
     d = diagnosis
+    use_policy = deps.settings.remediation_policy_enabled
+    confirmed = (assessment or {}).get("confirmed_causes") or []
+    signals = signals_from(list(current_evidence(evidence).values()))
+    if use_policy and confirmed:  # every confirmed cause's service may be targeted, not only the primary
+        d = {**d, "confirmed_causes": [{"category": c["category"], "culprit": c.get("culprit"),
+                                        "observed": c.get("signals")} for c in confirmed]}
     knowledge = "\n".join(f["summary"] for f in findings if f["specialist"] == "knowledge") or "(none)"
     ev_txt = "\n".join(f"- [{f['specialist']}]{_fmt_evidence(e)[3:]}" for f in findings
                        if f["specialist"] != "knowledge" for e in f.get("evidence", [])) or "(none)"
     observed = observed_text(evidence)
-    allowed_services = {x for x in (alert.get("service"), d.get("culprit_service")) if x in deps.known_services}
+    allowed_services = {x for x in (alert.get("service"), d.get("culprit_service"),
+                                    *(c.get("culprit") for c in confirmed)) if x in deps.known_services}
     runbook = await _runbook_remediation(deps, environment_id, incident_id, d)
     msgs = [SystemMessage(P.REMEDIATION_SYSTEM.format(actions=P.actions_block())),
             HumanMessage(P.REMEDIATION_USER.format(diagnosis=json.dumps(d, indent=1), knowledge=knowledge,
@@ -308,8 +340,9 @@ async def propose_plan(deps: AgentDeps, *, incident_id: str, environment_id: str
     errors: list[dict] = []
     usage: list[dict] = []
     proposed: list[dict] = []
+    rejected: list[dict] = []
     try:
-        for attempt in range(2):  # one repair round for invalid parameters
+        for attempt in range(2):  # one repair round for invalid or ineligible actions
             out, u = await structured_call(deps.models.agent, RemediationOutput, msgs, node="plan_remediation")
             usage += u
             proposed = [as_dict(a) for a in out.actions]
@@ -317,6 +350,15 @@ async def propose_plan(deps: AgentDeps, *, incident_id: str, environment_id: str
                                            allowed_services=allowed_services)
                         for i, a in enumerate(proposed)}
             problems = {i: p for i, p in problems.items() if p}
+            if use_policy and attempt == 0:
+                _, rej = apply_policy([a for i, a in enumerate(proposed) if i not in problems], confirmed, signals,
+                                      already_applied)
+                for r in rej:
+                    if "already planned" in r["reason"]:
+                        continue  # extra steps are simply dropped; not a reason to re-plan
+                    i = next(i for i, a in enumerate(proposed) if a["action"] == r["action"]
+                             and a.get("params") == r.get("params"))
+                    problems.setdefault(i, []).append(f"{r['action']} not eligible: {r['reason']}")
             if not problems:
                 break
             await _emit(deps, incident_id, "plan_remediation", "invalid_plan", {"attempt": attempt, "problems": problems})
@@ -330,24 +372,33 @@ async def propose_plan(deps: AgentDeps, *, incident_id: str, environment_id: str
     except Exception as e:  # noqa: BLE001
         proposed = []
         errors.append({"node": "plan_remediation", "error": str(e)})
-    if not proposed:
-        proposed = [{"action": "escalate", "params": {"team": "sre-oncall", "reason": d.get("root_cause", "")},
-                     "rationale": "No safe automated remediation identified."}]
+    if use_policy:
+        proposed, rejected = apply_policy(proposed, confirmed, signals, already_applied)
+        if rejected:
+            await _emit(deps, incident_id, "plan_remediation", "policy_rejected", {"rejected": rejected})
+    if not any(a["action"] != "escalate" for a in proposed):
+        why = "; ".join(f"{r['action']}: {r['reason']}" for r in rejected) or d.get("root_cause", "")
+        proposed = [a for a in proposed if a["action"] == "escalate"] or [
+            {"action": "escalate", "params": {"team": "sre-oncall", "reason": f"No eligible automated remediation. {why}"},
+             "rationale": "No safe automated remediation identified.",
+             "justification": {"rule": "escalation is always allowed"}}]
     threshold = deps.settings.approval_risk_threshold
     plan = [{**a, "risk": action_risk(a["action"]), "requires_approval": requires_approval(a["action"], threshold)}
             for a in proposed]
-    return plan, usage, errors
+    return plan, usage, errors, rejected
 
 
 async def plan_remediation(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
     deps = runtime.context
-    plan, usage, errors = await propose_plan(
+    applied = [r for r in state.get("action_results", []) if r.get("status") == "succeeded"]
+    plan, usage, errors, rejected = await propose_plan(
         deps, incident_id=state["incident_id"], environment_id=state["environment_id"], alert=state["alert"],
-        diagnosis=state["diagnosis"], findings=state.get("findings", []), evidence=state.get("evidence", []))
-    await _emit(deps, state["incident_id"], "plan_remediation", "completed", {"plan": plan})
+        diagnosis=state["diagnosis"], findings=state.get("findings", []), evidence=state.get("evidence", []),
+        assessment=state.get("assessment"), already_applied=applied)
+    await _emit(deps, state["incident_id"], "plan_remediation", "completed", {"plan": plan, "rejected": rejected})
     only_escalation = all(a["action"] == "escalate" for a in plan)
-    return {"remediation_plan": plan, "outcome_path": "escalation" if only_escalation else "remediation",
-            "llm_usage": usage, "errors": errors}
+    return {"remediation_plan": plan, "plan_history": plan, "policy_rejections": rejected,
+            "outcome_path": "escalation" if only_escalation else "remediation", "llm_usage": usage, "errors": errors}
 
 
 async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
@@ -363,10 +414,11 @@ async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> di
     latest = await deps.repo.get_latest_approval(iid)
     same_plan = latest is not None and latest.get("plan_hash") == phash and latest["status"] != "superseded"
 
+    context = approval_context(state)
     if not any(a["requires_approval"] for a in plan):
         appr = latest if same_plan else await deps.repo.create_approval(
             iid, plan, phash, status="auto_approved", approver="policy", approved_indices=list(range(len(plan))),
-            comment="all actions below approval risk threshold")
+            comment="all actions below approval risk threshold", context=context)
         decision = _approval_view(appr)
         await _emit(deps, iid, "approval_gate", "auto_approved", decision)
         return {"approval": decision}
@@ -374,7 +426,7 @@ async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> di
     if same_plan:
         appr = latest
     else:
-        appr = await deps.repo.create_approval(iid, plan, phash)
+        appr = await deps.repo.create_approval(iid, plan, phash, context=context)
         await deps.repo.update_incident(iid, status="awaiting_approval", remediation_plan=plan,
                                         root_cause_category=state["diagnosis"]["root_cause_category"],
                                         root_cause=state["diagnosis"]["root_cause"],
@@ -386,9 +438,9 @@ async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> di
             "type": "approval_request", "incident_id": iid, "approval_id": appr["id"], "plan_hash": phash,
             "diagnosis": state["diagnosis"], "assessment": state.get("assessment"), "plan": plan,
             "instructions": "Resume with {'decision': 'approve'|'reject'|'partial', 'approved_indices': [...], "
-                            "'approver': str, 'comment': str}",
+                            "'approver': str, 'comment': str, 'approval_id': int, 'plan_hash': str}",
         })
-        status, idx = normalize_decision(response, len(plan))
+        status, idx = normalize_decision(response, len(plan), plan_hash=phash, approval_id=appr["id"])
         decided = await deps.repo.decide_approval(
             appr["id"], status=status, approved_indices=idx,
             approver=str((response or {}).get("approver") or "unknown"), comment=(response or {}).get("comment"))
@@ -398,9 +450,21 @@ async def approval_gate(state: IncidentState, runtime: Runtime[AgentDeps]) -> di
     return {"approval": _approval_view(appr)}
 
 
-def normalize_decision(response: dict | None, n_actions: int) -> tuple[str, list[int]]:
-    """Fail closed: anything malformed is a rejection. Indices are de-duplicated and range-checked."""
+def approval_context(state: IncidentState) -> dict:
+    """What the execution boundary needs to re-check eligibility: confirmed causes + current evidence."""
+    return {"confirmed_causes": (state.get("assessment") or {}).get("confirmed_causes", []),
+            "evidence": list(current_evidence(state.get("evidence", [])).values())}
+
+
+def normalize_decision(response: dict | None, n_actions: int, *, plan_hash: str | None = None,
+                       approval_id: int | None = None) -> tuple[str, list[int]]:
+    """Fail closed: anything malformed is a rejection. Indices are de-duplicated and range-checked.
+    When the expected binding is given, a decision for another approval/plan is a rejection."""
     response = response or {}
+    if plan_hash is not None and response.get("plan_hash") != plan_hash:
+        return "rejected", []
+    if approval_id is not None and response.get("approval_id") != approval_id:
+        return "rejected", []
     decision = response.get("decision")
     if decision == "approve":
         return "approved", list(range(n_actions))
@@ -442,7 +506,7 @@ async def execute_remediation(state: IncidentState, runtime: Runtime[AgentDeps])
     return {"action_results": results}
 
 
-async def verify(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+async def verify(state: IncidentState, runtime: Runtime[AgentDeps]) -> Command:
     deps = runtime.context
     executed = [r for r in state.get("action_results", []) if r.get("status") == "succeeded"
                 and r["action"] != "escalate"]
@@ -457,8 +521,28 @@ async def verify(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
                                               incident_id=state["incident_id"])
         except Exception as e:  # noqa: BLE001
             v = {"healthy": False, "service": service, "note": f"health check failed: {e}"}
-    await _emit(deps, state["incident_id"], "verify", "completed", v)
-    return {"verification": v}
+    goto = "report"
+    if (executed and not v.get("healthy") and state.get("recovery_cycles", 0) < deps.settings.max_recovery_cycles
+            and v.get("state") in ("partially_recovered", "degraded")):
+        goto = "recover"  # bounded: re-investigate, then gate + policy + a fresh approval, else escalate
+    await _emit(deps, state["incident_id"], "verify", "completed", {**v, "next": goto})
+    return Command(update={"verification": v}, goto=goto)
+
+
+async def recover(state: IncidentState, runtime: Runtime[AgentDeps]) -> dict:
+    cycles = state.get("recovery_cycles", 0) + 1
+    await _emit(runtime.context, state["incident_id"], "recover", "started",
+                {"cycle": cycles, "verification": state.get("verification")})
+    return {"recovery_cycles": cycles, "round": state.get("round", 0) + 1}
+
+
+def dispatch_recovery(state: IncidentState) -> list[Send]:
+    v = state.get("verification") or {}
+    done = ", ".join(r["action"] for r in state.get("action_results", []) if r.get("status") == "succeeded")
+    q = (f"Remediation ({done}) was executed but the service is still {v.get('state')} "
+         f"(error_rate_pct={v.get('error_rate_pct')}). Look for a remaining, independent cause; check signals "
+         f"you have not checked yet.")
+    return _specialist_sends(state, ["logs", "database"], {"logs": q, "database": q}, round_=state["round"])
 
 
 # ============================================================================ report
@@ -497,8 +581,13 @@ def _render_report(state: IncidentState, summary: str, metrics: dict) -> str:
              "### Evidence (cited tool results)", *[_evidence_line(e, records) for e in d.get("evidence", [])], "",
              "### Evidence gate",
              f"Sufficient: **{asm.get('sufficient')}**; verified references: {', '.join(asm.get('verified_evidence', [])) or 'none'}"
-             f"; groundedness {asm.get('groundedness', 0):.0%}",
-             *[f"- {r}" for r in asm.get("reasons", [])], ""]
+             f"; citation validity {asm.get('groundedness', 0):.0%} (consistency of cited values, not proof of truth)",
+             *[f"- {r}" for r in asm.get("reasons", [])],
+             *[f"- observed signal {x}" for x in asm.get("support_signals", [])], ""]
+    if asm.get("confirmed_causes"):
+        lines += ["### Confirmed causes",
+                  *[f"- `{c['category']}` ({c.get('culprit')}): {'; '.join(c.get('signals', []))} "
+                    f"[{', '.join(c.get('evidence_ids', []))}]" for c in asm["confirmed_causes"]], ""]
     if d.get("alternative_hypotheses"):
         lines += ["### Alternatives considered",
                   *[f"- `{h['category']}`: {h['why_less_likely']}" for h in d["alternative_hypotheses"]], ""]
@@ -508,13 +597,22 @@ def _render_report(state: IncidentState, summary: str, metrics: dict) -> str:
     lines += ["", "## Remediation",
               f"Approval: **{a.get('decision', 'n/a')}** by {a.get('approver', 'n/a')}"
               + (f" - _{a['comment']}_" if a.get("comment") else ""), "",
-              "| # | Action | Params | Risk | Result |", "|---|---|---|---|---|"]
-    results = {r["index"]: r for r in state.get("action_results", [])}
-    for i, p in enumerate(state.get("remediation_plan", [])):
-        r = results.get(i)
-        lines.append(f"| {i} | `{p['action']}` | `{json.dumps(p.get('params', {}))}` | {p['risk']} | "
-                     f"{r['status'] if r else 'not executed'} |")
-    lines += ["", "## Verification", f"Healthy: **{v.get('healthy')}** - {v.get('note', '')}", "",
+              "### Planned actions (all cycles) and policy justification",
+              "| Action | Params | Risk | Justified by |", "|---|---|---|---|"]
+    for p in state.get("plan_history") or state.get("remediation_plan", []):
+        j = p.get("justification") or {}
+        lines.append(f"| `{p['action']}` | `{json.dumps(p.get('params', {}))}` | {p['risk']} | "
+                     f"{j.get('observed') or j.get('rule') or '-'} {j.get('evidence_ids') or ''} |")
+    lines += ["", "### Executed", "| Action | Params | Result |", "|---|---|---|"]
+    for r in state.get("action_results", []):
+        lines.append(f"| `{r['action']}` | `{json.dumps(r.get('params', {}))}` | {r.get('status')} |")
+    if state.get("policy_rejections"):
+        lines += ["", "### Refused by the remediation policy",
+                  *[f"- `{r['action']}` {json.dumps(r.get('params', {}))}: {r['reason']}"
+                    for r in state["policy_rejections"]]]
+    lines += ["", "## Verification", f"Healthy: **{v.get('healthy')}** ({v.get('state', 'n/a')}) - {v.get('note', '')}",
+              *([f"- adverse effect: {x}" for x in v.get("adverse_effects") or []]),
+              f"Recovery cycles: {state.get('recovery_cycles', 0)}", "",
               "## Agent metrics",
               f"- Tool calls: {metrics['tool_calls']} ({metrics['tool_errors']} errors)",
               f"- LLM calls: {metrics['llm_calls']}, tokens in/out: {metrics['input_tokens']}/{metrics['output_tokens']}",

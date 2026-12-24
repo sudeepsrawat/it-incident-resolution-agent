@@ -32,7 +32,7 @@ build-backend = "setuptools.build_meta"
 include = ["incident_agent*", "mcp_server*", "eval*"]
 
 [tool.setuptools.package-data]
-incident_agent = ["persistence/migrations/*.sql"]
+incident_agent = ["persistence/migrations/*.sql", "api/console.html"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

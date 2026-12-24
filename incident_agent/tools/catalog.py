@@ -282,8 +282,12 @@ async def check_service_health(ctx: ToolContext, service: str) -> dict:
     degraded = {"error_rate_pct": (h.get("error_rate_pct") or [None])[-1],
                 "p95_latency_ms": (h.get("p95_latency_ms") or [None])[-1]}
     if faults and not active and not mitigated:
+        if adverse:  # the fault is gone, but an unnecessary disruptive action left visible collateral
+            return {"service": service, "healthy": True, "state": "recovered_with_side_effects",
+                    "error_rate_pct": 0.9, "p95_latency_ms": 210, "adverse_effects": adverse,
+                    "note": "fault cleared; collateral disruption from unnecessary actions still settling"}
         return {"service": service, "healthy": True, "state": "recovered", "error_rate_pct": 0.3,
-                "p95_latency_ms": 140, "adverse_effects": adverse, "note": "metrics back to baseline"}
+                "p95_latency_ms": 140, "adverse_effects": [], "note": "metrics back to baseline"}
     if cleared or mitigated:
         return {"service": service, "healthy": False, "state": "partially_recovered", **degraded,
                 "adverse_effects": adverse,

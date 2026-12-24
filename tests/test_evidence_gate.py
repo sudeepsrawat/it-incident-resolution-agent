@@ -12,8 +12,18 @@ from tests.test_graph import make_service, new_incident
 SERVICES = ["inventory-svc", "auth-service", "orders-api"]
 
 
-def ev(eid, specialist="database", ok=True, result=None):
-    return {"id": eid, "specialist": specialist, "ok": ok, "result": result or {"pid": 61731}}
+LOCKS = {"lock_waits": [{"blocked_pid": 62001, "blocking_pid": 61731, "relation": "inventory", "waiting_s": 120}],
+         "blocking_pids": [{"pid": 61731, "blocked_sessions": 6}]}
+SESSIONS = {"sessions_by_state": {"idle in transaction": 1, "active": 6},
+            "sessions": [{"pid": 61731, "user": "analyst", "state": "idle in transaction", "duration_s": 2400}]}
+HOST_OK = {"service": "inventory-svc", "restarts_last_hour": 0, "replicas": 3,
+           "cpu_pct": {"first": 33.1, "last": 7, "max": 39.0}, "disk_pct": {"first": 48, "last": 48.4, "max": 49},
+           "mem_pct": {"first": 55, "last": 56, "max": 58}}
+
+
+def ev(eid, specialist="database", ok=True, result=None, tool="get_lock_waits"):
+    return {"id": eid, "specialist": specialist, "ok": ok, "tool": tool,
+            "result": LOCKS if result is None else result}
 
 
 def finding(spec, cats, ids, status="ok"):
@@ -21,30 +31,116 @@ def finding(spec, cats, ids, status="ok"):
             "evidence": [{"evidence_id": i, "observation": "x"} for i in ids]}
 
 
-def diag(cat="lock_contention", conf=0.9, ids=("D0.1", "D0.2"), claim="blocking pid 61731"):
+def diag(cat="lock_contention", conf=0.9, ids=("D0.1", "D0.2"), claim="blocking pid 61731", **extra):
     return {"root_cause_category": cat, "confidence": conf,
-            "evidence": [{"evidence_id": i, "observation": claim} for i in ids]}
+            "evidence": [{"evidence_id": i, "observation": claim} for i in ids], **extra}
 
 
-EVID = [ev("D0.1"), ev("D0.2"), ev("K0.1", specialist="knowledge")]
+EVID = [ev("D0.1"), ev("D0.2", tool="get_active_queries", result=SESSIONS),
+        ev("L0.1", specialist="logs", tool="get_host_metrics", result=HOST_OK),
+        ev("K0.1", specialist="knowledge", tool="search_runbooks", result={"results": [{"content": "pid 61731"}]})]
+DB_FINDING = [finding("database", ["lock_contention"], ["D0.1", "D0.2"])]
+
+
+def gate(d, findings=DB_FINDING, evidence=EVID):
+    return assess(d, findings, evidence, confidence_threshold=0.6)
 
 
 def test_gate_accepts_verified_supported_diagnosis():
-    a = assess(diag(), [finding("database", ["lock_contention"], ["D0.1", "D0.2"])], EVID, confidence_threshold=0.6)
-    assert a["sufficient"] and a["verified_evidence"] == ["D0.1", "D0.2"] and a["groundedness"] == 1.0
+    a = gate(diag())
+    assert a["sufficient"], a["reasons"]
+    assert a["verified_evidence"] == ["D0.1", "D0.2"] and a["groundedness"] == 1.0
+    assert a["confirmed_causes"][0]["category"] == "lock_contention"
+    assert any("61731" in s for s in a["support_signals"])
 
 
 @pytest.mark.parametrize("d,findings,reason", [
-    (diag(cat="unknown"), [finding("database", ["lock_contention"], ["D0.1"])], "unknown"),
-    (diag(conf=0.3), [finding("database", ["lock_contention"], ["D0.1", "D0.2"])], "confidence"),
-    (diag(ids=("X9.9",)), [finding("database", ["disk_full"], ["D0.1"])], "verified"),        # invented id
-    (diag(ids=("K0.1", "K0.1")), [finding("logs", ["disk_full"], [])], "verified"),            # history is not evidence
-    (diag(), [finding("database", ["disk_full"], ["D0.1", "D0.2"])], "support"),               # contradicted
+    (diag(cat="unknown"), DB_FINDING, "unknown"),
+    (diag(conf=0.3), DB_FINDING, "confidence"),
+    (diag(ids=("X9.9",)), DB_FINDING, "verified"),                                    # invented id
+    (diag(ids=("K0.1", "K0.1")), DB_FINDING, "not current-incident"),                  # history is not evidence
+    (diag(), [finding("database", ["disk_full"], ["D0.1", "D0.2"])], "own findings"),  # specialists disagree
     (diag(), [finding("database", [], [], status="failed")], "failed"),
 ])
 def test_gate_rejects_weak_diagnoses(d, findings, reason):
-    a = assess(d, findings, EVID, confidence_threshold=0.6)
-    assert not a["sufficient"] and any(reason in r for r in a["reasons"])
+    a = gate(d, findings)
+    assert not a["sufficient"] and any(reason in r for r in a["reasons"]), a["reasons"]
+
+
+# ---- reviewer-reported holes (follow-up review), each must fail closed
+def test_zero_diagnosis_citations_cannot_borrow_specialist_references():
+    a = gate(diag(ids=()))
+    assert not a["sufficient"] and a["cited"] == 0
+    assert any("cites 0 verified" in r for r in a["reasons"])
+
+
+def test_fabricated_two_digit_percentage_is_rejected():
+    d = diag(cat="traffic_spike_cpu_saturation", ids=("L0.1", "D0.1"), claim="CPU is 99 percent")
+    a = gate(d, [finding("logs", ["traffic_spike_cpu_saturation"], ["L0.1"])])
+    assert not a["sufficient"]
+    assert any("value 99 not in L0.1" in str(r) for r in a["reasons"])
+    assert any("contradict" in r for r in a["reasons"])  # observed cpu 7% contradicts saturation
+
+
+def test_reviewer_repro_false_claim_without_matching_numbers():
+    r1 = {"id": "L0.1", "specialist": "logs", "ok": True, "result": {"message": "Everything healthy", "cpu_percent": 7}}
+    assert not claim_grounded("CPU is 99 percent and database is down", r1)
+
+
+def test_decimals_and_exact_numbers_vs_substrings():
+    rec = {"id": "D0.1", "result": {"replication_lag_s": 340.21, "pid": 61731}}
+    assert claim_grounded("lag 340.21 s", rec) and claim_grounded("lag 340 s", rec)
+    assert not claim_grounded("lag 34.0 s", rec)          # decimal must match
+    assert not claim_grounded("pid 6173", rec)            # substring of 61731 is not a match
+    assert not claim_grounded("pid 617310", rec)
+    assert claim_grounded("p95 latency rose 6x", rec)     # 'p95' and '6x' are not stated values
+
+
+def test_typed_field_reference_is_checked():
+    rec = {"id": "D0.1", "result": LOCKS}
+    from incident_agent.evidence import check_claim
+    assert check_claim({"observation": "blocker", "field": "blocking_pids[0].pid", "value": "61731"}, rec) == []
+    assert check_claim({"observation": "blocker", "field": "blocking_pids.0.pid", "value": "4242"}, rec)
+    assert check_claim({"observation": "blocker", "field": "no.such.path"}, rec)
+
+
+def test_citations_to_irrelevant_records_do_not_support_the_category():
+    d = diag(ids=("L0.1", "D0.2"), claim="locks everywhere")  # host metrics + sessions, no lock-wait record
+    a = gate(d)
+    assert not a["sufficient"] and any("lacks the observable signal" in r for r in a["reasons"])
+
+
+def test_false_text_claim_without_numbers_is_not_enough():
+    d = diag(cat="disk_full", ids=("L0.1", "D0.1"), claim="the disk is completely full")
+    a = gate(d, [finding("logs", ["disk_full"], ["L0.1"])])
+    assert not a["sufficient"]
+    assert any("lacks the observable signal" in r for r in a["reasons"])
+    assert any("contradict" in r for r in a["reasons"])   # disk 48% observed
+
+
+def test_repeated_evidence_ids_count_once():
+    a = gate(diag(ids=("D0.1", "D0.1", "D0.1")))
+    assert not a["sufficient"] and a["repeated_citations"] == 2
+    assert any("cites 1 verified" in r for r in a["reasons"])
+
+
+def test_conflicting_findings_need_signal_support():
+    findings = [finding("database", ["lock_contention"], ["D0.1"]), finding("logs", ["bad_deployment"], ["L0.1"])]
+    wrong = gate(diag(cat="bad_deployment", ids=("L0.1", "D0.2"), claim="new version broke it"), findings)
+    assert not wrong["sufficient"] and wrong["specialist_disagreement"]
+    right = gate(diag(), findings)
+    assert right["sufficient"], right["reasons"]
+
+
+def test_independent_additional_cause_is_confirmed_only_with_its_own_signal():
+    disk_full_host = {**HOST_OK, "disk_pct": {"first": 80, "last": 100.0, "max": 100.0}}
+    evid = EVID + [ev("L0.2", specialist="logs", tool="get_host_metrics", result=disk_full_host)]
+    d = diag(additional_causes=[{"category": "disk_full", "culprit": "inventory-svc", "evidence_ids": ["L0.2"]},
+                                {"category": "memory_leak", "culprit": "inventory-svc", "evidence_ids": ["L0.1"]}])
+    a = gate(d, evidence=evid)
+    assert a["sufficient"], a["reasons"]
+    assert [c["category"] for c in a["confirmed_causes"]] == ["lock_contention", "disk_full"]
+    assert a["unconfirmed_causes"] == ["memory_leak"]
 
 
 def test_claims_with_numbers_must_match_cited_result():
@@ -95,7 +191,8 @@ async def test_out_of_scope_tools_and_budget_overrun_are_blocked():
     svc, _ = await make_service("disk_full-00", tool_batch=batch)
     iid = await new_incident(svc, "disk_full-00")
     await svc.start(iid)
-    calls = [c for c in (await svc.snapshot(iid))["values"]["tool_calls"] if c["specialist"] == "logs"]
+    calls = [c for c in (await svc.snapshot(iid))["values"]["tool_calls"]
+             if c["specialist"] == "logs" and c["round"] == 0]  # the budget is per specialist per round
     kinds = [c.get("error_type") for c in calls]
     assert "not_allowed" in kinds
     assert sum(1 for c in calls if c.get("redundant")) >= 1

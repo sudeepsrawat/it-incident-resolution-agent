@@ -82,8 +82,11 @@ by evidence from the logs/database specialists for THIS incident.
 Set confidence honestly (0-1). If the evidence is insufficient or contradictory, set needs_more_investigation=true
 and give at most 3 targeted follow-up questions for specific specialists. If no category is supported by evidence,
 use "unknown".
-Each evidence item MUST cite an evidence_id that appears in the findings (e.g. "D0.1"). Do not cite knowledge
-specialist ids as evidence. Your diagnosis is checked automatically against the cited tool results.
+Each evidence item MUST cite an evidence_id from the evidence index (e.g. "D0.1"); cite at least two distinct
+ids, including the tool result that directly shows the cause (metrics, lock waits, query plans, certificate or
+dependency status, deployments). Copy numbers exactly. Do not cite knowledge ids (K...) as evidence.
+If a second, independent fault is also active, list it in additional_causes with its own evidence ids.
+Your diagnosis is checked automatically against the cited tool results.
 
 Root-cause categories:
 {categories}"""
@@ -92,7 +95,11 @@ SYNTHESIS_USER = """Alert:
 {alert}
 
 Specialist findings (round {round}):
-{findings}"""
+{findings}
+
+Evidence index (tool results you may cite):
+{evidence_index}
+{remediation_so_far}"""
 
 
 REMEDIATION_SYSTEM = """You are an SRE planning remediation for a diagnosed incident.
