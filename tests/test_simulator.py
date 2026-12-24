@@ -109,3 +109,41 @@ async def test_failed_fix_is_not_reported_as_resolved():
     assert out["status"] == "escalated"
     vals = (await svc_.snapshot(iid))["values"]
     assert any(r["status"] == "failed" for r in vals["action_results"])
+
+
+def _all_manifest_ids() -> list[str]:
+    s = get_settings()
+    ids = []
+    for name in ("eval_manifest.json", "eval_manifest_v3.json"):
+        m = json.loads((s.scenarios_dir.parent / name).read_text())
+        ids += [i for split in m["splits"].values() for i in split]
+    return sorted(ids)
+
+
+@pytest.mark.parametrize("sid", _all_manifest_ids())
+async def test_every_scenario_is_solvable_exactly_as_labelled(sid):
+    """Applying one listed fix per fault recovers resolvable scenarios; escalate scenarios never recover."""
+    sc = load_scenario(sid)
+    gt, svc, env = sc["ground_truth"], sc["alert"]["service"], f"{sid}@solve"
+    repo = MemoryRepository()
+    results = []
+    for group in gt["required_fixes"]:
+        spec = dict(group[0])
+        action = spec.pop("action")
+        results.append(await apply(repo, env, action, {k: str(v) for k, v in spec.items()}))
+    h = await health(repo, env, svc)
+    if gt["expected_outcome"] == "resolve":
+        assert h["healthy"] and h["state"] == "recovered" and not h["adverse_effects"], h
+    else:
+        assert not h["healthy"]
+        assert not gt["required_fixes"] or any(r["status"] == "failed" for r in results)
+
+
+def test_v3_manifest_is_frozen_and_disjoint_from_v2():
+    s = get_settings()
+    v2 = json.loads((s.scenarios_dir.parent / "eval_manifest.json").read_text())
+    v3 = json.loads((s.scenarios_dir.parent / "eval_manifest_v3.json").read_text())
+    assert v3["dataset_version"] == "v3" and len(v3["splits"]["test_v3"]) == 36
+    assert set(v3["sha256"]).isdisjoint(v2["sha256"])
+    for sid, digest in v3["sha256"].items():
+        assert hashlib.sha256((s.scenarios_dir / f"{sid}.json").read_bytes()).hexdigest() == digest, sid

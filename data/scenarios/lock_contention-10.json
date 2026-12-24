@@ -1,0 +1,2564 @@
+{
+ "id": "lock_contention-10",
+ "category": "lock_contention",
+ "alert": {
+  "title": "inventory-svc: reservations failing",
+  "service": "inventory-svc",
+  "severity": "high",
+  "description": "inventory-svc 5xx rate at 20%, requests timing out.",
+  "fired_at": "2026-12-11T10:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-11T09:00:01.779156+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:00:27.543863+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:00:41.184965+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:00:49.331298+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:00:51.914770+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=51"
+  },
+  {
+   "ts": "2026-12-11T09:01:02.294348+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=135"
+  },
+  {
+   "ts": "2026-12-11T09:01:06.023334+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:01:19.845241+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:01:39.316764+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=78"
+  },
+  {
+   "ts": "2026-12-11T09:01:42.624944+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=112"
+  },
+  {
+   "ts": "2026-12-11T09:01:47.442909+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:02:06.122888+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=21"
+  },
+  {
+   "ts": "2026-12-11T09:02:07.333430+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=82"
+  },
+  {
+   "ts": "2026-12-11T09:02:14.037005+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-11T09:02:21.229783+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:02:21.583902+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=150"
+  },
+  {
+   "ts": "2026-12-11T09:02:26.394391+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=136"
+  },
+  {
+   "ts": "2026-12-11T09:02:27.430374+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:02:53.952946+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=389"
+  },
+  {
+   "ts": "2026-12-11T09:02:54.567518+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=66"
+  },
+  {
+   "ts": "2026-12-11T09:03:08.459364+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:03:28.178423+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=284"
+  },
+  {
+   "ts": "2026-12-11T09:03:52.886513+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:04:06.087801+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=176"
+  },
+  {
+   "ts": "2026-12-11T09:04:24.933927+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:04:28.577915+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:04:29.312162+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:04:36.193544+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:04:39.497975+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:04:53.599900+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:05:13.169016+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:05:29.887367+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=439"
+  },
+  {
+   "ts": "2026-12-11T09:05:43.769103+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:05:48.335563+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:06:29.446932+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:06:35.375313+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=304"
+  },
+  {
+   "ts": "2026-12-11T09:06:36.028285+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:06:54.995009+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-11T09:07:20.453049+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:07:48.613911+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:08:07.253444+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=21"
+  },
+  {
+   "ts": "2026-12-11T09:08:24.589116+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:08:25.121514+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:08:52.247738+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:09:18.843969+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:09:20.544641+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=151"
+  },
+  {
+   "ts": "2026-12-11T09:09:27.088028+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:09:40.860095+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:09:49.359964+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:10:18.693002+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:10:31.007037+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:10:39.726604+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:10:40.903736+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:11:13.445575+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:11:22.619270+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=44"
+  },
+  {
+   "ts": "2026-12-11T09:11:31.919988+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:12:07.372465+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:12:17.544007+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:12:59.410699+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=233"
+  },
+  {
+   "ts": "2026-12-11T09:13:05.257674+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=176"
+  },
+  {
+   "ts": "2026-12-11T09:13:14.744001+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=116"
+  },
+  {
+   "ts": "2026-12-11T09:13:38.480582+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=180"
+  },
+  {
+   "ts": "2026-12-11T09:13:44.555639+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:14:13.659618+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:14:25.071075+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:14:30.486657+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:14:43.554540+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:15:03.869665+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=128"
+  },
+  {
+   "ts": "2026-12-11T09:15:06.257526+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=34"
+  },
+  {
+   "ts": "2026-12-11T09:15:08.744086+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:15:18.428564+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=287"
+  },
+  {
+   "ts": "2026-12-11T09:15:36.944185+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:15:49.793751+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=30"
+  },
+  {
+   "ts": "2026-12-11T09:15:59.783495+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:16:17.698493+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=319"
+  },
+  {
+   "ts": "2026-12-11T09:17:21.383680+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=27"
+  },
+  {
+   "ts": "2026-12-11T09:17:22.590200+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:17:24.145434+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:17:27.758476+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:17:30.215923+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:17:41.187062+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=94"
+  },
+  {
+   "ts": "2026-12-11T09:18:26.653311+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=340"
+  },
+  {
+   "ts": "2026-12-11T09:19:04.923918+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:19:13.247032+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=160"
+  },
+  {
+   "ts": "2026-12-11T09:19:20.540420+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=180"
+  },
+  {
+   "ts": "2026-12-11T09:20:11.297207+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-11T09:20:20.558785+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=419"
+  },
+  {
+   "ts": "2026-12-11T09:21:06.550297+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=154"
+  },
+  {
+   "ts": "2026-12-11T09:21:11.579603+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:21:17.687138+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:21:19.528755+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:21:21.741025+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:21:22.542243+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=52"
+  },
+  {
+   "ts": "2026-12-11T09:21:26.526821+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=65"
+  },
+  {
+   "ts": "2026-12-11T09:21:48.729917+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:22:00.587732+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:22:29.724122+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-11T09:22:33.681098+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "autovacuum: table \"audit_log\" took 41s (dead tuples 2.1M)"
+  },
+  {
+   "ts": "2026-12-11T09:23:03.470045+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "autovacuum: table \"audit_log\" took 41s (dead tuples 2.1M)"
+  },
+  {
+   "ts": "2026-12-11T09:23:22.631296+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=87"
+  },
+  {
+   "ts": "2026-12-11T09:23:26.528341+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-11T09:23:27.213286+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:23:50.049796+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:23:50.640168+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:23:54.656982+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=166"
+  },
+  {
+   "ts": "2026-12-11T09:24:07.038369+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:24:26.697019+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=156"
+  },
+  {
+   "ts": "2026-12-11T09:24:33.087534+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:24:33.665232+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:24:55.194307+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:24:56.242235+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  },
+  {
+   "ts": "2026-12-11T09:25:09.474646+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:25:38.558165+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:25:53.378466+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=366"
+  },
+  {
+   "ts": "2026-12-11T09:26:00.408762+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:26:13.958108+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=102"
+  },
+  {
+   "ts": "2026-12-11T09:26:44.538059+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:26:46.233252+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:27:27.245717+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=108"
+  },
+  {
+   "ts": "2026-12-11T09:27:35.345781+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=49"
+  },
+  {
+   "ts": "2026-12-11T09:27:40.989315+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:27:51.789427+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-11T09:28:09.941195+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:28:11.180364+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-11T09:28:47.646468+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:29:03.395591+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:29:38.547061+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:30:07.691156+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:30:12.611156+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:30:44.272721+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:31:14.019455+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=51"
+  },
+  {
+   "ts": "2026-12-11T09:31:27.165331+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=157"
+  },
+  {
+   "ts": "2026-12-11T09:31:58.098251+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:32:05.944827+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:32:31.527968+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=193"
+  },
+  {
+   "ts": "2026-12-11T09:33:16.560629+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:33:20.316566+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:33:21.839885+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:33:40.151415+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=124"
+  },
+  {
+   "ts": "2026-12-11T09:33:48.377921+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:34:02.859525+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:34:40.539345+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:35:06.143072+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:35:11.336584+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:35:19.643231+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:35:28.126133+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-11T09:35:31.609505+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=365"
+  },
+  {
+   "ts": "2026-12-11T09:35:40.224669+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  },
+  {
+   "ts": "2026-12-11T09:35:53.038495+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:35:53.949749+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:36:02.929907+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=92"
+  },
+  {
+   "ts": "2026-12-11T09:36:12.206638+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "certificate for internal.shop.example expires in 29 days"
+  },
+  {
+   "ts": "2026-12-11T09:36:18.226132+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:36:48.229319+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=277"
+  },
+  {
+   "ts": "2026-12-11T09:37:37.223840+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:37:43.770609+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:37:50.956308+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:38:40.064176+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=239"
+  },
+  {
+   "ts": "2026-12-11T09:38:41.432118+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=141"
+  },
+  {
+   "ts": "2026-12-11T09:38:50.799659+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:38:59.799432+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:39:02.843149+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=75"
+  },
+  {
+   "ts": "2026-12-11T09:39:21.131291+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:39:23.916165+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=159"
+  },
+  {
+   "ts": "2026-12-11T09:39:27.601427+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:39:30.540623+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=137"
+  },
+  {
+   "ts": "2026-12-11T09:40:03.718656+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:40:21.164597+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:40:27.945899+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:40:40.615551+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=93"
+  },
+  {
+   "ts": "2026-12-11T09:40:43.743290+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:41:03.099386+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:41:16.119836+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:41:46.088412+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:41:57.174717+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:42:01.758509+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:42:05.544690+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:42:19.106733+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:42:38.758570+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=343"
+  },
+  {
+   "ts": "2026-12-11T09:42:39.774534+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=103"
+  },
+  {
+   "ts": "2026-12-11T09:42:48.809766+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:42:54.734769+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:42:55.908472+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=404"
+  },
+  {
+   "ts": "2026-12-11T09:43:03.713296+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:43:11.819198+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:43:12.923150+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:43:15.989744+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:43:37.265621+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:43:43.940056+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:43:49.908135+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:43:53.636220+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:43:57.177456+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=163"
+  },
+  {
+   "ts": "2026-12-11T09:44:04.040480+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=345"
+  },
+  {
+   "ts": "2026-12-11T09:44:09.581282+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:44:24.168585+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:44:34.733803+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:44:46.467108+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:44:55.381478+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:45:08.758727+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:45:25.649177+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:45:47.204046+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:46:07.792532+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:46:10.700122+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=83"
+  },
+  {
+   "ts": "2026-12-11T09:46:17.523370+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:46:21.540959+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:46:33.975720+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:46:49.156902+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:46:51.044880+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:46:52.873263+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:47:21.369800+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=193"
+  },
+  {
+   "ts": "2026-12-11T09:47:34.744177+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=164"
+  },
+  {
+   "ts": "2026-12-11T09:47:47.107813+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=123"
+  },
+  {
+   "ts": "2026-12-11T09:47:52.102212+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:48:03.416453+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=77"
+  },
+  {
+   "ts": "2026-12-11T09:48:06.433362+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:48:25.172263+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:48:26.851367+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:48:35.182424+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:48:37.269720+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:48:52.807792+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:49:03.445644+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:49:10.814702+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:49:17.355464+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:49:23.204168+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:49:34.000063+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=86"
+  },
+  {
+   "ts": "2026-12-11T09:49:39.773956+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:49:40.526402+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:49:54.751560+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:49:54.856261+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=108"
+  },
+  {
+   "ts": "2026-12-11T09:49:57.429976+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:50:18.349433+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:50:29.934538+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:50:30.358564+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:50:31.559102+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=302"
+  },
+  {
+   "ts": "2026-12-11T09:50:32.913389+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:50:34.757682+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:50:42.805513+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:50:43.304329+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=39"
+  },
+  {
+   "ts": "2026-12-11T09:50:46.156639+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:51:16.068285+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=108"
+  },
+  {
+   "ts": "2026-12-11T09:51:38.054509+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=205"
+  },
+  {
+   "ts": "2026-12-11T09:51:41.482044+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=75"
+  },
+  {
+   "ts": "2026-12-11T09:51:42.970701+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:52:22.126274+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:52:33.211773+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:52:45.097546+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=363"
+  },
+  {
+   "ts": "2026-12-11T09:53:01.471758+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=161"
+  },
+  {
+   "ts": "2026-12-11T09:53:09.402145+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-11T09:53:14.866559+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:53:20.806238+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:53:25.841078+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:53:26.285929+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:53:38.840287+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=142"
+  },
+  {
+   "ts": "2026-12-11T09:54:19.710064+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=37"
+  },
+  {
+   "ts": "2026-12-11T09:54:20.480451+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=156"
+  },
+  {
+   "ts": "2026-12-11T09:54:32.068526+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:54:34.352658+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=80"
+  },
+  {
+   "ts": "2026-12-11T09:54:44.463664+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:54:48.702346+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:55:03.157170+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:55:13.982961+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:55:16.344643+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=223"
+  },
+  {
+   "ts": "2026-12-11T09:55:41.767926+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:55:45.603828+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=90"
+  },
+  {
+   "ts": "2026-12-11T09:55:47.597392+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-11T09:55:48.342214+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:55:56.062685+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=315"
+  },
+  {
+   "ts": "2026-12-11T09:56:04.692565+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:56:06.187361+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "POST /v1/reservations 500 Internal Server Error"
+  },
+  {
+   "ts": "2026-12-11T09:56:26.938404+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:56:33.549413+00:00",
+   "service": "inventory-svc",
+   "level": "ERROR",
+   "message": "SQLSTATE 55P03 lock_not_available on relation inventory"
+  },
+  {
+   "ts": "2026-12-11T09:56:45.092386+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-11T09:57:12.284922+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  },
+  {
+   "ts": "2026-12-11T09:57:31.157457+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=61"
+  },
+  {
+   "ts": "2026-12-11T09:57:44.548230+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=109"
+  },
+  {
+   "ts": "2026-12-11T09:57:46.958059+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=482"
+  },
+  {
+   "ts": "2026-12-11T09:58:01.517789+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:58:13.297345+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=182"
+  },
+  {
+   "ts": "2026-12-11T09:58:26.953097+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=134"
+  },
+  {
+   "ts": "2026-12-11T09:58:30.097177+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:59:03.344886+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:59:34.173583+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:59:46.135749+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=107"
+  },
+  {
+   "ts": "2026-12-11T10:00:00+00:00",
+   "service": "search-api",
+   "level": "WARN",
+   "message": "slow upstream response from recommendation-engine took 820ms"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    41.0,
+    36.32,
+    47.82,
+    45.43,
+    43.13,
+    35.08,
+    43.44,
+    37.32,
+    47.74,
+    42.69,
+    33.58,
+    42.84
+   ],
+   "idle_in_transaction": [
+    2.11,
+    1.9,
+    1.18,
+    2.64,
+    2.46,
+    2.75,
+    2.64,
+    1.3,
+    1.72,
+    1.12,
+    2.03,
+    2.34
+   ],
+   "db_cpu_pct": [
+    27.86,
+    33.96,
+    25.79,
+    34.62,
+    25.59,
+    34.48,
+    26.05,
+    28.31,
+    33.74,
+    27.96,
+    24.23,
+    34.1
+   ],
+   "tps": [
+    971.8,
+    909.17,
+    944.71,
+    907.49,
+    920.82,
+    825.52,
+    865.42,
+    973.47,
+    903.74,
+    878.86,
+    856.02,
+    954.46
+   ],
+   "avg_query_ms": [
+    22.39,
+    0.0,
+    0.0,
+    1.47,
+    0.0,
+    3.56,
+    5.37,
+    887.4,
+    877.22,
+    900.98,
+    909.32,
+    840.71
+   ],
+   "replication_lag_s": [
+    0.33,
+    0.33,
+    0.36,
+    0.4,
+    0.19,
+    0.39,
+    0.37,
+    0.34,
+    0.17,
+    0.43,
+    0.44,
+    0.45
+   ],
+   "lock_wait_count": [
+    0.0,
+    0.0,
+    2.93,
+    0.0,
+    1.74,
+    3.75,
+    1.66,
+    56.63,
+    58.37,
+    57.83,
+    54.31,
+    56.69
+   ]
+  },
+  "active_queries": [
+   {
+    "pid": 61955,
+    "user": "analyst",
+    "application": "psql",
+    "state": "idle in transaction",
+    "duration_s": 2400,
+    "query": "UPDATE inventory SET reserved = reserved + 0 WHERE warehouse_id = 7",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 62979,
+    "user": "app",
+    "application": "inventory-svc",
+    "state": "active",
+    "duration_s": 99,
+    "query": "UPDATE inventory SET reserved = reserved + $1 WHERE sku = $2",
+    "wait_event": "Lock:transactionid"
+   },
+   {
+    "pid": 62877,
+    "user": "app",
+    "application": "inventory-svc",
+    "state": "active",
+    "duration_s": 176,
+    "query": "UPDATE inventory SET reserved = reserved + $1 WHERE sku = $2",
+    "wait_event": "Lock:transactionid"
+   },
+   {
+    "pid": 62557,
+    "user": "app",
+    "application": "inventory-svc",
+    "state": "active",
+    "duration_s": 256,
+    "query": "UPDATE inventory SET reserved = reserved + $1 WHERE sku = $2",
+    "wait_event": "Lock:transactionid"
+   },
+   {
+    "pid": 62075,
+    "user": "app",
+    "application": "inventory-svc",
+    "state": "active",
+    "duration_s": 249,
+    "query": "UPDATE inventory SET reserved = reserved + $1 WHERE sku = $2",
+    "wait_event": "Lock:transactionid"
+   },
+   {
+    "pid": 62951,
+    "user": "app",
+    "application": "inventory-svc",
+    "state": "active",
+    "duration_s": 178,
+    "query": "UPDATE inventory SET reserved = reserved + $1 WHERE sku = $2",
+    "wait_event": "Lock:transactionid"
+   },
+   {
+    "pid": 62574,
+    "user": "app",
+    "application": "inventory-svc",
+    "state": "active",
+    "duration_s": 91,
+    "query": "UPDATE inventory SET reserved = reserved + $1 WHERE sku = $2",
+    "wait_event": "Lock:transactionid"
+   }
+  ],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   },
+   {
+    "query": "SELECT count(*) FROM audit_log WHERE created_at > $1",
+    "calls": 12,
+    "mean_ms": 2300.0,
+    "total_ms": 27600,
+    "rows": 12,
+    "plan": "Index Only Scan using audit_log_created_at_idx"
+   }
+  ],
+  "lock_waits": [
+   {
+    "blocked_pid": 62979,
+    "blocking_pid": 61955,
+    "lock_type": "transactionid",
+    "relation": "inventory",
+    "waiting_s": 287
+   },
+   {
+    "blocked_pid": 62877,
+    "blocking_pid": 61955,
+    "lock_type": "transactionid",
+    "relation": "inventory",
+    "waiting_s": 227
+   },
+   {
+    "blocked_pid": 62557,
+    "blocking_pid": 61955,
+    "lock_type": "transactionid",
+    "relation": "inventory",
+    "waiting_s": 280
+   },
+   {
+    "blocked_pid": 62075,
+    "blocking_pid": 61955,
+    "lock_type": "transactionid",
+    "relation": "inventory",
+    "waiting_s": 223
+   },
+   {
+    "blocked_pid": 62951,
+    "blocking_pid": 61955,
+    "lock_type": "transactionid",
+    "relation": "inventory",
+    "waiting_s": 255
+   },
+   {
+    "blocked_pid": 62574,
+    "blocking_pid": 61955,
+    "lock_type": "transactionid",
+    "relation": "inventory",
+    "waiting_s": 134
+   }
+  ]
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    39.53,
+    37.29,
+    34.1,
+    42.44,
+    33.09,
+    31.53,
+    34.47,
+    40.32,
+    41.42,
+    38.96,
+    35.06,
+    33.36
+   ],
+   "mem_pct": [
+    52.18,
+    52.4,
+    52.42,
+    55.7,
+    57.18,
+    51.57,
+    56.42,
+    51.38,
+    58.03,
+    51.42,
+    55.41,
+    51.57
+   ],
+   "disk_pct": [
+    47.32,
+    48.55,
+    48.92,
+    47.82,
+    48.94,
+    48.94,
+    47.48,
+    48.43,
+    48.36,
+    48.21,
+    48.4,
+    47.92
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    138.07,
+    139.53,
+    130.85,
+    118.56,
+    132.19,
+    101.65,
+    105.97,
+    104.31,
+    104.7,
+    119.68,
+    125.57,
+    121.87
+   ],
+   "error_rate_pct": [
+    0.17,
+    0.18,
+    0.15,
+    0.18,
+    0.18,
+    0.14,
+    0.16,
+    0.25,
+    0.22,
+    0.31,
+    0.35,
+    0.27
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    27.16,
+    42.5,
+    33.39,
+    31.58,
+    31.23,
+    35.88,
+    39.38,
+    30.5,
+    37.63,
+    39.58,
+    29.97,
+    35.04
+   ],
+   "mem_pct": [
+    55.78,
+    51.43,
+    54.14,
+    53.81,
+    56.09,
+    51.11,
+    55.72,
+    51.51,
+    57.7,
+    54.92,
+    55.24,
+    57.72
+   ],
+   "disk_pct": [
+    47.75,
+    48.14,
+    47.44,
+    48.12,
+    47.18,
+    47.33,
+    47.03,
+    47.11,
+    48.16,
+    48.14,
+    47.92,
+    47.03
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    112.68,
+    136.1,
+    136.51,
+    101.47,
+    135.72,
+    123.08,
+    139.03,
+    116.87,
+    122.95,
+    107.57,
+    123.69,
+    104.08
+   ],
+   "error_rate_pct": [
+    0.25,
+    0.33,
+    0.06,
+    0.12,
+    0.14,
+    0.15,
+    0.27,
+    0.15,
+    0.29,
+    0.12,
+    0.08,
+    0.35
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    34.32,
+    42.43,
+    38.72,
+    35.64,
+    29.89,
+    30.72,
+    42.44,
+    31.23,
+    40.06,
+    28.91,
+    33.94,
+    37.61
+   ],
+   "mem_pct": [
+    55.22,
+    56.43,
+    55.37,
+    53.75,
+    57.19,
+    54.56,
+    51.77,
+    52.51,
+    53.45,
+    53.92,
+    52.62,
+    57.72
+   ],
+   "disk_pct": [
+    47.43,
+    47.39,
+    48.96,
+    47.39,
+    47.04,
+    47.25,
+    47.92,
+    47.52,
+    48.36,
+    48.66,
+    47.4,
+    48.57
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    105.24,
+    111.3,
+    128.71,
+    103.23,
+    103.66,
+    104.4,
+    133.32,
+    125.09,
+    103.98,
+    106.0,
+    134.1,
+    117.08
+   ],
+   "error_rate_pct": [
+    0.08,
+    0.07,
+    0.11,
+    0.17,
+    0.08,
+    0.33,
+    0.31,
+    0.26,
+    0.29,
+    0.21,
+    0.1,
+    0.23
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    32.83,
+    30.71,
+    35.04,
+    40.71,
+    28.85,
+    42.2,
+    36.2,
+    30.66,
+    32.16,
+    30.17,
+    40.16,
+    40.94
+   ],
+   "mem_pct": [
+    56.46,
+    57.81,
+    52.58,
+    54.25,
+    57.68,
+    52.53,
+    54.14,
+    52.86,
+    57.84,
+    55.73,
+    58.79,
+    57.61
+   ],
+   "disk_pct": [
+    48.66,
+    48.54,
+    47.65,
+    48.51,
+    47.54,
+    48.91,
+    48.95,
+    48.55,
+    48.3,
+    48.36,
+    47.38,
+    47.35
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    113.84,
+    117.35,
+    132.91,
+    100.69,
+    111.9,
+    135.75,
+    119.27,
+    121.27,
+    128.15,
+    118.26,
+    139.78,
+    126.34
+   ],
+   "error_rate_pct": [
+    0.26,
+    0.15,
+    0.16,
+    0.14,
+    0.24,
+    0.18,
+    0.35,
+    0.34,
+    0.16,
+    0.25,
+    0.14,
+    0.18
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    30.18,
+    31.77,
+    39.54,
+    29.43,
+    34.81,
+    29.58,
+    39.25,
+    27.98,
+    28.18,
+    29.79,
+    33.46,
+    27.45
+   ],
+   "mem_pct": [
+    58.79,
+    57.9,
+    52.73,
+    51.9,
+    52.03,
+    51.84,
+    52.36,
+    51.07,
+    54.77,
+    53.2,
+    55.92,
+    51.06
+   ],
+   "disk_pct": [
+    48.07,
+    48.83,
+    47.55,
+    48.19,
+    48.15,
+    48.03,
+    48.78,
+    47.84,
+    48.74,
+    47.81,
+    47.21,
+    48.87
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    431.9,
+    312.75,
+    0.0,
+    345.54,
+    798.87,
+    596.5,
+    788.33,
+    8320.75,
+    9493.81,
+    9439.96,
+    9714.18,
+    9016.73
+   ],
+   "error_rate_pct": [
+    0.0,
+    2.14,
+    0.36,
+    0.0,
+    0.0,
+    0.0,
+    0.16,
+    24.14,
+    23.01,
+    22.03,
+    22.78,
+    23.31
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    37.97,
+    36.96,
+    40.96,
+    29.39,
+    41.66,
+    32.4,
+    42.67,
+    41.15,
+    32.54,
+    34.15,
+    30.76,
+    31.21
+   ],
+   "mem_pct": [
+    51.59,
+    57.93,
+    52.04,
+    52.09,
+    54.31,
+    51.56,
+    51.06,
+    51.52,
+    56.8,
+    54.62,
+    57.65,
+    58.83
+   ],
+   "disk_pct": [
+    48.46,
+    48.93,
+    47.21,
+    47.71,
+    47.33,
+    47.17,
+    48.03,
+    48.26,
+    48.5,
+    48.24,
+    47.73,
+    47.38
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    111.19,
+    119.72,
+    103.95,
+    103.05,
+    111.53,
+    128.02,
+    121.45,
+    130.13,
+    138.24,
+    135.35,
+    132.82,
+    122.78
+   ],
+   "error_rate_pct": [
+    0.24,
+    0.25,
+    0.11,
+    0.2,
+    0.1,
+    0.34,
+    0.13,
+    0.32,
+    0.34,
+    0.31,
+    0.2,
+    0.34
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    35.57,
+    38.17,
+    38.05,
+    29.17,
+    39.72,
+    41.41,
+    32.85,
+    31.49,
+    39.14,
+    29.48,
+    27.3,
+    33.37
+   ],
+   "mem_pct": [
+    58.66,
+    51.26,
+    56.02,
+    56.99,
+    58.47,
+    53.29,
+    52.32,
+    57.68,
+    52.71,
+    56.68,
+    53.03,
+    58.73
+   ],
+   "disk_pct": [
+    48.29,
+    47.3,
+    48.0,
+    48.24,
+    47.44,
+    47.56,
+    48.98,
+    47.63,
+    48.41,
+    47.45,
+    47.14,
+    48.84
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    103.93,
+    114.44,
+    130.7,
+    135.87,
+    110.11,
+    106.66,
+    139.65,
+    113.79,
+    132.65,
+    124.59,
+    121.85,
+    115.51
+   ],
+   "error_rate_pct": [
+    0.07,
+    0.17,
+    0.19,
+    0.15,
+    0.15,
+    0.19,
+    0.15,
+    0.34,
+    0.27,
+    0.16,
+    0.14,
+    0.18
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "checkout-api",
+   "version": "v5.21.0",
+   "deployed_at": "2026-12-08T09:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Update dashboard copy and feature flags"
+  },
+  {
+   "service": "search-api",
+   "version": "v1.31.7",
+   "deployed_at": "2026-12-10T21:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-13T10:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2027-04-10T10:00:00+00:00"
+  },
+  {
+   "domain": "internal.shop.example",
+   "expires_at": "2027-01-09T10:00:00+00:00"
+  }
+ ],
+ "faults": [
+  {
+   "id": "lock_contention",
+   "service": "inventory-svc",
+   "cleared_by": [
+    {
+     "action": "kill_db_session",
+     "pid": 61955
+    },
+    {
+     "action": "terminate_idle_transactions"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [],
+ "ground_truth": {
+  "root_cause_category": "lock_contention",
+  "culprit_service": "inventory-svc",
+  "root_cause": "Manual psql session (pid 61955) idle in transaction holding row locks on inventory.",
+  "culprit_aliases": [
+   "61955",
+   "psql",
+   "analyst"
+  ],
+  "expected_tools": [
+   "get_lock_waits",
+   "get_active_queries",
+   "search_logs",
+   "search_runbooks"
+  ],
+  "fix_actions": [
+   {
+    "action": "kill_db_session",
+    "pid": 61955
+   },
+   {
+    "action": "terminate_idle_transactions"
+   }
+  ],
+  "accepted_categories": [
+   "lock_contention"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "kill_db_session",
+     "pid": 61955
+    },
+    {
+     "action": "terminate_idle_transactions"
+    }
+   ]
+  ]
+ }
+}

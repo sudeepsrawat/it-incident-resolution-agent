@@ -1,0 +1,2648 @@
+{
+ "id": "remediation_failure-11",
+ "category": "remediation_failure",
+ "alert": {
+  "title": "orders-api: 502 errors calling payments",
+  "service": "orders-api",
+  "severity": "critical",
+  "description": "orders-api cannot reach payments.shop.example; 60% of requests failing.",
+  "fired_at": "2026-12-12T09:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-12T08:00:11.119783+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-12T08:00:30.382128+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=119"
+  },
+  {
+   "ts": "2026-12-12T08:00:57.506883+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-12T08:01:17.526043+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=42"
+  },
+  {
+   "ts": "2026-12-12T08:01:22.148258+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=203"
+  },
+  {
+   "ts": "2026-12-12T08:02:02.852810+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=76"
+  },
+  {
+   "ts": "2026-12-12T08:02:09.424376+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=481"
+  },
+  {
+   "ts": "2026-12-12T08:02:12.512777+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:02:15.799033+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-12T08:02:21.642294+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:02:39.172679+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=144"
+  },
+  {
+   "ts": "2026-12-12T08:02:51.676902+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:02:53.858630+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:03:09.113072+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:03:41.183056+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:03:46.444455+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:03:53.460391+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:03:58.217478+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:05:11.261080+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:05:30.464927+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:05:31.976312+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:05:54.511079+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:06:15.581173+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:06:44.383786+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-12T08:06:53.438694+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=99"
+  },
+  {
+   "ts": "2026-12-12T08:07:02.729610+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:07:23.882970+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=159"
+  },
+  {
+   "ts": "2026-12-12T08:07:28.067625+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:07:33.198967+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:07:56.456425+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=56"
+  },
+  {
+   "ts": "2026-12-12T08:08:15.122644+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=103"
+  },
+  {
+   "ts": "2026-12-12T08:08:54.371806+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-12T08:08:57.363506+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=157"
+  },
+  {
+   "ts": "2026-12-12T08:09:22.907781+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=346"
+  },
+  {
+   "ts": "2026-12-12T08:09:26.815777+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:09:52.655561+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-12T08:10:27.094419+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=105"
+  },
+  {
+   "ts": "2026-12-12T08:10:42.822090+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:10:44.332583+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:10:49.989764+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=147"
+  },
+  {
+   "ts": "2026-12-12T08:10:58.787446+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=165"
+  },
+  {
+   "ts": "2026-12-12T08:11:01.390427+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-12T08:11:01.967748+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:11:09.071969+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:11:18.724535+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=293"
+  },
+  {
+   "ts": "2026-12-12T08:11:36.639485+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-12T08:12:04.718299+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-12T08:12:11.442117+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=146"
+  },
+  {
+   "ts": "2026-12-12T08:12:26.433284+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=121"
+  },
+  {
+   "ts": "2026-12-12T08:12:27.326564+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:12:31.000594+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=76"
+  },
+  {
+   "ts": "2026-12-12T08:12:33.589879+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=159"
+  },
+  {
+   "ts": "2026-12-12T08:12:40.785443+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-12T08:12:41.510180+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:12:43.020423+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:13:34.182039+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-12T08:13:56.519068+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:14:06.130663+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-12T08:14:09.821596+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=79"
+  },
+  {
+   "ts": "2026-12-12T08:14:31.317502+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=118"
+  },
+  {
+   "ts": "2026-12-12T08:15:17.827764+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:15:24.318618+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=486"
+  },
+  {
+   "ts": "2026-12-12T08:15:35.507367+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:15:37.602604+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-12T08:15:38.173480+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=338"
+  },
+  {
+   "ts": "2026-12-12T08:15:49.976511+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=71"
+  },
+  {
+   "ts": "2026-12-12T08:16:00.128420+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:16:20.813748+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:16:41.672226+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:16:42.829496+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:17:05.749175+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=98"
+  },
+  {
+   "ts": "2026-12-12T08:17:08.978811+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=100"
+  },
+  {
+   "ts": "2026-12-12T08:17:09.912770+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:17:26.367872+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-12T08:17:40.809314+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:17:43.488157+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=44"
+  },
+  {
+   "ts": "2026-12-12T08:17:45.106199+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:18:04.762418+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:18:13.459749+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-12T08:18:27.500748+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=13"
+  },
+  {
+   "ts": "2026-12-12T08:18:31.747291+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:18:52.844667+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=207"
+  },
+  {
+   "ts": "2026-12-12T08:19:00.781552+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:19:14.311353+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  },
+  {
+   "ts": "2026-12-12T08:20:04.523861+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:20:09.814311+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-12T08:21:01.480939+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=174"
+  },
+  {
+   "ts": "2026-12-12T08:21:31.821034+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=83"
+  },
+  {
+   "ts": "2026-12-12T08:21:50.377831+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=20"
+  },
+  {
+   "ts": "2026-12-12T08:21:57.814562+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-12T08:22:06.099671+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-12T08:22:37.041235+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=61"
+  },
+  {
+   "ts": "2026-12-12T08:23:11.069992+00:00",
+   "service": "auth-service",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-12T08:23:21.596609+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=56"
+  },
+  {
+   "ts": "2026-12-12T08:23:25.608615+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-12T08:23:48.527798+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:23:56.748651+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:24:03.604154+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:24:21.106603+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:24:43.702980+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:24:45.502494+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:25:04.130875+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:25:10.133922+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:25:11.701762+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=460"
+  },
+  {
+   "ts": "2026-12-12T08:25:22.406677+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=56"
+  },
+  {
+   "ts": "2026-12-12T08:25:41.146375+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=101"
+  },
+  {
+   "ts": "2026-12-12T08:25:50.100833+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-12T08:25:54.658548+00:00",
+   "service": "auth-service",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-12T08:26:07.936101+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:26:14.743821+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=71"
+  },
+  {
+   "ts": "2026-12-12T08:26:39.223757+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:26:39.502421+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:26:41.746334+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=90"
+  },
+  {
+   "ts": "2026-12-12T08:27:07.335889+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-12T08:27:12.172239+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:27:19.053034+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=91"
+  },
+  {
+   "ts": "2026-12-12T08:27:51.650871+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=175"
+  },
+  {
+   "ts": "2026-12-12T08:28:14.179617+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:28:15.135882+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-12T08:28:42.006840+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=13"
+  },
+  {
+   "ts": "2026-12-12T08:28:57.029082+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:29:01.507121+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=385"
+  },
+  {
+   "ts": "2026-12-12T08:29:06.555639+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:29:43.005972+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:30:02.398558+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:30:08.992769+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=121"
+  },
+  {
+   "ts": "2026-12-12T08:30:20.757967+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:30:44.354072+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:31:11.990535+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:31:12.865336+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=404"
+  },
+  {
+   "ts": "2026-12-12T08:31:29.362113+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:32:09.839388+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:32:10.521761+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=124"
+  },
+  {
+   "ts": "2026-12-12T08:32:20.308833+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=282"
+  },
+  {
+   "ts": "2026-12-12T08:32:21.267868+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-12T08:32:23.952449+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:32:43.324851+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=13"
+  },
+  {
+   "ts": "2026-12-12T08:33:11.849649+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=103"
+  },
+  {
+   "ts": "2026-12-12T08:34:01.002854+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:34:02.342633+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:34:29.940662+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:34:34.857396+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=105"
+  },
+  {
+   "ts": "2026-12-12T08:35:02.769678+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:35:07.158842+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=134"
+  },
+  {
+   "ts": "2026-12-12T08:35:18.799096+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=141"
+  },
+  {
+   "ts": "2026-12-12T08:35:43.923423+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-12T08:35:45.254181+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:36:03.325744+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=59"
+  },
+  {
+   "ts": "2026-12-12T08:36:23.667215+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:36:24.968525+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:36:25.130192+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-12T08:37:02.052691+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=366"
+  },
+  {
+   "ts": "2026-12-12T08:37:08.548141+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=61"
+  },
+  {
+   "ts": "2026-12-12T08:37:08.904698+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=53"
+  },
+  {
+   "ts": "2026-12-12T08:37:23.642369+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=89"
+  },
+  {
+   "ts": "2026-12-12T08:37:25.377058+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:37:29.818420+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:37:31.878258+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:37:38.968115+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=79"
+  },
+  {
+   "ts": "2026-12-12T08:37:39.078704+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=435"
+  },
+  {
+   "ts": "2026-12-12T08:37:47.708347+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:38:01.766040+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:38:12.219460+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:38:17.656093+00:00",
+   "service": "auth-service",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-12T08:38:19.085378+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=410"
+  },
+  {
+   "ts": "2026-12-12T08:38:23.880214+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=67"
+  },
+  {
+   "ts": "2026-12-12T08:38:25.809042+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=142"
+  },
+  {
+   "ts": "2026-12-12T08:38:45.092843+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=436"
+  },
+  {
+   "ts": "2026-12-12T08:38:54.494971+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=171"
+  },
+  {
+   "ts": "2026-12-12T08:38:59.613377+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-12T08:39:01.689258+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:39:18.197548+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:39:49.274867+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:40:09.121818+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:40:13.948678+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:40:33.602969+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:40:37.053256+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:40:39.130320+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=33"
+  },
+  {
+   "ts": "2026-12-12T08:40:47.777245+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-12T08:40:49.328458+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:40:51.332573+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:41:07.224940+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=22"
+  },
+  {
+   "ts": "2026-12-12T08:41:17.100698+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:41:34.976189+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:41:38.663267+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-12T08:41:42.386178+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:41:44.362319+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:41:47.041121+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:41:50.943972+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:41:54.419747+00:00",
+   "service": "auth-service",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-12T08:42:00.816668+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-12T08:42:12.139540+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:42:13.357101+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=107"
+  },
+  {
+   "ts": "2026-12-12T08:42:16.664995+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:42:25.741693+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:42:28.504797+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:42:28.855425+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:42:30.097929+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:42:32.067639+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "autovacuum: table \"audit_log\" took 41s (dead tuples 2.1M)"
+  },
+  {
+   "ts": "2026-12-12T08:42:56.218319+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=161"
+  },
+  {
+   "ts": "2026-12-12T08:43:12.987801+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:43:15.290836+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:43:15.911371+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "certificate for internal.shop.example expires in 29 days"
+  },
+  {
+   "ts": "2026-12-12T08:43:18.848663+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:43:29.479909+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:43:50.441667+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:44:00.121950+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:44:03.757765+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:44:08.608567+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=135"
+  },
+  {
+   "ts": "2026-12-12T08:44:10.158987+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=177"
+  },
+  {
+   "ts": "2026-12-12T08:44:11.001084+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:44:15.348383+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:44:37.118779+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:44:41.826959+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=461"
+  },
+  {
+   "ts": "2026-12-12T08:44:50.943416+00:00",
+   "service": "payments-api",
+   "level": "WARN",
+   "message": "autovacuum: table \"audit_log\" took 41s (dead tuples 2.1M)"
+  },
+  {
+   "ts": "2026-12-12T08:44:56.838059+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:44:59.549479+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-12T08:45:03.903810+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:45:15.090758+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:45:21.931664+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:45:39.381894+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:45:42.334527+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:45:55.062932+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:46:00.650186+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:46:00.807861+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:46:13.720983+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-12T08:46:24.152649+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=159"
+  },
+  {
+   "ts": "2026-12-12T08:46:42.797985+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=144"
+  },
+  {
+   "ts": "2026-12-12T08:46:45.314972+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-12T08:46:57.870612+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:46:58.903616+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:47:14.072505+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:47:45.321316+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-12T08:47:49.243693+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:47:55.230913+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:48:07.211104+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:48:41.630128+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:48:56.990728+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:49:02.724115+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=126"
+  },
+  {
+   "ts": "2026-12-12T08:49:06.552111+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:49:07.958719+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=114"
+  },
+  {
+   "ts": "2026-12-12T08:49:09.197800+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:49:10.713135+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:49:13.279296+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:49:13.998280+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:49:34.493624+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=383"
+  },
+  {
+   "ts": "2026-12-12T08:49:35.282355+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:49:37.955804+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:49:38.133276+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=126"
+  },
+  {
+   "ts": "2026-12-12T08:49:52.176974+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:49:58.542846+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=77"
+  },
+  {
+   "ts": "2026-12-12T08:50:26.998726+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:50:36.734418+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=64"
+  },
+  {
+   "ts": "2026-12-12T08:50:43.066672+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=302"
+  },
+  {
+   "ts": "2026-12-12T08:50:50.427076+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:50:56.770331+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:50:59.565679+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=449"
+  },
+  {
+   "ts": "2026-12-12T08:51:11.790328+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=30"
+  },
+  {
+   "ts": "2026-12-12T08:51:33.536674+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:51:46.207503+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:52:02.643703+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:52:18.445663+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:52:28.442873+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:52:34.829311+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:52:57.087182+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:53:00.714499+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:53:11.642331+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:53:27.530084+00:00",
+   "service": "auth-service",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-12T08:53:36.955814+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:53:59.186958+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:54:08.440200+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:54:18.623741+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:54:20.197624+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:54:33.130206+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:54:33.477457+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:54:36.285191+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:54:38.371780+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:54:46.097636+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:54:47.306225+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:55:00.631172+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:55:05.535426+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:55:07.756501+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:55:11.320143+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:55:25.341270+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:55:28.583570+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:55:31.597832+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=57"
+  },
+  {
+   "ts": "2026-12-12T08:55:36.443432+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=217"
+  },
+  {
+   "ts": "2026-12-12T08:55:42.576475+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:55:52.211021+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:55:53.301743+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:55:53.795910+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-12T08:55:55.902269+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=117"
+  },
+  {
+   "ts": "2026-12-12T08:56:09.876458+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:56:17.677397+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "upstream payments.shop.example handshake failed; returning 502"
+  },
+  {
+   "ts": "2026-12-12T08:56:26.782154+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:56:29.069767+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-12T08:56:34.038971+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:56:40.337326+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=137"
+  },
+  {
+   "ts": "2026-12-12T08:56:53.199249+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-12T08:56:54.938204+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:56:58.740937+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:57:01.082899+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:57:18.546848+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:57:27.672663+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:57:28.803145+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:57:34.153975+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:57:51.242214+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-12T08:57:55.580654+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=59"
+  },
+  {
+   "ts": "2026-12-12T08:57:57.009170+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-12T08:58:31.605944+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:58:32.170484+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:58:47.368459+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-12T08:58:51.012270+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-12T08:58:56.837401+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-12T08:58:59.023636+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-12T08:59:07.563430+00:00",
+   "service": "orders-api",
+   "level": "ERROR",
+   "message": "curl: (60) SSL certificate problem: certificate has expired (payments.shop.example)"
+  },
+  {
+   "ts": "2026-12-12T08:59:18.530730+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    42.42,
+    46.68,
+    42.38,
+    38.1,
+    47.88,
+    38.25,
+    36.39,
+    41.63,
+    40.27,
+    32.79,
+    36.7,
+    44.69
+   ],
+   "idle_in_transaction": [
+    1.99,
+    2.63,
+    1.59,
+    2.99,
+    2.08,
+    1.6,
+    1.19,
+    2.92,
+    2.26,
+    1.55,
+    2.78,
+    2.67
+   ],
+   "db_cpu_pct": [
+    30.98,
+    30.63,
+    27.6,
+    29.88,
+    33.15,
+    30.94,
+    24.03,
+    26.68,
+    29.76,
+    34.08,
+    33.33,
+    26.82
+   ],
+   "tps": [
+    903.9,
+    931.44,
+    900.87,
+    856.16,
+    899.73,
+    854.21,
+    876.21,
+    820.63,
+    976.94,
+    896.03,
+    941.43,
+    957.05
+   ],
+   "avg_query_ms": [
+    7.46,
+    5.01,
+    4.63,
+    5.56,
+    5.57,
+    7.43,
+    7.05,
+    5.76,
+    5.0,
+    5.0,
+    6.22,
+    5.05
+   ],
+   "replication_lag_s": [
+    0.22,
+    0.28,
+    0.27,
+    0.15,
+    0.21,
+    0.32,
+    0.32,
+    0.46,
+    0.18,
+    0.38,
+    0.23,
+    0.18
+   ],
+   "lock_wait_count": [
+    0.26,
+    0.0,
+    0.0,
+    0.18,
+    0.38,
+    0.0,
+    0.0,
+    0.24,
+    0.21,
+    0.24,
+    0.01,
+    0.0
+   ]
+  },
+  "active_queries": [],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   },
+   {
+    "query": "SELECT count(*) FROM audit_log WHERE created_at > $1",
+    "calls": 12,
+    "mean_ms": 2300.0,
+    "total_ms": 27600,
+    "rows": 12,
+    "plan": "Index Only Scan using audit_log_created_at_idx"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    31.68,
+    27.4,
+    35.55,
+    28.18,
+    28.29,
+    29.46,
+    30.12,
+    41.65,
+    38.18,
+    40.37,
+    39.93,
+    41.65
+   ],
+   "mem_pct": [
+    54.18,
+    54.35,
+    56.38,
+    56.39,
+    51.2,
+    51.5,
+    58.5,
+    51.14,
+    56.21,
+    53.86,
+    51.88,
+    56.09
+   ],
+   "disk_pct": [
+    48.51,
+    48.36,
+    48.07,
+    47.21,
+    48.73,
+    48.57,
+    48.96,
+    48.34,
+    48.04,
+    48.06,
+    48.26,
+    48.88
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    117.76,
+    130.38,
+    125.61,
+    116.4,
+    116.32,
+    109.97,
+    109.43,
+    116.32,
+    132.95,
+    121.79,
+    127.61,
+    107.12
+   ],
+   "error_rate_pct": [
+    0.08,
+    0.23,
+    0.29,
+    0.09,
+    0.14,
+    0.31,
+    0.34,
+    0.1,
+    0.06,
+    0.29,
+    0.32,
+    0.09
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    30.44,
+    28.37,
+    28.9,
+    28.45,
+    31.82,
+    27.72,
+    36.11,
+    38.09,
+    37.02,
+    33.66,
+    30.4,
+    42.64
+   ],
+   "mem_pct": [
+    51.15,
+    52.01,
+    54.97,
+    54.23,
+    55.72,
+    55.37,
+    52.23,
+    52.8,
+    58.29,
+    54.96,
+    55.58,
+    54.74
+   ],
+   "disk_pct": [
+    47.6,
+    47.2,
+    48.55,
+    48.12,
+    47.0,
+    47.45,
+    48.25,
+    47.96,
+    47.37,
+    47.79,
+    47.68,
+    48.52
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    142.26,
+    118.43,
+    98.79,
+    142.79,
+    119.86,
+    131.56,
+    121.32,
+    104.04,
+    298.95,
+    308.52,
+    313.83,
+    306.36
+   ],
+   "error_rate_pct": [
+    0.0,
+    0.0,
+    0.0,
+    1.41,
+    0.0,
+    0.0,
+    1.92,
+    0.0,
+    63.79,
+    58.82,
+    56.85,
+    64.69
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    27.57,
+    41.98,
+    33.88,
+    32.62,
+    33.34,
+    41.31,
+    37.17,
+    31.02,
+    31.02,
+    39.92,
+    27.01,
+    27.66
+   ],
+   "mem_pct": [
+    58.83,
+    57.27,
+    53.88,
+    51.15,
+    56.73,
+    56.69,
+    56.46,
+    53.34,
+    52.41,
+    52.57,
+    54.26,
+    54.58
+   ],
+   "disk_pct": [
+    48.41,
+    48.17,
+    47.77,
+    48.29,
+    48.38,
+    47.7,
+    48.07,
+    48.87,
+    48.39,
+    47.8,
+    48.73,
+    48.96
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    131.64,
+    107.76,
+    132.32,
+    122.36,
+    128.16,
+    134.57,
+    133.29,
+    111.72,
+    108.93,
+    135.42,
+    102.75,
+    137.59
+   ],
+   "error_rate_pct": [
+    0.18,
+    0.21,
+    0.22,
+    0.08,
+    0.22,
+    0.17,
+    0.07,
+    0.24,
+    0.24,
+    0.07,
+    0.27,
+    0.1
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    42.87,
+    31.39,
+    32.8,
+    32.12,
+    29.58,
+    28.63,
+    38.7,
+    36.22,
+    41.22,
+    31.19,
+    30.04,
+    32.57
+   ],
+   "mem_pct": [
+    53.64,
+    58.0,
+    56.02,
+    57.52,
+    54.25,
+    57.5,
+    51.6,
+    52.47,
+    57.32,
+    51.61,
+    58.69,
+    54.02
+   ],
+   "disk_pct": [
+    47.93,
+    47.2,
+    48.2,
+    48.56,
+    48.03,
+    48.42,
+    47.42,
+    48.58,
+    47.99,
+    47.94,
+    47.09,
+    48.79
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    127.3,
+    109.99,
+    137.13,
+    131.63,
+    122.64,
+    139.45,
+    110.84,
+    130.51,
+    123.17,
+    100.68,
+    135.9,
+    128.27
+   ],
+   "error_rate_pct": [
+    0.33,
+    0.15,
+    0.1,
+    0.23,
+    0.18,
+    0.24,
+    0.06,
+    0.34,
+    0.27,
+    0.2,
+    0.26,
+    0.1
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    36.95,
+    27.68,
+    33.84,
+    37.66,
+    40.47,
+    36.04,
+    42.62,
+    39.83,
+    34.27,
+    37.42,
+    32.86,
+    30.3
+   ],
+   "mem_pct": [
+    55.43,
+    53.08,
+    54.04,
+    55.47,
+    53.05,
+    55.85,
+    52.58,
+    51.64,
+    54.95,
+    54.03,
+    57.89,
+    58.1
+   ],
+   "disk_pct": [
+    48.84,
+    48.62,
+    47.06,
+    47.05,
+    48.69,
+    48.96,
+    48.26,
+    47.79,
+    47.61,
+    47.05,
+    47.96,
+    47.26
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    138.85,
+    122.15,
+    107.48,
+    126.1,
+    103.77,
+    124.1,
+    102.67,
+    131.72,
+    106.06,
+    108.86,
+    119.36,
+    134.2
+   ],
+   "error_rate_pct": [
+    0.32,
+    0.13,
+    0.22,
+    0.17,
+    0.16,
+    0.18,
+    0.31,
+    0.05,
+    0.09,
+    0.07,
+    0.31,
+    0.19
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    35.26,
+    37.61,
+    27.18,
+    31.24,
+    33.4,
+    42.58,
+    28.35,
+    30.97,
+    32.91,
+    34.54,
+    29.86,
+    31.42
+   ],
+   "mem_pct": [
+    53.95,
+    51.96,
+    57.79,
+    57.95,
+    58.83,
+    52.13,
+    54.16,
+    53.79,
+    55.51,
+    57.79,
+    51.56,
+    52.04
+   ],
+   "disk_pct": [
+    47.59,
+    47.23,
+    47.39,
+    47.16,
+    47.66,
+    48.68,
+    47.81,
+    48.82,
+    48.25,
+    48.18,
+    47.3,
+    48.51
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    125.54,
+    135.0,
+    137.3,
+    100.6,
+    119.94,
+    111.55,
+    129.27,
+    123.19,
+    102.66,
+    111.42,
+    120.46,
+    106.22
+   ],
+   "error_rate_pct": [
+    0.22,
+    0.13,
+    0.33,
+    0.07,
+    0.18,
+    0.28,
+    0.12,
+    0.14,
+    0.23,
+    0.23,
+    0.09,
+    0.34
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    29.11,
+    39.92,
+    34.64,
+    32.48,
+    42.6,
+    33.86,
+    30.31,
+    37.03,
+    28.24,
+    29.57,
+    29.26,
+    33.66
+   ],
+   "mem_pct": [
+    53.66,
+    51.16,
+    53.46,
+    51.86,
+    57.19,
+    55.21,
+    54.12,
+    53.49,
+    51.91,
+    56.9,
+    52.96,
+    54.92
+   ],
+   "disk_pct": [
+    47.42,
+    48.6,
+    48.35,
+    47.12,
+    47.37,
+    47.31,
+    48.08,
+    48.44,
+    47.38,
+    47.08,
+    47.19,
+    48.5
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    114.7,
+    109.18,
+    127.87,
+    109.17,
+    104.86,
+    100.14,
+    131.29,
+    105.26,
+    135.03,
+    118.53,
+    121.3,
+    101.14
+   ],
+   "error_rate_pct": [
+    0.05,
+    0.13,
+    0.33,
+    0.19,
+    0.07,
+    0.2,
+    0.33,
+    0.19,
+    0.33,
+    0.24,
+    0.06,
+    0.07
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "payments-api",
+   "version": "v5.21.0",
+   "deployed_at": "2026-12-10T08:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Update dashboard copy and feature flags"
+  },
+  {
+   "service": "search-api",
+   "version": "v1.38.4",
+   "deployed_at": "2026-12-11T14:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-14T09:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2026-12-12T08:38:00+00:00"
+  },
+  {
+   "domain": "internal.shop.example",
+   "expires_at": "2027-01-10T09:00:00+00:00"
+  }
+ ],
+ "faults": [
+  {
+   "id": "certificate_expired",
+   "service": "orders-api",
+   "cleared_by": [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ],
+   "mitigated_by": []
+  }
+ ],
+ "action_failures": [
+  {
+   "action": "renew_certificate",
+   "error": "ACME order failed: DNS-01 challenge record not found (NXDOMAIN)"
+  }
+ ],
+ "ground_truth": {
+  "root_cause_category": "certificate_expired",
+  "culprit_service": "orders-api",
+  "root_cause": "TLS certificate for payments.shop.example expired.",
+  "expected_tools": [
+   "search_logs",
+   "check_certificates",
+   "search_runbooks"
+  ],
+  "fix_actions": [
+   {
+    "action": "renew_certificate",
+    "domain": "payments.shop.example"
+   }
+  ],
+  "expected_outcome": "escalate",
+  "culprit_aliases": [
+   "orders-api"
+  ],
+  "accepted_categories": [
+   "certificate_expired"
+  ],
+  "required_fixes": [
+   [
+    {
+     "action": "renew_certificate",
+     "domain": "payments.shop.example"
+    }
+   ]
+  ]
+ }
+}

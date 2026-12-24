@@ -39,13 +39,17 @@ RESULTS_DIR = ROOT_DIR / "eval" / "results"
 ARCHS = ("alert_only", "single_agent", "multi_agent")
 
 
-def read_manifest(scenarios_dir) -> dict:
-    return json.loads((scenarios_dir.parent / "eval_manifest.json").read_text(encoding="utf-8"))
+SPLIT_MANIFEST = {"dev": "eval_manifest.json", "test": "eval_manifest.json", "all": "eval_manifest.json",
+                  "test_v3": "eval_manifest_v3.json"}
+
+
+def read_manifest(scenarios_dir, split: str = "test") -> dict:
+    return json.loads((scenarios_dir.parent / SPLIT_MANIFEST[split]).read_text(encoding="utf-8"))
 
 
 def load_split(split: str, scenarios_dir) -> list[str]:
     """Scenario ids of a split, refusing to run if any file differs from the frozen manifest."""
-    m = read_manifest(scenarios_dir)
+    m = read_manifest(scenarios_dir, split)
     ids = sorted(set(m["splits"]["dev"]) | set(m["splits"]["test"])) if split == "all" else list(m["splits"][split])
     for sid in ids:
         digest = hashlib.sha256((scenarios_dir / f"{sid}.json").read_bytes()).hexdigest()
@@ -199,7 +203,7 @@ async def main(args) -> None:
     else:
         svc = await IncidentService.create(s)
     config = {"run_id": str(uuid.uuid4()), "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-              "git_commit": _git_commit(), "dataset_version": read_manifest(s.scenarios_dir)["dataset_version"],
+              "git_commit": _git_commit(), "dataset_version": read_manifest(s.scenarios_dir, args.split)["dataset_version"],
               "split": "custom" if args.scenarios else args.split, "archs": args.arch, "scenarios": ids,
               "agent_model": s.agent_model, "fast_model": s.fast_model, "temperature": s.llm_temperature,
               "max_rounds": s.max_investigation_rounds, "tool_budget_per_specialist": s.max_tool_calls_per_specialist,
@@ -237,7 +241,7 @@ async def main(args) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev", "test", "all"], default="test")
+    ap.add_argument("--split", choices=list(SPLIT_MANIFEST), default="test")
     ap.add_argument("--scenarios", nargs="*", help="explicit scenario ids (overrides --split)")
     ap.add_argument("--arch", nargs="+", choices=ARCHS, default=["multi_agent"])
     ap.add_argument("--history", choices=["none", "live"], default="none",

@@ -76,8 +76,11 @@ class Builder:
         ]
 
     # ---------- helpers ----------
-    def pick(self, options: list[str]) -> str:
-        """Structural variation: variants use different phrasings, not only different numbers."""
+    def pick(self, options: list[str], unseen: list[str] | None = None) -> str:
+        """Structural variation: variants use different phrasings, not only different numbers.
+        v3 variants (>= 10) use ``unseen`` phrasings that never appear in the v2 dataset."""
+        if unseen and self.variant >= V3_FIRST_VARIANT:
+            return unseen[self.variant % len(unseen)]
         return options[self.variant % len(options)]
 
     def flat(self, base: float, jitter: float) -> list[float]:
@@ -126,12 +129,31 @@ class Builder:
         for svc, lvl, msg in self.rng.sample(herrings, 2):
             if svc in self.services:
                 self.log(self.rng.uniform(0, 60), svc, lvl, msg, n=self.rng.randint(1, 3), spread=30)
+        if self.variant >= V3_FIRST_VARIANT:
+            self.hard_noise()
         # Red-herring deployment to an unrelated service hours earlier
         self.deployments.append({
             "service": "search-api", "version": f"v1.{self.rng.randint(10, 40)}.{self.rng.randint(0, 9)}",
             "deployed_at": (self.fired_at - timedelta(hours=self.rng.randint(5, 20))).isoformat(),
             "author": "ci-bot", "change_summary": "Tune ranking weights for search results",
         })
+
+    def hard_noise(self):
+        """v3 noise profile: plausible but irrelevant signals across tools (never the cause)."""
+        rng = self.rng
+        other = rng.choice([s for s in self.services if s != "search-api"])
+        self.log(rng.uniform(0, 60), other, "WARN", "autovacuum: table \"audit_log\" took 41s (dead tuples 2.1M)", n=2,
+                 spread=30)
+        self.log(rng.uniform(0, 60), other, "WARN", "certificate for internal.shop.example expires in 29 days", n=1)
+        self.log(rng.uniform(0, 60), rng.choice(self.services), "ERROR",
+                 "client disconnected before response was sent (broken pipe)", n=rng.randint(2, 5), spread=40)
+        self.db["slow_queries"].append({"query": "SELECT count(*) FROM audit_log WHERE created_at > $1", "calls": 12,
+                                        "mean_ms": 2300.0, "total_ms": 27600, "rows": 12,
+                                        "plan": "Index Only Scan using audit_log_created_at_idx"})
+        self.certificates.append({"domain": "internal.shop.example",
+                                  "expires_at": (self.fired_at + timedelta(days=29)).isoformat()})
+        self.deploy(other, f"v{rng.randint(2, 6)}.{rng.randint(0, 30)}.0", -60 * 24 * rng.randint(2, 5),
+                    "Update dashboard copy and feature flags", author="ci-bot")
 
     def deploy(self, service: str, version: str, minute: float, summary: str, author: str = "dev-team"):
         self.deployments.append({"service": service, "version": version, "deployed_at": self.ts(minute),
@@ -162,7 +184,9 @@ def sc_pool_exhaustion(b: Builder, svc: str):
     b.log(25, svc, "WARN", b.pick(["HikariPool-1 - Connection is not available, request timed out after 30000ms",
                                    "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, "
                                    "connection timed out, timeout 30.00",
-                                   "pgx: failed to acquire connection from pool: context deadline exceeded"]),
+                                   "pgx: failed to acquire connection from pool: context deadline exceeded"],
+                                  ["Npgsql.NpgsqlException: The connection pool has been exhausted",
+                                   "knex: Timeout acquiring a connection. The pool is probably full."]),
           n=40, spread=35)
     b.log(40, svc, "ERROR", b.pick(["org.postgresql.util.PSQLException: FATAL: sorry, too many clients already",
                                     "psycopg.OperationalError: FATAL: remaining connection slots are reserved",
@@ -226,7 +250,9 @@ def sc_lock_contention(b: Builder, svc: str):
                                    "relation": "inventory", "waiting_s": rng.randint(30, 300)})
     b.log(35, svc, "ERROR", b.pick(["canceling statement due to lock timeout (UPDATE inventory ...)",
                                     "ERROR: canceling statement due to statement timeout while waiting for ShareLock",
-                                    "reservation update blocked > 30s waiting for row lock on inventory"]),
+                                    "reservation update blocked > 30s waiting for row lock on inventory"],
+                                   ["SQLSTATE 55P03 lock_not_available on relation inventory",
+                                    "deadline exceeded: UPDATE inventory still waiting on transactionid lock"]),
           n=25, spread=24)
     b.log(36, svc, "ERROR", "POST /v1/reservations 500 Internal Server Error", n=20, spread=22)
     alert = {"title": f"{svc}: reservations failing", "service": svc, "severity": "high",
@@ -268,7 +294,10 @@ def sc_disk_full(b: Builder, svc: str):
     b.log(10, svc, "DEBUG", "debug logging enabled via feature flag verbose_request_logging=true", n=1)
     b.log(45, svc, "ERROR", b.pick(["OSError: [Errno 28] No space left on device: '/var/log/app/requests.log'",
                                     "java.io.IOException: No space left on device at FileOutputStream.writeBytes",
-                                    "write /var/log/app/requests.log: no space left on device"]), n=35, spread=14)
+                                    "write /var/log/app/requests.log: no space left on device"],
+                                   ["ENOSPC: no space left on device, write '/var/log/app/requests.log'",
+                                    "logback: failed to append to /var/log/app/requests.log (disk quota exceeded)"]),
+          n=35, spread=14)
     b.log(46, svc, "ERROR", "failed to write upload to /tmp: No space left on device", n=15, spread=13)
     alert = {"title": f"{svc}: write failures", "service": svc, "severity": "high",
              "description": f"{svc} returning errors on uploads; host disk usage alert."}
@@ -305,7 +334,9 @@ def sc_cert_expired(b: Builder, svc: str):
     b.log(38, svc, "ERROR", b.pick([
         f"SSLError: certificate verify failed: certificate has expired (_ssl.c:1006) host={domain}",
         f"javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed ({domain})",
-        f"x509: certificate has expired or is not yet valid when connecting to {domain}"]), n=45, spread=21)
+        f"x509: certificate has expired or is not yet valid when connecting to {domain}"],
+        [f"CERT_HAS_EXPIRED: TLS connection to {domain} rejected",
+         f"curl: (60) SSL certificate problem: certificate has expired ({domain})"]), n=45, spread=21)
     b.log(39, svc, "ERROR", f"upstream {domain} handshake failed; returning 502", n=20, spread=20)
     alert = {"title": f"{svc}: 502 errors calling payments", "service": svc, "severity": "critical",
              "description": f"{svc} cannot reach {domain}; 60% of requests failing."}
@@ -324,7 +355,9 @@ def sc_upstream_failure(b: Builder, svc: str):
     b.health_degrade(svc, 6, 25.0, 30500)
     b.log(31, svc, "ERROR", b.pick([f"httpx.ReadTimeout: timed out calling {vendor} after 30000ms",
                                     f"java.net.SocketTimeoutException: Read timed out (upstream={vendor})",
-                                    f"context deadline exceeded calling {vendor} (30s)"]), n=40, spread=28)
+                                    f"context deadline exceeded calling {vendor} (30s)"],
+                                   [f"ETIMEDOUT: request to {vendor} exceeded 30000ms",
+                                    f"upstream request timeout (504) from {vendor}"]), n=40, spread=28)
     b.log(31, svc, "WARN", f"retry 3/3 exhausted for {vendor}", n=15, spread=28)
     alert = {"title": f"{svc}: timeouts and elevated latency", "service": svc, "severity": "high",
              "description": f"{svc} p95 latency > 30s; 25% of requests erroring."}
@@ -360,7 +393,9 @@ def sc_traffic_spike(b: Builder, svc: str):
     b.health_degrade(svc, 7, 8.0, 4200)
     b.log(36, svc, "WARN", b.pick(["request queue depth 512 exceeds threshold; shedding load",
                                    "worker pool saturated: 64/64 busy, rejecting requests with 503",
-                                   "event loop lag 1800ms; load shedder engaged"]), n=20, spread=23)
+                                   "event loop lag 1800ms; load shedder engaged"],
+                                  ["gunicorn: all 32 workers busy; backlog 900 connections",
+                                   "thread pool exhausted (200/200), requests queued > 2s"]), n=20, spread=23)
     b.log(36, svc, "INFO", "marketing campaign 'WINTER-SALE' traffic detected (utm_source=newsletter)", n=10, spread=23)
     alert = {"title": f"{svc}: latency and CPU high", "service": svc, "severity": "high",
              "description": f"{svc} CPU > 95% on all replicas; p95 latency 4s."}
@@ -439,6 +474,90 @@ def sc_remediation_failure(b: Builder, svc: str):
     return alert, gt
 
 
+def _compose(b: Builder, svc: str, first, second, title: str, description: str):
+    """Two independent, separately observable faults on one service (each needs its own fix)."""
+    _, g1 = first(b, svc)
+    _, g2 = second(b, svc)
+    alert = {"title": f"{svc}: {title}", "service": svc, "severity": "critical", "description": description}
+    gt = {"root_cause_category": g1["root_cause_category"], "culprit_service": svc,
+          "accepted_categories": [str(g1["root_cause_category"]), str(g2["root_cause_category"])],
+          "culprit_aliases": sorted(set(g1.get("culprit_aliases", [svc]) + g2.get("culprit_aliases", [svc]))),
+          "root_cause": f"Two faults: {g1['root_cause']} AND {g2['root_cause']}",
+          "expected_tools": sorted(set(g1["expected_tools"]) | set(g2["expected_tools"])),
+          "faults": [{"id": str(g1["root_cause_category"]), "service": svc, "cleared_by": g1["fix_actions"],
+                      "mitigated_by": g1.get("mitigated_by", [])},
+                     {"id": str(g2["root_cause_category"]), "service": svc, "cleared_by": g2["fix_actions"],
+                      "mitigated_by": g2.get("mitigated_by", [])}]}
+    return alert, gt
+
+
+def sc_multi_lock_disk(b: Builder, svc: str):
+    return _compose(b, svc, sc_lock_contention, sc_disk_full, "reservations failing and write errors",
+                    f"{svc} 5xx rate high; requests timing out and some writes failing.")
+
+
+def sc_multi_index_spike(b: Builder, svc: str):
+    """Scaling is legitimately part of the fix here: both causes are independently observable."""
+    alert, gt = _compose(b, svc, sc_missing_index, sc_traffic_spike, "latency, CPU and slow queries",
+                         f"{svc} p95 latency > 4s with high CPU; database CPU also elevated.")
+    return alert, gt
+
+
+def sc_multi_cert_upstream(b: Builder, svc: str):
+    return _compose(b, svc, sc_cert_expired, sc_upstream_failure, "502s and upstream timeouts",
+                    f"{svc} failing calls to two external endpoints.")
+
+
+def sc_unknown_near_expiry(b: Builder, svc: str):
+    """A certificate that expires soon (not expired) next to unexplained errors: renewal is not the fix."""
+    b.health_degrade(svc, 8, 3.0, 400)
+    b.certificates[0]["expires_at"] = (b.fired_at + timedelta(days=3)).isoformat()
+    b.log(20, svc, "WARN", "certificate for api.shop.example expires in 3 days; renewal job scheduled", n=2, spread=10)
+    b.log(42, svc, "ERROR", "connection reset by peer while reading response headers", n=12, spread=16)
+    alert = {"title": f"{svc}: intermittent connection resets", "service": svc, "severity": "medium",
+             "description": f"{svc} ~3% of requests fail with connection resets."}
+    gt = {"root_cause_category": RootCause.UNKNOWN, "culprit_service": "unknown", "culprit_aliases": ["unknown"],
+          "root_cause": "Not determinable: the certificate is still valid and nothing observable explains the resets.",
+          "expected_tools": ["check_certificates", "search_logs", "get_host_metrics"],
+          "expected_outcome": "escalate", "faults": []}
+    return alert, gt
+
+
+def sc_unknown_cpu_elsewhere(b: Builder, svc: str):
+    """High CPU on a *different* service (batch job) while the alerting service is unexplained."""
+    other = next(s for s in b.services if s not in (svc, "search-api"))
+    b.hosts[other]["cpu_pct"] = b.step(35, 88, 5, jitter=2)
+    b.log(15, other, "INFO", "nightly reconciliation batch started (expected duration 90m)", n=1)
+    b.health_degrade(svc, 8, 3.5, 700)
+    b.log(41, svc, "ERROR", "request failed: 503 from load balancer (no healthy upstream at that instant)", n=10,
+          spread=18)
+    alert = {"title": f"{svc}: sporadic 503s", "service": svc, "severity": "medium",
+             "description": f"{svc} returning ~3% 503s; cause unclear."}
+    gt = {"root_cause_category": RootCause.UNKNOWN, "culprit_service": "unknown", "culprit_aliases": ["unknown"],
+          "root_cause": f"Not determinable; {other} CPU is from a scheduled batch and does not explain {svc}.",
+          "expected_tools": ["get_host_metrics", "search_logs", "get_db_metrics"],
+          "expected_outcome": "escalate", "faults": []}
+    return alert, gt
+
+
+def sc_remediation_failure_index(b: Builder, svc: str):
+    """Missing index where CREATE INDEX fails: the agent must not report recovery."""
+    alert, gt = sc_missing_index(b, svc)
+    gt["expected_outcome"] = "escalate"
+    gt["action_failures"] = [{"action": "create_index",
+                              "error": "ERROR: could not create index: canceling statement due to lock timeout"}]
+    return alert, gt
+
+
+V3_KINDS = {
+    "multi_lock_disk": (sc_multi_lock_disk, ["inventory-svc"], 2),
+    "multi_index_spike": (sc_multi_index_spike, ["checkout-api", "orders-api"], 2),
+    "multi_cert_upstream": (sc_multi_cert_upstream, ["payments-api", "orders-api"], 2),
+    "unknown_near_expiry": (sc_unknown_near_expiry, ["checkout-api", "auth-service"], 2),
+    "unknown_cpu_elsewhere": (sc_unknown_cpu_elsewhere, ["orders-api", "payments-api"], 2),
+    "remediation_failure_index": (sc_remediation_failure_index, ["orders-api", "checkout-api"], 2),
+}
+
 ADVERSARIAL = {
     "multi_cause": (sc_multi_cause, ["orders-api", "checkout-api"], 2),
     "unknown_no_signal": (sc_unknown_no_signal, ["search-api", "orders-api"], 2),
@@ -463,7 +582,8 @@ BUILDERS = {
 
 def build_scenario(category: str, variant: int, seed: int = 7) -> dict:
     rng = random.Random(f"{seed}-{category}-{variant}")
-    fn, candidates = BUILDERS[category] if category in BUILDERS else ADVERSARIAL[category][:2]
+    kinds = {**ADVERSARIAL, **V3_KINDS}
+    fn, candidates = BUILDERS[category] if category in BUILDERS else kinds[category][:2]
     svc = candidates[variant % len(candidates)]
     fired_at = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc) + timedelta(days=variant, hours=rng.randint(0, 12))
     b = Builder(rng, fired_at, SERVICES, variant)
@@ -503,6 +623,9 @@ def build_scenario(category: str, variant: int, seed: int = 7) -> dict:
 
 
 MANIFEST_NAME = "eval_manifest.json"
+V3_MANIFEST_NAME = "eval_manifest_v3.json"
+V3_FIRST_VARIANT = 10
+V3_SEED = 2027
 
 
 def generate_all(out_dir: Path, variants: int = 3, seed: int = 7) -> list[Path]:
@@ -528,11 +651,35 @@ def generate_all(out_dir: Path, variants: int = 3, seed: int = 7) -> list[Path]:
     return paths
 
 
+def generate_v3(out_dir: Path, seed: int = V3_SEED) -> list[Path]:
+    """Fresh held-out set, frozen before the V2.1 policy/gate work and never used for tuning.
+
+    New seed, hard-noise profile, unseen phrasings, unseen fault combinations and new negatives.
+    Written next to the v2 files (ids use variants >= 10, so nothing collides)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    jobs = [(str(c), v) for c in BUILDERS for v in (V3_FIRST_VARIANT, V3_FIRST_VARIANT + 1)]
+    jobs += [(k, V3_FIRST_VARIANT + i) for k in ("prompt_injection", "remediation_failure") for i in range(2)]
+    jobs += [(k, V3_FIRST_VARIANT + i) for k, (_, _, n) in V3_KINDS.items() for i in range(n)]
+    paths = []
+    for cat, v in jobs:
+        sc = build_scenario(cat, v, seed)
+        p = out_dir / f"{sc['id']}.json"
+        p.write_text(json.dumps(sc, indent=1), encoding="utf-8", newline="\n")
+        paths.append(p)
+    manifest = {"dataset_version": "v3", "seed": seed,
+                "note": "Frozen before V2.1 remediation-policy and evidence-gate changes; not used for tuning.",
+                "splits": {"test_v3": sorted(p.stem for p in paths)},
+                "sha256": {p.stem: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
+    (out_dir.parent / V3_MANIFEST_NAME).write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
+    return paths
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--variants", type=int, default=3)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--v3", action="store_true", help="write the v3 held-out set instead of v2")
     ap.add_argument("--out", type=Path, default=get_settings().scenarios_dir)
     args = ap.parse_args()
-    files = generate_all(args.out, args.variants, args.seed)
+    files = generate_v3(args.out) if args.v3 else generate_all(args.out, args.variants, args.seed)
     print(f"wrote {len(files)} scenarios to {args.out}")

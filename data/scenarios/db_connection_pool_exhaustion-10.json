@@ -1,0 +1,2846 @@
+{
+ "id": "db_connection_pool_exhaustion-10",
+ "category": "db_connection_pool_exhaustion",
+ "alert": {
+  "title": "checkout-api: 5xx error rate above 30%",
+  "service": "checkout-api",
+  "severity": "critical",
+  "description": "Error rate on checkout-api crossed 30% for 10 minutes; p95 latency > 5s.",
+  "fired_at": "2026-12-11T10:00:00+00:00"
+ },
+ "services": [
+  "checkout-api",
+  "orders-api",
+  "payments-api",
+  "auth-service",
+  "inventory-svc",
+  "search-api",
+  "notification-worker"
+ ],
+ "logs": [
+  {
+   "ts": "2026-12-11T09:00:10.271366+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=163"
+  },
+  {
+   "ts": "2026-12-11T09:00:33.692052+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=72"
+  },
+  {
+   "ts": "2026-12-11T09:00:33.913893+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:00:54.941365+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=266"
+  },
+  {
+   "ts": "2026-12-11T09:01:03.793080+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=411"
+  },
+  {
+   "ts": "2026-12-11T09:01:19.563077+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=377"
+  },
+  {
+   "ts": "2026-12-11T09:01:24.962025+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-11T09:01:31.112370+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:02:07.941963+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=338"
+  },
+  {
+   "ts": "2026-12-11T09:02:20.251486+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=131"
+  },
+  {
+   "ts": "2026-12-11T09:02:38.835743+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:02:39.227827+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:02:45.779645+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=129"
+  },
+  {
+   "ts": "2026-12-11T09:02:49.422689+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:02:59.206310+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:03:10.286682+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "certificate for internal.shop.example expires in 29 days"
+  },
+  {
+   "ts": "2026-12-11T09:03:11.052973+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=424"
+  },
+  {
+   "ts": "2026-12-11T09:03:39.829890+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:03:40.626174+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=70"
+  },
+  {
+   "ts": "2026-12-11T09:03:45.148044+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:03:45.797815+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:03:46.003701+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:03:56.164656+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:03:59.416014+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:04:06.333518+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=174"
+  },
+  {
+   "ts": "2026-12-11T09:04:16.594077+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:04:44.593980+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:04:47.953820+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:04:49.988472+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=480"
+  },
+  {
+   "ts": "2026-12-11T09:04:51.792912+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:05:15.865474+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=290"
+  },
+  {
+   "ts": "2026-12-11T09:05:26.395090+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:05:27.523328+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=347"
+  },
+  {
+   "ts": "2026-12-11T09:05:42.488237+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=111"
+  },
+  {
+   "ts": "2026-12-11T09:05:47.367819+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=136"
+  },
+  {
+   "ts": "2026-12-11T09:06:05.582212+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=109"
+  },
+  {
+   "ts": "2026-12-11T09:06:27.634246+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:06:37.979860+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=336"
+  },
+  {
+   "ts": "2026-12-11T09:06:55.427388+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:07:07.686494+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=276"
+  },
+  {
+   "ts": "2026-12-11T09:07:11.890906+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:07:56.727283+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:08:08.527188+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:08:27.032453+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=126"
+  },
+  {
+   "ts": "2026-12-11T09:08:38.343710+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:08:47.200139+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=66"
+  },
+  {
+   "ts": "2026-12-11T09:09:07.086448+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=239"
+  },
+  {
+   "ts": "2026-12-11T09:09:15.600033+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=313"
+  },
+  {
+   "ts": "2026-12-11T09:10:35.776306+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:10:54.853762+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:10:57.312655+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:11:00.573377+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:11:16.168455+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=147"
+  },
+  {
+   "ts": "2026-12-11T09:12:06.914966+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:12:40.141340+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:12:47.566800+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "autovacuum: table \"audit_log\" took 41s (dead tuples 2.1M)"
+  },
+  {
+   "ts": "2026-12-11T09:13:22.332404+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=165"
+  },
+  {
+   "ts": "2026-12-11T09:14:07.613896+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=251"
+  },
+  {
+   "ts": "2026-12-11T09:15:07.888916+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=33"
+  },
+  {
+   "ts": "2026-12-11T09:15:14.978934+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=57"
+  },
+  {
+   "ts": "2026-12-11T09:15:25.145964+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:16:23.414272+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:17:02.353553+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:18:46.022923+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:19:01.273393+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:19:13.616137+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=20"
+  },
+  {
+   "ts": "2026-12-11T09:19:20.298799+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:19:30.299991+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=87"
+  },
+  {
+   "ts": "2026-12-11T09:19:38.770075+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=284"
+  },
+  {
+   "ts": "2026-12-11T09:19:44.089078+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:19:53.460694+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-11T09:20:08.027610+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:20:09.463999+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=69"
+  },
+  {
+   "ts": "2026-12-11T09:20:27.505332+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:20:41.977280+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=74"
+  },
+  {
+   "ts": "2026-12-11T09:20:47.590706+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:20:50.691988+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:21:01.717643+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=262"
+  },
+  {
+   "ts": "2026-12-11T09:21:12.775256+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-11T09:21:15.161170+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=43"
+  },
+  {
+   "ts": "2026-12-11T09:21:17.590804+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:21:34.499745+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-11T09:21:59.486922+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:22:01.445549+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-11T09:22:46.581536+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=178"
+  },
+  {
+   "ts": "2026-12-11T09:23:17.487397+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-11T09:23:34.931382+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:23:45.692759+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=492"
+  },
+  {
+   "ts": "2026-12-11T09:23:46.716122+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:23:57.290579+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=65"
+  },
+  {
+   "ts": "2026-12-11T09:23:58.666299+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-11T09:24:16.179902+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:24:36.909745+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=41"
+  },
+  {
+   "ts": "2026-12-11T09:24:44.593077+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-11T09:25:13.794223+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:25:15.015131+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=44"
+  },
+  {
+   "ts": "2026-12-11T09:25:26.788007+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:25:27.901662+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=190"
+  },
+  {
+   "ts": "2026-12-11T09:25:29.049862+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:25:36.430760+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=338"
+  },
+  {
+   "ts": "2026-12-11T09:25:53.995755+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=447"
+  },
+  {
+   "ts": "2026-12-11T09:26:11.032342+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:26:13.490103+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:26:18.625955+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  },
+  {
+   "ts": "2026-12-11T09:26:26.235418+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=355"
+  },
+  {
+   "ts": "2026-12-11T09:26:58.019156+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:27:02.796588+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:27:06.381556+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:27:23.508087+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=101"
+  },
+  {
+   "ts": "2026-12-11T09:27:29.772678+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:27:42.944169+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:27:43.853705+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=169"
+  },
+  {
+   "ts": "2026-12-11T09:27:54.531389+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:27:56.325628+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.90"
+  },
+  {
+   "ts": "2026-12-11T09:27:57.008460+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:28:18.151292+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-11T09:28:38.500556+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:28:39.120045+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:29:02.641652+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "transaction not committed before handler returned (missing commit in finally block?)"
+  },
+  {
+   "ts": "2026-12-11T09:29:13.884484+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:29:14.844640+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:29:45.103439+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:29:48.367129+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:30:07.065883+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=271"
+  },
+  {
+   "ts": "2026-12-11T09:30:11.305079+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=315"
+  },
+  {
+   "ts": "2026-12-11T09:30:50.682907+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=160"
+  },
+  {
+   "ts": "2026-12-11T09:31:01.643087+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:31:03.489471+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:31:04.703550+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "retrying email send to provider (attempt 2/5)"
+  },
+  {
+   "ts": "2026-12-11T09:31:09.749197+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:31:10.153131+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:31:46.148038+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:31:58.957609+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=337"
+  },
+  {
+   "ts": "2026-12-11T09:32:26.351517+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=96"
+  },
+  {
+   "ts": "2026-12-11T09:32:35.681639+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:32:37.829283+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:32:48.002763+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:32:57.921091+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-11T09:33:08.403968+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-11T09:33:13.716390+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:33:19.597286+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:33:22.512765+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:33:32.541464+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:33:37.464106+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=39"
+  },
+  {
+   "ts": "2026-12-11T09:33:59.482299+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:34:16.317363+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:34:23.094867+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:34:23.153396+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:34:42.040363+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:35:03.488719+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=276"
+  },
+  {
+   "ts": "2026-12-11T09:35:27.034622+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=23"
+  },
+  {
+   "ts": "2026-12-11T09:35:49.958395+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:36:09.417219+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=51"
+  },
+  {
+   "ts": "2026-12-11T09:36:12.726574+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:36:23.198617+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:36:35.729712+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:36:40.609504+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:36:42.967586+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=263"
+  },
+  {
+   "ts": "2026-12-11T09:37:10.582849+00:00",
+   "service": "notification-worker",
+   "level": "WARN",
+   "message": "autovacuum: table \"audit_log\" took 41s (dead tuples 2.1M)"
+  },
+  {
+   "ts": "2026-12-11T09:37:34.692390+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:37:46.608901+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:37:48.884792+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:38:09.955465+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=85"
+  },
+  {
+   "ts": "2026-12-11T09:38:21.120226+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:38:49.495942+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:39:09.679061+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:39:36.103737+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=116"
+  },
+  {
+   "ts": "2026-12-11T09:39:43.130901+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:40:23.347240+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:40:38.551962+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:40:48.870868+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:40:49.006875+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:41:03.141303+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-11T09:41:19.699368+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:41:22.131511+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:41:27.782823+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:41:34.746946+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:41:39.444244+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:41:41.366194+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:41:51.955595+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:42:06.082492+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:42:31.096062+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=150"
+  },
+  {
+   "ts": "2026-12-11T09:42:41.816256+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:42:55.778454+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:43:06.664559+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:43:07.921566+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:43:08.382440+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:43:12.230963+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:43:12.836934+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:43:16.433889+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=182"
+  },
+  {
+   "ts": "2026-12-11T09:43:19.979093+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-11T09:43:23.310423+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:43:23.943768+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=368"
+  },
+  {
+   "ts": "2026-12-11T09:43:30.945352+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:43:34.391395+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:43:37.095442+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:43:38.076600+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:43:38.532317+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=120"
+  },
+  {
+   "ts": "2026-12-11T09:43:39.746400+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=482"
+  },
+  {
+   "ts": "2026-12-11T09:43:40.112189+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:43:41.177224+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:43:55.399447+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "processed batch size=254"
+  },
+  {
+   "ts": "2026-12-11T09:44:01.989250+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:44:08.019512+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:44:31.049275+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:44:32.935946+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:44:38.712242+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:44:39.862598+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.93"
+  },
+  {
+   "ts": "2026-12-11T09:44:54.991711+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:44:55.056900+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=406"
+  },
+  {
+   "ts": "2026-12-11T09:44:56.111984+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=92"
+  },
+  {
+   "ts": "2026-12-11T09:44:58.163166+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:45:13.458906+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:45:16.067357+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:45:24.681386+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:45:29.667689+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  },
+  {
+   "ts": "2026-12-11T09:45:30.616623+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=284"
+  },
+  {
+   "ts": "2026-12-11T09:45:32.197877+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:45:39.646338+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:45:43.213427+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:45:46.111735+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:45:46.296518+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=41"
+  },
+  {
+   "ts": "2026-12-11T09:45:56.776215+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:45:57.002476+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:46:28.698475+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:46:36.944428+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:47:02.116526+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:47:03.237194+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:47:14.661412+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:47:17.663317+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:47:31.920114+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=284"
+  },
+  {
+   "ts": "2026-12-11T09:47:33.970556+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:47:36.150008+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:47:38.421339+00:00",
+   "service": "orders-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:47:38.662578+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:47:41.415712+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:47:43.652409+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=491"
+  },
+  {
+   "ts": "2026-12-11T09:47:48.420175+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-11T09:47:48.651862+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.98"
+  },
+  {
+   "ts": "2026-12-11T09:47:52.254980+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:47:57.169567+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=93"
+  },
+  {
+   "ts": "2026-12-11T09:47:58.715547+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:47:58.736199+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:48:08.223150+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=53"
+  },
+  {
+   "ts": "2026-12-11T09:48:09.628505+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:48:17.071246+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-11T09:48:17.991349+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:48:33.929758+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:48:48.581514+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:48:49.824568+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:49:01.310735+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:49:36.226755+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:49:37.192478+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:49:54.528842+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "processed batch size=246"
+  },
+  {
+   "ts": "2026-12-11T09:50:02.869616+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:50:03.100658+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:50:20.663076+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=92"
+  },
+  {
+   "ts": "2026-12-11T09:50:26.974047+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:50:46.171909+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:50:50.330687+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:50:59.523876+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:51:05.318237+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:51:13.634903+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:51:24.742195+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "processed batch size=486"
+  },
+  {
+   "ts": "2026-12-11T09:51:33.467509+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:51:33.807532+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.91"
+  },
+  {
+   "ts": "2026-12-11T09:51:54.972210+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:52:13.217587+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=144"
+  },
+  {
+   "ts": "2026-12-11T09:52:14.958127+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=264"
+  },
+  {
+   "ts": "2026-12-11T09:52:30.542966+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:52:32.110124+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:52:32.704506+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:52:37.630479+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:52:47.798862+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:52:56.162226+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:53:01.016892+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "cache hit ratio=0.96"
+  },
+  {
+   "ts": "2026-12-11T09:53:03.312306+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=270"
+  },
+  {
+   "ts": "2026-12-11T09:53:06.819803+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:53:07.807160+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:53:27.118767+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:53:29.557683+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:53:34.356915+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.92"
+  },
+  {
+   "ts": "2026-12-11T09:53:37.817891+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:53:40.946898+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=80"
+  },
+  {
+   "ts": "2026-12-11T09:53:45.659274+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:53:57.900896+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:54:03.764837+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:54:14.697268+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:54:19.630955+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:54:23.393793+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:54:36.434411+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:54:43.033420+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "cache hit ratio=0.97"
+  },
+  {
+   "ts": "2026-12-11T09:54:47.687696+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:54:57.243976+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:55:13.095980+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:55:15.298713+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:55:35.621116+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:55:46.610924+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:55:48.829157+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "processed batch size=355"
+  },
+  {
+   "ts": "2026-12-11T09:56:02.778222+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:56:17.226627+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:56:17.677183+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:56:27.713439+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:56:38.993224+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=166"
+  },
+  {
+   "ts": "2026-12-11T09:56:46.716311+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:56:47.965283+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:56:50.535379+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:57:08.358697+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "cache hit ratio=0.99"
+  },
+  {
+   "ts": "2026-12-11T09:57:11.358323+00:00",
+   "service": "inventory-svc",
+   "level": "WARN",
+   "message": "cache miss ratio above 20% for key prefix sku:"
+  },
+  {
+   "ts": "2026-12-11T09:57:18.261090+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:57:22.309502+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:57:40.531059+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:57:43.475651+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:57:56.740823+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.95"
+  },
+  {
+   "ts": "2026-12-11T09:57:57.117982+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:57:59.680575+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:58:09.783710+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "client disconnected before response was sent (broken pipe)"
+  },
+  {
+   "ts": "2026-12-11T09:58:14.322073+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:58:14.760817+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:58:18.706764+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "user session refreshed"
+  },
+  {
+   "ts": "2026-12-11T09:58:20.810224+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:58:21.279432+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:58:28.540173+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:58:34.103831+00:00",
+   "service": "auth-service",
+   "level": "INFO",
+   "message": "processed batch size=280"
+  },
+  {
+   "ts": "2026-12-11T09:58:38.556924+00:00",
+   "service": "notification-worker",
+   "level": "INFO",
+   "message": "processed batch size=473"
+  },
+  {
+   "ts": "2026-12-11T09:58:53.280996+00:00",
+   "service": "search-api",
+   "level": "INFO",
+   "message": "GET /health 200 2ms"
+  },
+  {
+   "ts": "2026-12-11T09:58:53.335436+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:58:56.604548+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:58:58.072997+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:59:15.307032+00:00",
+   "service": "payments-api",
+   "level": "INFO",
+   "message": "processed batch size=465"
+  },
+  {
+   "ts": "2026-12-11T09:59:20.266374+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:59:20.335186+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "POST /v1/orders 503 Service Unavailable duration_ms=30012"
+  },
+  {
+   "ts": "2026-12-11T09:59:23.081063+00:00",
+   "service": "inventory-svc",
+   "level": "INFO",
+   "message": "request completed status=200 duration_ms=85"
+  },
+  {
+   "ts": "2026-12-11T09:59:31.760707+00:00",
+   "service": "checkout-api",
+   "level": "ERROR",
+   "message": "psycopg.OperationalError: FATAL: remaining connection slots are reserved"
+  },
+  {
+   "ts": "2026-12-11T09:59:36.368330+00:00",
+   "service": "checkout-api",
+   "level": "WARN",
+   "message": "Npgsql.NpgsqlException: The connection pool has been exhausted"
+  },
+  {
+   "ts": "2026-12-11T09:59:43.997208+00:00",
+   "service": "checkout-api",
+   "level": "INFO",
+   "message": "cache hit ratio=0.94"
+  }
+ ],
+ "db": {
+  "max_connections": 200,
+  "metrics": {
+   "active_connections": [
+    43.71,
+    44.07,
+    46.09,
+    45.22,
+    46.25,
+    66.67,
+    89.05,
+    109.72,
+    131.83,
+    200,
+    200,
+    200
+   ],
+   "idle_in_transaction": [
+    1.19,
+    0.0,
+    1.06,
+    1.73,
+    0.0,
+    25.65,
+    46.81,
+    65.31,
+    84.68,
+    107.27,
+    128.59,
+    152.26
+   ],
+   "db_cpu_pct": [
+    25.16,
+    32.83,
+    24.64,
+    29.05,
+    30.63,
+    35.99,
+    26.24,
+    34.83,
+    34.47,
+    31.47,
+    33.29,
+    30.96
+   ],
+   "tps": [
+    900.19,
+    880.54,
+    909.48,
+    880.45,
+    896.35,
+    911.14,
+    918.74,
+    760.02,
+    679.39,
+    547.59,
+    414.69,
+    272.54
+   ],
+   "avg_query_ms": [
+    7.47,
+    6.71,
+    5.44,
+    6.32,
+    6.87,
+    6.08,
+    5.44,
+    5.43,
+    7.47,
+    4.66,
+    7.18,
+    6.8
+   ],
+   "replication_lag_s": [
+    0.39,
+    0.29,
+    0.29,
+    0.44,
+    0.12,
+    0.16,
+    0.34,
+    0.36,
+    0.28,
+    0.11,
+    0.2,
+    0.32
+   ],
+   "lock_wait_count": [
+    0.0,
+    0.0,
+    0.33,
+    0.0,
+    0.27,
+    0.03,
+    0.03,
+    0.0,
+    0.0,
+    0.2,
+    0.33,
+    0.1
+   ]
+  },
+  "active_queries": [
+   {
+    "pid": 41980,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1185,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41961,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1587,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41079,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1331,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41014,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1481,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41022,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 935,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41433,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1614,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41052,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 877,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   },
+   {
+    "pid": 41943,
+    "user": "app",
+    "application": "checkout-api",
+    "state": "idle in transaction",
+    "duration_s": 1258,
+    "query": "SELECT * FROM orders WHERE id = $1 FOR UPDATE",
+    "wait_event": "ClientRead"
+   }
+  ],
+  "slow_queries": [
+   {
+    "query": "SELECT * FROM customers WHERE id = $1",
+    "calls": 51234,
+    "mean_ms": 0.4,
+    "total_ms": 20493,
+    "rows": 51234,
+    "plan": "Index Scan using customers_pkey"
+   },
+   {
+    "query": "SELECT count(*) FROM audit_log WHERE created_at > $1",
+    "calls": 12,
+    "mean_ms": 2300.0,
+    "total_ms": 27600,
+    "rows": 12,
+    "plan": "Index Only Scan using audit_log_created_at_idx"
+   }
+  ],
+  "lock_waits": []
+ },
+ "hosts": {
+  "checkout-api": {
+   "cpu_pct": [
+    30.18,
+    28.58,
+    28.96,
+    36.56,
+    41.54,
+    29.49,
+    28.89,
+    33.04,
+    39.17,
+    38.64,
+    33.24,
+    31.51
+   ],
+   "mem_pct": [
+    58.4,
+    56.26,
+    57.13,
+    57.61,
+    53.7,
+    53.74,
+    53.61,
+    54.9,
+    53.08,
+    52.28,
+    56.55,
+    58.07
+   ],
+   "disk_pct": [
+    48.91,
+    48.67,
+    48.92,
+    48.81,
+    47.18,
+    47.78,
+    47.17,
+    47.62,
+    48.18,
+    47.01,
+    48.32,
+    48.03
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    433.05,
+    434.26,
+    119.57,
+    285.53,
+    509.12,
+    0.0,
+    301.4,
+    0.0,
+    5540.61,
+    5358.14,
+    4942.07,
+    5564.51
+   ],
+   "error_rate_pct": [
+    0.0,
+    0.0,
+    2.6,
+    1.16,
+    0.37,
+    0.0,
+    2.42,
+    0.0,
+    34.42,
+    38.35,
+    34.59,
+    38.03
+   ]
+  },
+  "orders-api": {
+   "cpu_pct": [
+    41.46,
+    42.39,
+    39.26,
+    27.15,
+    33.54,
+    28.19,
+    42.16,
+    34.61,
+    35.71,
+    32.28,
+    42.35,
+    29.39
+   ],
+   "mem_pct": [
+    58.8,
+    58.38,
+    51.5,
+    57.07,
+    58.65,
+    52.63,
+    51.84,
+    54.83,
+    55.17,
+    57.01,
+    58.27,
+    58.32
+   ],
+   "disk_pct": [
+    47.28,
+    48.0,
+    47.81,
+    47.46,
+    47.53,
+    47.59,
+    48.18,
+    47.36,
+    47.13,
+    48.52,
+    48.58,
+    48.86
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    136.03,
+    100.38,
+    114.87,
+    120.2,
+    119.28,
+    135.2,
+    135.63,
+    128.12,
+    118.7,
+    104.47,
+    128.21,
+    111.97
+   ],
+   "error_rate_pct": [
+    0.07,
+    0.31,
+    0.14,
+    0.25,
+    0.1,
+    0.13,
+    0.18,
+    0.18,
+    0.33,
+    0.25,
+    0.17,
+    0.29
+   ]
+  },
+  "payments-api": {
+   "cpu_pct": [
+    33.28,
+    34.39,
+    33.49,
+    33.24,
+    33.93,
+    40.18,
+    35.97,
+    34.04,
+    33.39,
+    37.21,
+    38.87,
+    38.25
+   ],
+   "mem_pct": [
+    54.08,
+    55.01,
+    54.66,
+    52.98,
+    52.63,
+    55.78,
+    52.67,
+    55.72,
+    58.82,
+    54.03,
+    52.59,
+    58.74
+   ],
+   "disk_pct": [
+    47.03,
+    47.4,
+    47.96,
+    48.56,
+    48.28,
+    47.07,
+    48.43,
+    47.66,
+    48.46,
+    47.57,
+    47.83,
+    47.24
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    115.42,
+    122.73,
+    118.16,
+    125.43,
+    119.86,
+    120.74,
+    115.86,
+    112.49,
+    137.99,
+    111.35,
+    123.74,
+    107.42
+   ],
+   "error_rate_pct": [
+    0.24,
+    0.11,
+    0.24,
+    0.06,
+    0.17,
+    0.19,
+    0.35,
+    0.22,
+    0.24,
+    0.28,
+    0.34,
+    0.3
+   ]
+  },
+  "auth-service": {
+   "cpu_pct": [
+    30.22,
+    30.79,
+    35.83,
+    40.79,
+    31.98,
+    29.96,
+    28.79,
+    42.18,
+    35.69,
+    27.64,
+    28.63,
+    38.49
+   ],
+   "mem_pct": [
+    55.01,
+    52.94,
+    51.67,
+    57.92,
+    56.63,
+    57.82,
+    58.73,
+    54.27,
+    54.2,
+    54.48,
+    52.76,
+    55.31
+   ],
+   "disk_pct": [
+    47.37,
+    47.34,
+    47.84,
+    47.25,
+    48.53,
+    47.33,
+    48.65,
+    48.95,
+    47.69,
+    47.68,
+    47.71,
+    47.96
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    112.11,
+    124.82,
+    107.5,
+    110.24,
+    136.39,
+    104.74,
+    102.29,
+    109.91,
+    136.59,
+    124.21,
+    101.49,
+    106.16
+   ],
+   "error_rate_pct": [
+    0.08,
+    0.19,
+    0.24,
+    0.31,
+    0.13,
+    0.07,
+    0.35,
+    0.07,
+    0.25,
+    0.28,
+    0.23,
+    0.16
+   ]
+  },
+  "inventory-svc": {
+   "cpu_pct": [
+    29.75,
+    27.2,
+    34.17,
+    41.55,
+    29.7,
+    35.85,
+    29.98,
+    31.45,
+    40.88,
+    33.17,
+    37.82,
+    40.39
+   ],
+   "mem_pct": [
+    57.34,
+    56.02,
+    51.8,
+    55.2,
+    55.53,
+    56.62,
+    53.7,
+    56.2,
+    56.35,
+    56.88,
+    58.52,
+    54.26
+   ],
+   "disk_pct": [
+    48.54,
+    47.66,
+    48.28,
+    47.57,
+    48.08,
+    48.3,
+    48.77,
+    48.57,
+    48.6,
+    48.34,
+    47.21,
+    48.94
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    118.29,
+    128.14,
+    112.19,
+    100.97,
+    105.85,
+    105.1,
+    132.47,
+    112.34,
+    118.35,
+    113.74,
+    132.26,
+    134.75
+   ],
+   "error_rate_pct": [
+    0.14,
+    0.29,
+    0.11,
+    0.35,
+    0.3,
+    0.17,
+    0.26,
+    0.21,
+    0.15,
+    0.32,
+    0.12,
+    0.2
+   ]
+  },
+  "search-api": {
+   "cpu_pct": [
+    35.81,
+    40.53,
+    33.52,
+    35.8,
+    32.76,
+    41.54,
+    35.5,
+    27.92,
+    28.64,
+    41.32,
+    32.57,
+    34.91
+   ],
+   "mem_pct": [
+    56.86,
+    57.56,
+    58.58,
+    55.31,
+    56.84,
+    57.42,
+    58.47,
+    51.54,
+    58.39,
+    52.05,
+    52.29,
+    51.86
+   ],
+   "disk_pct": [
+    48.51,
+    47.06,
+    48.48,
+    48.78,
+    47.07,
+    47.31,
+    47.93,
+    47.08,
+    48.96,
+    48.47,
+    48.28,
+    47.06
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    103.51,
+    127.95,
+    134.57,
+    107.36,
+    137.17,
+    127.0,
+    137.09,
+    107.88,
+    138.97,
+    125.4,
+    109.54,
+    104.73
+   ],
+   "error_rate_pct": [
+    0.25,
+    0.17,
+    0.17,
+    0.28,
+    0.34,
+    0.07,
+    0.15,
+    0.22,
+    0.12,
+    0.2,
+    0.27,
+    0.13
+   ]
+  },
+  "notification-worker": {
+   "cpu_pct": [
+    33.59,
+    33.81,
+    36.25,
+    42.05,
+    27.17,
+    42.52,
+    40.42,
+    31.73,
+    36.39,
+    35.13,
+    34.33,
+    37.31
+   ],
+   "mem_pct": [
+    54.21,
+    58.23,
+    57.35,
+    58.58,
+    51.93,
+    53.78,
+    55.26,
+    55.42,
+    58.47,
+    55.3,
+    52.01,
+    57.33
+   ],
+   "disk_pct": [
+    48.2,
+    47.3,
+    48.43,
+    48.19,
+    48.41,
+    48.99,
+    48.5,
+    47.69,
+    47.94,
+    48.7,
+    48.72,
+    48.47
+   ],
+   "restarts": 0,
+   "replicas": 3,
+   "p95_latency_ms": [
+    110.9,
+    125.81,
+    110.98,
+    108.28,
+    102.18,
+    131.81,
+    135.52,
+    103.98,
+    133.34,
+    122.78,
+    129.68,
+    135.33
+   ],
+   "error_rate_pct": [
+    0.18,
+    0.11,
+    0.27,
+    0.12,
+    0.28,
+    0.09,
+    0.24,
+    0.3,
+    0.23,
+    0.11,
+    0.34,
+    0.08
+   ]
+  }
+ },
+ "deployments": [
+  {
+   "service": "notification-worker",
+   "version": "v2.8.0",
+   "deployed_at": "2026-12-07T09:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Update dashboard copy and feature flags"
+  },
+  {
+   "service": "search-api",
+   "version": "v1.16.5",
+   "deployed_at": "2026-12-11T04:00:00+00:00",
+   "author": "ci-bot",
+   "change_summary": "Tune ranking weights for search results"
+  },
+  {
+   "service": "checkout-api",
+   "version": "v3.8.0",
+   "deployed_at": "2026-12-11T09:18:00+00:00",
+   "author": "dev-team",
+   "change_summary": "Refactor order repository to manual transaction management"
+  }
+ ],
+ "dependencies": {},
+ "certificates": [
+  {
+   "domain": "api.shop.example",
+   "expires_at": "2027-02-13T10:00:00+00:00"
+  },
+  {
+   "domain": "payments.shop.example",
+   "expires_at": "2027-04-10T10:00:00+00:00"
+  },
+  {
+   "domain": "internal.shop.example",
+   "expires_at": "2027-01-09T10:00:00+00:00"
+  }
+ ],
+ "faults": [
+  {
+   "id": "db_connection_pool_exhaustion",
+   "service": "checkout-api",
+   "cleared_by": [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ],
+   "mitigated_by": [
+    {
+     "action": "terminate_idle_transactions"
+    },
+    {
+     "action": "restart_service",
+     "service": "checkout-api"
+    }
+   ]
+  }
+ ],
+ "action_failures": [],
+ "ground_truth": {
+  "root_cause_category": "db_connection_pool_exhaustion",
+  "culprit_service": "checkout-api",
+  "root_cause": "checkout-api leaks transactions (idle in transaction) after v3.8.0 refactor, exhausting max_connections.",
+  "expected_tools": [
+   "search_logs",
+   "get_db_metrics",
+   "get_active_queries",
+   "search_runbooks"
+  ],
+  "fix_actions": [
+   {
+    "action": "rollback_deployment",
+    "service": "checkout-api"
+   }
+  ],
+  "culprit_aliases": [
+   "checkout-api"
+  ],
+  "accepted_categories": [
+   "db_connection_pool_exhaustion"
+  ],
+  "expected_outcome": "resolve",
+  "required_fixes": [
+   [
+    {
+     "action": "rollback_deployment",
+     "service": "checkout-api"
+    }
+   ]
+  ]
+ }
+}
