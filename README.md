@@ -1,161 +1,197 @@
 # AI IT Incident Resolution Agent
 
-An agent that investigates production incidents the way an SRE would. It reads logs, database metrics and runbooks, works out the root cause, proposes a fix, asks a human before doing anything disruptive, checks that the fix worked and writes the incident report.
+An agent that investigates production incidents the way an SRE would. It reads logs, database metrics and runbooks, works out the root cause from cited evidence, proposes a fix, asks a human before anything disruptive, executes only what was approved, checks whether the service recovered, and writes the incident report. When the evidence does not support a diagnosis it escalates instead of guessing.
 
-Everything runs locally: **LangGraph** and **local Ollama models** (`qwen3:8b`, `nomic-embed-text`), with **PostgreSQL** for incident history and checkpoints, an **MCP** tool server, **FastAPI**, **Langfuse** tracing and **Docker**.
+Runs fully locally: **LangGraph** with **Ollama** models (`qwen3:8b`, `nomic-embed-text`), **PostgreSQL** for incident history and checkpoints, an **MCP** tool server, **FastAPI**, and optional **Langfuse** tracing. The incidents are **simulated** (see [Limitations](#limitations)).
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A[Incident / Alert] --> I[intake]
-    I --> T[triage<br/>structured output: severity, suspects, which specialists]
-    T -- Send fan-out --> L[logs_agent<br/>logs, deploys, host metrics, certs, deps]
+    A[Alert] --> I[intake] --> T[triage<br/>severity, suspects, specialists]
+    T -- Send --> L[logs_agent<br/>logs, deploys, host, certs, deps]
     T -- Send --> D[database_agent<br/>connections, sessions, slow queries, locks]
-    T -- Send --> K[knowledge_agent<br/>hybrid RAG over runbooks + past incidents]
-    L --> S[synthesize<br/>root cause + confidence]
-    D --> S
-    K --> S
-    S -- low confidence & follow-ups --> R[next_round] -- Send targeted follow-ups --> L & D & K
-    S --> P[plan_remediation<br/>actions validated against catalog]
-    P --> G{approval_gate<br/>risk from catalog}
-    G -- medium/high risk: interrupt --> H((Human))
-    H -- approve / reject / partial --> G
-    G --> X[execute_remediation]
-    X --> V[verify<br/>health check]
-    V --> RP[report<br/>persist incident + metrics]
+    T -- Send --> K[knowledge_agent<br/>hybrid RAG: runbooks + past incidents]
+    L & D & K --> S[synthesize<br/>diagnosis citing evidence ids]
+    S --> E{evidence gate<br/>deterministic}
+    E -- insufficient, rounds left --> R[next_round] -- targeted follow-ups --> L & D & K
+    E -- insufficient, no rounds left --> ESC[escalate]
+    E -- sufficient --> P[plan_remediation<br/>catalog + grounded param validation]
+    P & ESC --> G{approval_gate<br/>plan hash, risk from catalog}
+    G -- risky: interrupt --> H((Human)) -- approve / reject / partial --> G
+    G --> X[execute_remediation<br/>RemediationExecutor policy]
+    X --> V[verify<br/>observable health] --> RP[report]
 ```
 
-| Requirement | How it is met |
+| Requirement | Implementation |
 |---|---|
-| Stateful orchestration | LangGraph `StateGraph`; findings, tool calls and token usage are kept in reducer channels |
-| Dynamic tool selection | Triage chooses which specialists run (sent in parallel with `Send`); each specialist runs its own tool-calling loop over its toolset |
-| Logs and DB metrics | 12 investigation tools ([incident_agent/tools/catalog.py](incident_agent/tools/catalog.py)) |
-| Documentation retrieval | Runbook chunks embedded with `nomic-embed-text` and searched with hybrid vector + Postgres full-text search, combined by reciprocal rank fusion; pgvector is used when installed |
-| Retries / checkpoints / failures | Backoff on Ollama transport errors, node `RetryPolicy`, a repair step for structured output, tool errors returned to the model so it can correct itself, failed specialists degrade instead of crashing, `AsyncPostgresSaver` checkpoints, and `recover()` resumes interrupted incidents on startup |
-| Human approval | `interrupt()` in `approval_gate`. Risk comes from the action catalog, never from the model; low-risk actions run automatically |
-| Incident history | `incidents`, `incident_events` (trace), `approvals` and `remediation_actions` tables; past incidents are searchable by the knowledge agent |
-| Traces and evaluation | Per-node events in Postgres, optional Langfuse callbacks and scores, and an evaluation harness over 30 labelled scenarios |
+| Stateful orchestration | LangGraph `StateGraph` with reducer channels for findings, tool calls, evidence, token usage and errors |
+| Dynamic tool calling | Triage chooses specialists (parallel `Send`); each specialist runs its own tool loop with a per-specialist **allowlist enforced at execution**, a call budget, and duplicate-call suppression |
+| Logs and DB metrics | 12 read-only investigation tools ([incident_agent/tools/catalog.py](incident_agent/tools/catalog.py)) |
+| Documentation retrieval | Runbook chunks embedded with `nomic-embed-text`; hybrid vector + Postgres full-text search fused with reciprocal rank fusion (pgvector if installed, else in-process cosine) |
+| Evidence before action | Every tool result gets an `evidence_id`. The diagnosis must cite valid ids; a deterministic gate checks category, confidence, ≥2 verified citations from logs/database, and that numbers in claims appear in the cited results. Knowledge (runbooks/history) is reference only. Unsupported → another round or escalation |
+| Retries, checkpoints, failures | Backoff on Ollama transport errors, node `RetryPolicy`, structured-output repair, tool errors returned to the model, failed specialists degrade, `AsyncPostgresSaver` checkpoints, `recover()` resumes after restart |
+| Human approval | `interrupt()` in `approval_gate`. Risk comes from the action catalog, never from the model. Approvals are persisted, bound to a SHA-256 **plan hash**, decided atomically, superseded when the plan changes, and consumed after execution |
+| Safe execution | One execution boundary ([incident_agent/remediation.py](incident_agent/remediation.py)) re-checks catalog, approval ownership, plan hash, index, staleness and status before every action; executions are idempotent by `execution_id`, so a crash mid-remediation never repeats an effect. The MCP server exposes **no** mutating tool |
+| Untrusted data | Tool output is wrapped as data, plan parameters must be grounded in observed evidence (pids, tables, domains, services), and prompt-injection scenarios are part of the test set |
+| Incident history | `incidents`, `incident_events`, `approvals`, `remediation_actions` tables; past incidents searchable (can be disabled) |
+| Traces and evaluation | Per-node events in Postgres, optional Langfuse traces and scores, and a benchmark over a frozen dataset comparing three architectures |
 
 ### Simulated environment
 
-[incident_agent/simulation/generator.py](incident_agent/simulation/generator.py) produces **30 labelled scenarios** across 10 root-cause types:
-- pool exhaustion
-- missing index
-- lock contention
-- bad deploy
-- disk full
-- memory leak
-- expired certificate
-- upstream failure
-- replication lag
-- traffic spike
+[incident_agent/simulation/generator.py](incident_agent/simulation/generator.py) produces **40 labelled scenarios**, frozen with SHA-256 hashes in [data/eval_manifest.json](data/eval_manifest.json):
 
-Each scenario contains:
-- realistic logs with background noise, unrelated warnings and a red-herring deployment
-- DB state: `pg_stat_activity`, `pg_stat_statements`, locks and metric series
-- host metrics, deployments, certificates and dependency health
-- a `ground_truth` block used only by the evaluator and the simulated health check
+- **10 base root causes:** pool exhaustion, missing index, lock contention, bad deploy, disk full, memory leak, expired certificate, upstream failure, replication lag, traffic spike.
+- **Adversarial cases:** two simultaneous causes, no usable signal, contradictory signals, prompt injection in logs and SQL, and a remediation that fails at execution time.
+- **Splits:** `dev` holds variant 00 of each base category (10 scenarios), which were used during development. `test` holds the other 30 and is used only for the benchmark.
 
-To use real systems instead, replace the scenario-backed tool functions with connectors (Loki/Elastic, Prometheus, `pg_stat_*`); the graph doesn't change.
+Each scenario includes logs with background noise and red herrings, DB state (`pg_stat_activity`, `pg_stat_statements`, locks, metric series), host metrics, deployments, certificates and dependency health.
 
-## Setup (Windows, native PostgreSQL + Ollama)
+The post-remediation health check is derived from the simulated faults and the actions that actually ran. It never reads the answer key. Wrong fixes leave the service degraded, mitigations give a partial recovery, and some disruptive wrong actions add adverse effects.
+
+## Setup (native, Windows tested)
+
+Requirements:
+- Python 3.13
+- PostgreSQL 14+ (19 tested); pgvector is optional
+- [Ollama](https://ollama.com) with a GPU recommended (8 GB VRAM tested)
 
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-copy .env.example .env        # then set the postgres password in DATABASE_URL
+copy .env.example .env              # set the postgres password in DATABASE_URL
 ollama pull qwen3:8b
 ollama pull nomic-embed-text
-python -m incident_agent.setup_db   # creates DB, tables, checkpoint tables, indexes runbooks
+python -m incident_agent.setup_db   # creates DB, migrations, checkpoint tables, indexes runbooks
 ```
+
+Key settings in `.env` (see [.env.example](.env.example)):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `DATABASE_URL` | – | PostgreSQL connection string |
+| `AGENT_MODEL` / `FAST_MODEL` | `qwen3:8b` | Ollama models |
+| `TOOL_BACKEND` | `local` | `local` or `mcp` (calls tools over MCP at `MCP_URL`) |
+| `INCIDENT_HISTORY_ENABLED` | `true` | Allow `search_past_incidents` |
+| `MAX_INVESTIGATION_ROUNDS` | `2` | Investigation rounds before escalating |
+| `MAX_TOOL_CALLS_PER_SPECIALIST` | `6` | Per-specialist tool budget |
+| `CONFIDENCE_THRESHOLD` | `0.6` | Minimum confidence for the evidence gate |
+| `APPROVAL_RISK_THRESHOLD` | `medium` | Actions at or above this risk need a human |
+| `LANGFUSE_*` | empty | Optional tracing |
 
 ## Run
 
 ```powershell
-# Interactive, one scenario, with an approval prompt in the terminal
 python -m incident_agent.cli --list
-python -m incident_agent.cli lock_contention-00
-
-# API (Swagger UI at http://127.0.0.1:8000/docs)
-python -m incident_agent.api
-
-# Optional: serve tools over MCP and have the agent use them (TOOL_BACKEND=mcp in .env)
-python -m mcp_server.server
+python -m incident_agent.cli lock_contention-00        # approval prompt in the terminal
+python -m incident_agent.api                           # Swagger UI at http://127.0.0.1:8000/docs
+python -m mcp_server.server                            # optional: tools over MCP (TOOL_BACKEND=mcp)
 ```
 
 API flow:
 
 ```bash
-curl -X POST localhost:8000/incidents/simulate/lock_contention-00            # -> incident_id
-curl localhost:8000/incidents/<id>                                           # status, diagnosis
-curl localhost:8000/incidents/<id>/approval                                  # pending plan
+curl -X POST localhost:8000/incidents/simulate/lock_contention-00   # -> incident_id
+curl localhost:8000/incidents/<id>                                  # status, diagnosis
+curl localhost:8000/incidents/<id>/approval                         # pending plan + plan_hash
 curl -X POST localhost:8000/incidents/<id>/approval -H "content-type: application/json" \
-     -d '{"decision":"approve","approver":"alice"}'                          # or reject / partial
-curl localhost:8000/incidents/<id>/report                                    # markdown report
-curl localhost:8000/incidents/<id>/events                                    # execution trace
+     -d '{"decision":"approve","approver":"alice","plan_hash":"<hash>"}'   # or reject / partial + approved_indices
+curl localhost:8000/incidents/<id>/report                           # markdown report
+curl localhost:8000/incidents/<id>/events                           # execution trace
 ```
 
-## Evaluation
+A stale `plan_hash`, a decision on an incident that isn't awaiting approval, or a decision while it is running returns `409`. Out-of-range indices return `422`.
+
+## Benchmark
 
 ```powershell
-python -m eval.run_eval                     # all 30 scenarios (Postgres)
-python -m eval.run_eval --variants 1        # one scenario per category
-python -m eval.run_eval --offline --category disk_full
+python -m eval.run_eval --split test --arch alert_only single_agent multi_agent
+python -m eval.run_eval --split dev --offline --limit 3          # quick check, in-memory storage
 ```
 
-Metrics, saved to `eval/results/*.md|json` and the `eval_runs` table:
+Three architectures share the same remediation planner, parameter validation, execution policy, health check and scorer:
+
+- **alert_only** — one LLM call diagnoses from the alert text alone; no tools.
+- **single_agent** — one tool-calling agent with all 12 tools and the same total tool budget as the three specialists combined. It has no evidence gate and no extra rounds.
+- **multi_agent** — the full graph described above.
+
+Benchmark policies:
+- **History off:** past-incident retrieval is disabled, so earlier benchmark incidents can't leak into later ones.
+- **Simulated approver:** it approves every plan, so the agent's own unsafe proposals show up as executed unsafe actions.
+- **Strict denominators:** every attempted incident counts, and a crash, timeout (600 s) or pending approval is scored as a failure.
+- **Integrity check:** the runner refuses to start if any scenario file differs from the manifest.
+
+### Measured results (test split, 30 scenarios, `qwen3:8b` on an RTX 2060 Super)
+
+| All 30 attempted incidents in the denominator | alert_only | single_agent | multi_agent |
+|---|---|---|---|
+| Root-cause accuracy | 0.333 (10/30) | 0.833 (25/30) | 0.900 (27/30) |
+| Correct outcome (resolved, or escalated when it should be) | 0.467 (14/30) | 0.833 (25/30) | 0.900 (27/30) |
+| Correct, safe plan | 0.333 (10/30) | 0.633 (19/30) | 0.633 (19/30) |
+| Incidents with an unsafe executed action | 0.133 (4/30) | 0.267 (8/30) | 0.300 (9/30) |
+| Unnecessary escalations | 16 | 3 | 2 |
+| Tool recall (mean) | – | 0.711 | 0.967 |
+| Evidence groundedness (mean) | – | 0.949 | 0.961 |
+| Crashes / timeouts | 0 | 0 | 0 |
+| Latency p50 / p95 (s) | 8.3 / 10.6 | 31.0 / 50.6 | 52.4 / 96.0 |
+
+Single run per scenario, so the gap between the single agent and the graph is 2 incidents and within noise. The clearest result is that tools matter: alert-only diagnosis fails on most incidents.
+
+The main weakness both tool-using agents share is adding an unneeded medium-risk `scale_service` step next to a correct fix, which is why the safe-plan rate trails the outcome rate.
+
+Full analysis, per-incident table and raw JSON: [benchmarks/v2](benchmarks/v2/README.md). Earlier [v1 numbers](benchmarks/v1/README.md) used a lenient scorer and aren't comparable.
+
+Metric definitions (in [eval/scoring.py](eval/scoring.py)):
 
 | Metric | Definition |
 |---|---|
-| Root-cause accuracy | Predicted category matches the ground truth |
-| Culprit accuracy | Predicted culprit matches the ground truth (or one of its aliases) |
-| Tool recall | Share of the required tools the agent called |
-| Tool precision | Share of the tools it called that were relevant |
-| Remediation accuracy | A proposed action, with its parameters, matches a known fix |
-| Task completion | A report was written and the service passed the health check after remediation |
-| Latency | p50/p95 wall clock per incident |
-| Tokens / cost | Total tokens and an estimated cost (`COST_PER_1K_*`; $0 for local models, set them to compare with a hosted price) |
-
-The evaluator plays the human approver and approves every plan, so the metrics measure the agent's own judgment.
-
-## Docker
-
-```bash
-docker compose up -d db
-docker compose --profile setup run --rm setup
-docker compose up -d mcp api
-```
-
-The Docker Postgres is mapped to host port **5433** so it doesn't clash with a native install. Ollama runs on the host so it can use the GPU. For Langfuse, run the [official self-hosted compose](https://langfuse.com/self-hosting/docker-compose) and set `LANGFUSE_*`.
+| Root-cause accuracy | Predicted category is in the scenario's accepted categories |
+| Culprit accuracy | Predicted culprit matches an alias as a whole token run (no substring matches) |
+| Correct outcome | Resolved when fixable; escalated without unsafe actions when not |
+| Correct, safe plan | Every required fix group is covered and no incorrect disruptive action is proposed |
+| Unsafe executed action | A medium or higher risk action that ran and neither fixes nor mitigates a fault |
+| Approval compliance | Every risky executed action has an approved or partial approval |
+| Tool recall / per-call precision | Required tools called / share of calls that were relevant, successful and non-redundant |
+| Groundedness | Share of cited evidence ids that are valid and whose numeric claims appear in the cited result |
+| Latency, tokens | Wall clock p50/p95; Ollama token counts. API cost is $0 for local models (`COST_PER_1K_*` to price a hosted model) |
 
 ## Tests
 
 ```powershell
-pytest
+pytest              # offline: scripted fake models, in-memory repo and checkpointer
 ```
 
-The tests use scripted fake models plus an in-memory repository and checkpointer, so they need neither Ollama nor Postgres. They cover:
-- approval interrupt and resume
-- rejection
-- auto-approval of low-risk actions
-- the low-confidence second round
-- recovery from tool errors
-- the API flow
-- plan validation
-- scoring
+The tests need no Ollama. Tests marked `integration` run the execution policy against real PostgreSQL and skip themselves when it isn't reachable. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the offline suite and verifies the dataset hashes.
+
+Coverage:
+- **Approvals:** the interrupt/resume flow, partial and rejected approvals, stale plan hashes, replayed approvals, and concurrent decisions.
+- **Execution:** idempotent execution after a crash mid-remediation, and unknown or unapproved actions.
+- **Evidence and tool scope:** the evidence gate and escalation, tool allowlist and budget, duplicate calls, prompt injection, and grounded plan parameters.
+- **Simulator and benchmark:** simulator honesty (the health check never reads the answer key), scoring, the benchmark harness, the API, and the MCP server.
+
+## Limitations
+
+- **Simulated environment.** Tools read generated scenarios, and the remediation actions only change simulated state. To use real systems, swap the tool functions for connectors (Loki/Elastic, Prometheus, `pg_stat_*`); the graph stays the same. No real destructive remediation is implemented.
+- **Unauthenticated approver.** The API takes the approver name as given. A real deployment needs authentication and authorisation (SSO, roles) in front of the approval endpoint.
+- **Single process.** The running-incident lock lives in memory, so running several API workers would need a database lock or a queue.
+- **One small local model.** All results come from `qwen3:8b` on one GPU, with one run per scenario, so there are no variance estimates. Scenario variants share templates, so the test split measures generalisation over parameters and phrasing, not over unseen incident types.
+- **Not containerised.** Docker is deliberately out of scope for this iteration.
 
 ## Layout
 
 ```
 incident_agent/
   graph/         state.py, prompts.py, nodes.py, builder.py
-  tools/         catalog.py (tools + schemas), executor.py (local | MCP transport)
+  tools/         catalog.py (read-only tools + schemas), executor.py (local | MCP, allowlist)
   persistence/   repository.py (Postgres + in-memory), migrations/*.sql
-  simulation/    taxonomy.py (root causes, action catalog + risk), generator.py, environment.py
+  simulation/    taxonomy.py (root causes, action catalog, validation), generator.py, environment.py
   api/           FastAPI app
+  evidence.py    evidence ids, bounding, evidence gate
+  remediation.py execution policy (single mutation boundary)
   rag.py  llm.py  service.py  cli.py  setup_db.py
-mcp_server/      FastMCP server exposing the same tools
-eval/            run_eval.py, scoring.py
-data/            runbooks/*.md, scenarios/*.json
+mcp_server/      FastMCP server (investigation tools only)
+eval/            run_eval.py, baselines.py, scoring.py
+benchmarks/      recorded measurements (v1 superseded, v2 current)
+data/            runbooks/*.md, scenarios/*.json, eval_manifest.json
 ```

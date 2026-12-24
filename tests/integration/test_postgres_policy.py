@@ -55,3 +55,28 @@ async def test_postgres_policy_roundtrip(repo):
         async with repo.pool.connection() as conn:
             await conn.execute("DELETE FROM remediation_actions WHERE incident_id=%s", (iid,))
             await conn.execute("DELETE FROM incidents WHERE id=%s", (iid,))
+
+
+async def test_concurrent_decisions_and_executions_have_one_winner(repo):
+    inc = await repo.create_incident(environment_id=f"{SC}@iconc", alert={"title": "integration test"})
+    iid = inc["id"]
+    try:
+        ex = RemediationExecutor(repo, Settings(_env_file=None))
+        a = await repo.create_approval(iid, PLAN, plan_hash(PLAN))
+        decisions = await asyncio.gather(*[
+            repo.decide_approval(a["id"], status="approved", approved_indices=[0], approver=f"user{i}", comment=None)
+            for i in range(8)])
+        winners = [d for d in decisions if d]
+        assert len(winners) == 1  # one approver recorded; the others see "already decided"
+        assert (await repo.get_approval(a["id"]))["approver"] == winners[0]["approver"]
+        runs = await asyncio.gather(*[
+            ex.execute(incident_id=iid, approval_id=a["id"], action_index=0, action="kill_db_session",
+                       params={"pid": PID}) for _ in range(6)], return_exceptions=True)
+        assert not [r for r in runs if isinstance(r, BaseException)]
+        rows = await repo.list_actions(incident_id=iid)
+        assert len(rows) == 1  # one effect, the rest replays
+        assert sum(not r.get("idempotent_replay") for r in runs) == 1
+    finally:
+        async with repo.pool.connection() as conn:
+            await conn.execute("DELETE FROM remediation_actions WHERE incident_id=%s", (iid,))
+            await conn.execute("DELETE FROM incidents WHERE id=%s", (iid,))
