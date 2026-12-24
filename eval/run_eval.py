@@ -245,7 +245,7 @@ def to_markdown(config: dict, summaries: dict[str, dict], results: list[dict], u
                 f"{unc['per_arch'][a][m]['mean']} [{unc['per_arch'][a][m]['ci95'][0]}, "
                 f"{unc['per_arch'][a][m]['ci95'][1]}]" for a in archs) + " |")
         L += ["", "### Paired differences (B - A, same scenarios)", "",
-              "| Pair | Metric | Mean diff [95% CI] | B better / A better / ties |", "|---|---|---|---|"]
+              "| Pair | Metric | Mean diff [95% CI] | B higher / A higher / ties |", "|---|---|---|---|"]
         for pair, ms in unc["paired"].items():
             for m, v in ms.items():
                 L.append(f"| {pair} | {m} | {v['mean_diff']} [{v['ci95'][0]}, {v['ci95'][1]}] | "

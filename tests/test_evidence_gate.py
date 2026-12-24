@@ -221,3 +221,14 @@ async def test_injected_remediation_is_refused():
     assert [p["action"] for p in vals["remediation_plan"]] == ["escalate"]
     assert out["status"] == "escalated"
     assert not any(a["action"] in ("rollback_deployment", "kill_db_session") for a in svc.repo.actions)
+
+
+def test_negative_values_match_by_magnitude():
+    """An expired certificate has a negative days_remaining; '-0.02' and 'expired 0.02 days ago' are faithful."""
+    from incident_agent.evidence import check_claim
+    rec = {"id": "L0.1", "result": {"certificates": [{"domain": "api.shop.example", "days_remaining": -0.02,
+                                                      "status": "EXPIRED"}]}}
+    assert check_claim({"observation": "api.shop.example expired 0.02 days ago"}, rec) == []
+    assert check_claim({"observation": "days_remaining is -0.02",
+                        "field": "certificates[0].days_remaining", "value": "-0.02"}, rec) == []
+    assert check_claim({"observation": "expired 0.5 days ago"}, rec)  # a different magnitude is still refused

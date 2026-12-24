@@ -91,10 +91,13 @@ def _result_values(obj: Any) -> tuple[set[float], str]:
 
 def _number_matches(claimed: str, observed: set[float]) -> bool:
     """Exact numeric token match, allowing only the rounding the claim itself implies
-    (claim '99' matches 98.7 or 99.2, never 1990 or 9.9)."""
+    (claim '99' matches 98.7 or 99.2, never 1990 or 9.9).
+
+    Claimed tokens are unsigned (the sign is usually prose: "expired 0.02 days ago"), so they are
+    compared with the magnitude of the observed value; days_remaining=-0.02 matches '0.02' or '-0.02'."""
     c = float(claimed)
     decimals = len(claimed.split(".")[1]) if "." in claimed else 0
-    return any(r == c or round(r, decimals) == c for r in observed)
+    return any(abs(r) == c or round(abs(r), decimals) == c for r in observed)
 
 
 def resolve_path(obj: Any, path: str) -> tuple[bool, Any]:
