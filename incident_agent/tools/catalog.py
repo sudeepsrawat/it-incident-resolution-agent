@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from incident_agent.persistence.repository import Repository
 from incident_agent.rag import Embedder, hybrid_search
 from incident_agent.simulation.environment import fix_matches, load_scenario
+from incident_agent.simulation.remediated import post_remediation_view
 from incident_agent.simulation.taxonomy import action_risk
 
 
@@ -55,6 +56,14 @@ def _series_summary(values: list[float]) -> dict:
 
 def _now(sc: dict) -> datetime:
     return datetime.fromisoformat(sc["alert"]["fired_at"])
+
+
+async def _observed(ctx: ToolContext) -> dict:
+    """Telemetry after the actions that succeeded in this environment (see simulation.remediated)."""
+    sc = load_scenario(ctx.environment_id)
+    applied = [a for a in await ctx.repo.list_actions(environment_id=ctx.environment_id)
+               if a["status"] == "succeeded"]
+    return post_remediation_view(sc, applied)
 
 
 _SIG_RE = re.compile(r"\b\d+(\.\d+)?\b|0x[0-9a-f]+", re.I)
@@ -125,7 +134,7 @@ class DeploymentsArgs(BaseModel):
 
 
 async def get_recent_deployments(ctx: ToolContext, hours=24, service=None) -> dict:
-    sc = load_scenario(ctx.environment_id)
+    sc = await _observed(ctx)
     now = _now(sc)
     out = []
     for d in sc["deployments"]:
@@ -140,7 +149,7 @@ class HostMetricsArgs(BaseModel):
 
 
 async def get_host_metrics(ctx: ToolContext, service: str) -> dict:
-    sc = load_scenario(ctx.environment_id)
+    sc = await _observed(ctx)
     h = sc["hosts"].get(service)
     if h is None:
         return {"error": f"unknown service '{service}'", "known_services": list(sc["hosts"])}
@@ -156,7 +165,7 @@ class NoArgs(BaseModel):
 
 
 async def check_certificates(ctx: ToolContext) -> dict:
-    sc = load_scenario(ctx.environment_id)
+    sc = await _observed(ctx)
     now = _now(sc)
     out = []
     for c in sc["certificates"]:
@@ -172,7 +181,7 @@ class DependencyArgs(BaseModel):
 
 
 async def get_dependency_status(ctx: ToolContext, dependency=None) -> dict:
-    sc = load_scenario(ctx.environment_id)
+    sc = await _observed(ctx)
     deps = sc.get("dependencies") or {}
     base = {"stripe-gateway": "healthy", "shipping-partner-api": "healthy", "sms-provider": "healthy",
             "internal-auth": "healthy"}
@@ -191,7 +200,7 @@ async def get_dependency_status(ctx: ToolContext, dependency=None) -> dict:
 
 # ------------------------------------------------------------------ database
 async def get_db_metrics(ctx: ToolContext) -> dict:
-    sc = load_scenario(ctx.environment_id)
+    sc = await _observed(ctx)
     db = sc["db"]
     out: dict[str, Any] = {"max_connections": db["max_connections"],
                            "metrics": {k: _series_summary(v) for k, v in db["metrics"].items()}}
@@ -206,7 +215,7 @@ class ActiveQueriesArgs(BaseModel):
 
 
 async def get_active_queries(ctx: ToolContext, state=None, min_duration_s=0) -> dict:
-    sc = load_scenario(ctx.environment_id)
+    sc = await _observed(ctx)
     rows = [q for q in sc["db"]["active_queries"]
             if (not state or q["state"] == state) and q["duration_s"] >= min_duration_s]
     by_state: dict[str, int] = defaultdict(int)
@@ -221,13 +230,13 @@ class SlowQueriesArgs(BaseModel):
 
 
 async def get_slow_queries(ctx: ToolContext, limit=5) -> dict:
-    sc = load_scenario(ctx.environment_id)
+    sc = await _observed(ctx)
     rows = sorted(sc["db"]["slow_queries"], key=lambda q: -q["mean_ms"])[:limit]
     return {"source": "pg_stat_statements (ordered by mean time)", "queries": rows}
 
 
 async def get_lock_waits(ctx: ToolContext) -> dict:
-    sc = load_scenario(ctx.environment_id)
+    sc = await _observed(ctx)
     waits = sc["db"]["lock_waits"]
     blockers: dict[int, int] = defaultdict(int)
     for w in waits:
@@ -268,13 +277,13 @@ async def check_service_health(ctx: ToolContext, service: str) -> dict:
     faults = sc.get("faults", [])
     cleared, mitigated, active = [], [], []
     for f in faults:
-        if any(fix_matches(a, x) for a in applied for x in f.get("cleared_by", [])):
+        if any(fix_matches(a, x, sc) for a in applied for x in f.get("cleared_by", [])):
             cleared.append(f["id"])
-        elif any(fix_matches(a, x) for a in applied for x in f.get("mitigated_by", [])):
+        elif any(fix_matches(a, x, sc) for a in applied for x in f.get("mitigated_by", [])):
             mitigated.append(f["id"])
         else:
             active.append(f["id"])
-    useful = [a for a in applied if any(fix_matches(a, x) for f in faults
+    useful = [a for a in applied if any(fix_matches(a, x, sc) for f in faults
                                         for x in f.get("cleared_by", []) + f.get("mitigated_by", []))]
     adverse = [f"{a['action']}({a.get('params')}) caused disruption without improving symptoms"
                for a in applied if a not in useful and action_risk(a["action"]) != "low"]

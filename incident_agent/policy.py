@@ -53,7 +53,19 @@ def _prerequisite(action: str, p: dict, causes: set[str], sig: list[Signal]) -> 
     svc = str(p.get("service", ""))
     if action == "scale_service":
         cpu, load = has(sig, "cpu_saturation", svc), has(sig, "load_increase", svc)
-        return (cpu + load if cpu and load else []), f"needs observed CPU saturation and a load increase on {svc}"
+        if not (cpu and load):
+            return [], f"needs observed CPU saturation and a load increase on {svc}"
+        current = [s for s in has(sig, "replicas", svc) if s.value is not None]
+        if not current:
+            return [], f"the current replica count of {svc} was not observed"
+        try:
+            target = int(p.get("replicas"))
+        except (TypeError, ValueError):
+            return [], "replicas must be an integer"
+        now = int(max(s.value for s in current))
+        if target <= now:
+            return [], f"scaling {svc} to {target} replicas does not add capacity (currently {now})"
+        return cpu + load + current, ""
     if action == "kill_db_session":
         return has(sig, "blocker", str(p.get("pid", ""))), f"pid {p.get('pid')} is not an observed lock blocker"
     if action == "terminate_idle_transactions":
@@ -72,7 +84,8 @@ def _prerequisite(action: str, p: dict, causes: set[str], sig: list[Signal]) -> 
     if action == "renew_certificate":
         return has(sig, "cert_expired", str(p.get("domain", ""))), f"certificate {p.get('domain')} is not expired"
     if action == "enable_circuit_breaker":
-        return has(sig, "dependency_degraded"), "no observed degraded dependency"
+        dep = str(p.get("dependency", ""))
+        return has(sig, "dependency_degraded", dep), f"dependency {dep!r} is not observed as degraded"
     if action == "route_reads_to_primary":
         return has(sig, "replication_lag"), "no observed replication lag"
     return [], f"no eligibility rule for {action}"

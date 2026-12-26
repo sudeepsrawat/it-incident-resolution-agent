@@ -69,7 +69,7 @@
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const api = async (path, opts) => { const r = await fetch(path, opts); if (!r.ok) throw new Error(`${r.status} ${await r.text()}`); return r.headers.get("content-type")?.includes("json") ? r.json() : r.text(); };
-let current = null, timer = null;
+let current = null, timer = null, isDone = false;
 
 $("tab-inc").onclick = () => { $("view-inc").classList.remove("hidden"); $("view-bench").classList.add("hidden"); $("tab-inc").classList.add("on"); $("tab-bench").classList.remove("on"); };
 $("tab-bench").onclick = async () => { $("view-bench").classList.remove("hidden"); $("view-inc").classList.add("hidden"); $("tab-bench").classList.add("on"); $("tab-inc").classList.remove("on"); await loadBench(); };
@@ -91,9 +91,15 @@ $("start").onclick = async () => {
   catch (e) { alert(e.message); } finally { $("start").disabled = false; }
 };
 
+const TERMINAL = ["resolved", "escalated", "unresolved", "failed"];
+// Polling: runs while the incident is in flight, pauses only while an approval form is on screen
+// (so typing is not wiped by re-rendering), resumes after every decision, stops when terminal.
+function startPolling() { stopPolling(); timer = setInterval(refresh, 1500); }
+function stopPolling() { if (timer) clearInterval(timer); timer = null; }
+
 async function open(id) {
-  current = id; clearInterval(timer);
-  await refresh(); timer = setInterval(refresh, 1500);
+  current = id; stopPolling(); isDone = false;
+  await refresh();
 }
 
 function evLine(e) {
@@ -138,6 +144,8 @@ async function decide(req, decision) {
                 approved_indices: decision === "partial" ? idx : []};
   try { await api(`/incidents/${current}/approval`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)}); }
   catch (e) { alert(e.message); }
+  // Remediation, verification, a recovery cycle and the report follow the decision: refresh()
+  // sees the run in flight and resumes polling.
   await refresh();
 }
 
@@ -168,8 +176,8 @@ async function refresh() {
       </div></div>
     ${report ? `<div class="panel"><h2>Report</h2><div class="report">${esc(report)}</div></div>` : ""}`;
   if (req) document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => decide(req, b.dataset.d));
-  if (!inc.running && ["resolved", "escalated", "unresolved", "failed"].includes(inc.status)) clearInterval(timer);
-  if (req) clearInterval(timer);
+  isDone = !inc.running && TERMINAL.includes(inc.status);
+  if (isDone || req) stopPolling(); else if (!timer) startPolling();
   await loadIncidents();
 }
 

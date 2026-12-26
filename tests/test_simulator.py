@@ -130,6 +130,8 @@ async def test_every_scenario_is_solvable_exactly_as_labelled(sid):
     for group in gt["required_fixes"]:
         spec = dict(group[0])
         action = spec.pop("action")
+        if action == "scale_service":  # scaling only fixes saturation when it adds capacity
+            spec["replicas"] = sc["hosts"][spec["service"]]["replicas"] + 3
         results.append(await apply(repo, env, action, {k: str(v) for k, v in spec.items()}))
     h = await health(repo, env, svc)
     if gt["expected_outcome"] == "resolve":

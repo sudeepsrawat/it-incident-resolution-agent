@@ -34,10 +34,21 @@ def list_scenarios(scenarios_dir: Path | None = None) -> list[str]:
     return sorted(p.stem for p in d.glob("*.json"))
 
 
-def fix_matches(applied: dict, fix: dict) -> bool:
-    """A fix spec matches when the action name matches and every extra key equals the applied param."""
+def fix_matches(applied: dict, fix: dict, scenario: dict | None = None) -> bool:
+    """A fix spec matches when the action name matches and every extra key equals the applied param.
+
+    Scaling only fixes saturation when it adds capacity: with the scenario given, ``scale_service``
+    must request more replicas than the service currently runs (scaling down never clears a fault)."""
     if applied.get("action") != fix.get("action"):
         return False
     params = applied.get("params") or {}
-    return all(str(params.get(k, "")).strip().lower() == str(v).strip().lower()
-               for k, v in fix.items() if k != "action")
+    if not all(str(params.get(k, "")).strip().lower() == str(v).strip().lower()
+               for k, v in fix.items() if k != "action"):
+        return False
+    if fix["action"] == "scale_service" and scenario is not None:
+        current = (scenario.get("hosts", {}).get(str(params.get("service")), {}) or {}).get("replicas")
+        try:
+            return current is None or int(params.get("replicas")) > int(current)
+        except (TypeError, ValueError):
+            return False
+    return True

@@ -84,10 +84,12 @@ Every failure was an escalation or a timeout. No architecture except the ablatio
 
 ### Fixed after this run
 
-The negative-number bug was found by reading these v3 failures.
-- **The fix:** compare claimed numbers with the magnitude of the observed value. A regression test is in `tests/test_evidence_gate.py`.
-- **The check:** on the dev cert scenario it resolved 2/2 afterwards (that scenario had failed with the same "0.02" refusal in a dev run). Two runs on one dev scenario is weak evidence.
-- **What stays the same:** the v3 numbers above are **not** re-scored or re-run with the fix. Re-measuring on the set where the bug was found would be tuning on the test set. Its effect needs a fresh held-out split.
+None of these changes are reflected in the numbers above: the v3 results are **not** re-scored or re-run. Re-measuring on the set where problems were found would be tuning on the test set, so their effect needs a fresh held-out split. Regression tests are in `tests/test_followup_review.py` and `tests/test_evidence_gate.py`.
+
+- **Negative numbers (found in these failures):** an expired certificate's `days_remaining` is negative, and the gate dropped the sign. The first fix compared magnitudes. The follow-up review showed that let a typed `days_remaining = 0.02` pass against −0.02, so values are now signed: typed values must match exactly, and prose may match by magnitude only when its words carry the sign ("expired 0.02 days ago"). On the dev cert scenario the first fix resolved 2/2; two runs on one dev scenario is weak evidence.
+- **Parameter-exact eligibility (follow-up review):** `scale_service` must add replicas beyond the count observed for that service; scaling down passed before. `enable_circuit_breaker` must name the dependency observed degraded; any degraded dependency was enough before. The simulator no longer counts scaling down as a fix either.
+- **Same-component support (follow-up review):** CPU saturation on one service and a load increase on another no longer support a traffic spike. The same applies to a deploy and errors on different services for a bad deployment.
+- **Post-remediation telemetry (follow-up review):** the recovery cycle used to re-investigate pre-remediation telemetry. The investigation tools now show cleared faults as resolved and keep the remaining ones. This mainly affects multi-cause incidents such as `multi_index_spike`.
 
 ## Comparison with v2
 

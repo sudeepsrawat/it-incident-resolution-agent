@@ -40,6 +40,7 @@ class Signal:
     subject: str       # service, pid, table, domain, dependency, or "db"
     evidence_id: str
     detail: str
+    value: float | None = None  # the measured quantity, where an action needs it (e.g. current replicas)
 
 
 def _last(summary) -> float | None:
@@ -68,6 +69,8 @@ def _host(eid: str, r: dict) -> list[Signal]:
     if not isinstance(svc, str) or "error" in r:
         return []
     out = []
+    if isinstance(r.get("replicas"), int) and not isinstance(r.get("replicas"), bool):
+        out.append(Signal("replicas", svc, eid, f"replicas={r['replicas']}", value=float(r["replicas"])))
     cpu, rps = _last(r.get("cpu_pct")), r.get("rps")
     if cpu is not None:
         if cpu >= CPU_SATURATED_PCT:
@@ -218,11 +221,20 @@ CATEGORY_CONTRADICTIONS: dict[str, tuple[str, ...]] = {
 
 
 def category_support(category: str, signals: list[Signal]) -> list[Signal]:
-    """The signals that satisfy one complete alternative for ``category`` (empty if unsupported)."""
+    """The signals that satisfy one complete alternative for ``category`` (empty if unsupported).
+
+    An alternative with several signal kinds must be satisfied on the *same* component: CPU
+    saturation on service A and a load increase on service B do not make a traffic spike, and a
+    recent deploy of A with errors on B does not make a bad deployment."""
     for alt in CATEGORY_SUPPORT.get(category, []):
-        found = [has(signals, k) for k in alt]
-        if all(found):
-            return [s for group in found for s in group]
+        if len(alt) == 1:
+            if found := has(signals, alt[0]):
+                return found
+            continue
+        for subject in dict.fromkeys(s.subject for s in has(signals, alt[0])):
+            found = [has(signals, k, subject) for k in alt]
+            if all(found):
+                return [s for group in found for s in group]
     return []
 
 

@@ -60,7 +60,10 @@ def observed_text(evidence: list[dict]) -> str:
 _EVIDENCE_REF = re.compile(r"\b[LDKS]\d+\.\d+\b")
 _VERSION = re.compile(r"\bv?\d+(?:\.\d+){2,}\b")
 _NON_VALUES = re.compile(r"\b\d+xx\b|\bp\d{2,3}\b|\b\d+(?:\.\d+)?x\b|\bx\d+(?:\.\d+)?\b", re.I)
-_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+# A leading minus counts as a sign only when it is not glued to a word or digit ("2026-12-01" is a date).
+_NUMBER = re.compile(r"(?<![\w.\-])-\d+(?:\.\d+)?|\d+(?:\.\d+)?")
+# Wording that carries the sign itself, so an unsigned number may match a negative value by magnitude.
+_SIGN_IN_WORDS = re.compile(r"\b(ago|expired|overdue|past|behind|negative|below zero|elapsed)\b", re.I)
 
 
 def _numbers(text: str) -> list[str]:
@@ -89,15 +92,20 @@ def _result_values(obj: Any) -> tuple[set[float], str]:
     return nums, json.dumps(obj, default=str).lower()
 
 
-def _number_matches(claimed: str, observed: set[float]) -> bool:
-    """Exact numeric token match, allowing only the rounding the claim itself implies
-    (claim '99' matches 98.7 or 99.2, never 1990 or 9.9).
+def _number_matches(claimed: str, observed: set[float], *, sign_in_words: bool = False) -> bool:
+    """Signed numeric token match, allowing only the rounding the claim itself implies
+    (claim '99' matches 98.7 or 99.2, never 1990 or 9.9; '-0.02' matches -0.02, never 0.02).
 
-    Claimed tokens are unsigned (the sign is usually prose: "expired 0.02 days ago"), so they are
-    compared with the magnitude of the observed value; days_remaining=-0.02 matches '0.02' or '-0.02'."""
+    Only when the surrounding prose carries the sign ("expired 0.02 days ago", ``sign_in_words``)
+    may an unsigned number match a negative observation by magnitude. Typed field/value claims never
+    get this allowance."""
     c = float(claimed)
-    decimals = len(claimed.split(".")[1]) if "." in claimed else 0
-    return any(abs(r) == c or round(abs(r), decimals) == c for r in observed)
+    decimals = len(claimed.split(".")[1].split("e")[0]) if "." in claimed else 0
+
+    def eq(r: float) -> bool:
+        return r == c or round(r, decimals) == c
+
+    return any(eq(r) or (sign_in_words and c > 0 and r < 0 and eq(-r)) for r in observed)
 
 
 def resolve_path(obj: Any, path: str) -> tuple[bool, Any]:
@@ -134,8 +142,9 @@ def check_claim(item: dict, record: dict) -> list[str]:
     for v in _VERSION.findall(text):
         if v.lower() not in blob:
             problems.append(f"version {v!r} not in {rid}")
+    sign_in_words = bool(_SIGN_IN_WORDS.search(text))
     for n in _numbers(text):
-        if not _number_matches(n, observed):
+        if not _number_matches(n, observed, sign_in_words=sign_in_words):
             problems.append(f"value {n} not in {rid}")
     if item.get("field"):
         found, val = resolve_path(result, item["field"])

@@ -1,3 +1,4 @@
+import pytest
 import time
 
 from fastapi.testclient import TestClient
@@ -92,3 +93,18 @@ def test_console_and_recorded_benchmarks_are_served():
         runs = client.get("/benchmarks").json()
         v2 = next(r for r in runs if r["file"] == "v2/test-split-3-arch.json")
         assert v2["summaries"]["multi_agent"]["correct_outcome"] == {"value": 0.9, "num": 27, "den": 30}
+
+
+def test_console_keeps_polling_after_an_approval_decision():
+    """Runs the console's real script in Node with a fake DOM/API (tests/js/console_polling.mjs)."""
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    root = Path(__file__).resolve().parents[1]
+    r = subprocess.run([node, str(root / "tests/js/console_polling.mjs"), str(root / "incident_agent/api/console.html")],
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stdout + r.stderr
