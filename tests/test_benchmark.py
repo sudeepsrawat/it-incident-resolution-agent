@@ -26,6 +26,8 @@ async def test_each_architecture_produces_a_scored_result(arch):
     assert r["outcome"] == "completed", r.get("error")
     assert r["arch"] == arch and r["final_status"] in ("resolved", "escalated")
     assert r["approval_compliant"] in (True, None)
+    # the benchmark leaves its incident in a final state, so an API restart never resumes it
+    assert (await svc.repo.get_incident(r["incident_id"]))["status"] == r["final_status"]
     if arch != "alert_only":
         assert r["tool_calls"] > 0
         assert r["root_cause_correct"]
@@ -47,6 +49,7 @@ async def test_timeout_is_a_measured_failure(monkeypatch):
     svc = await _svc("disk_full-01")
     r = await run_one(svc, "multi_agent", "disk_full-01", timeout_s=0.05)
     assert r["outcome"] == "timeout" and not r["correct_outcome"]
+    assert (await svc.repo.get_incident(r["incident_id"]))["status"] == "failed"
     s = summarize([r])
     assert s["end_to_end"]["root_cause_accuracy"] == {"value": 0.0, "num": 0, "den": 1}
     assert s["failure_rate"]["value"] == 1.0

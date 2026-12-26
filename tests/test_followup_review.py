@@ -136,3 +136,58 @@ async def test_renewed_certificate_is_no_longer_expired():
     await apply(repo, env, "renew_certificate", {"domain": expired[0]["domain"]})
     now = {c["domain"]: c["status"] for c in (await check_certificates(ctx))["certificates"]}
     assert now[expired[0]["domain"]] == "ok"
+
+
+def test_the_sign_word_must_qualify_the_number_itself():
+    """A distant 'expired' must not license an unsigned number elsewhere in the claim."""
+    rec = {"id": "L0.6", "result": {"certificates": [
+        {"domain": "api.shop.example", "days_remaining": -0.02, "status": "EXPIRED"},
+        {"domain": "payments.shop.example", "days_remaining": 41.5, "status": "ok"}]}}
+    assert check_claim({"observation": "api.shop.example expired 0.02 days ago"}, rec) == []
+    assert check_claim({"observation": "0.02 days ago api.shop.example expired"}, rec) == []
+    far = "api.shop.example still has 0.02 days remaining while payments.shop.example is fine but another one expired"
+    assert check_claim({"observation": far}, rec)
+
+
+# ---------------------------------------------------------------- restart safety
+async def test_restart_does_not_resume_old_incidents():
+    from datetime import timedelta
+
+    from incident_agent.config import Settings
+    from incident_agent.service import IncidentService
+    from tests.fakes import oracle_models
+
+    models, _ = oracle_models("disk_full-00")
+    svc = IncidentService.in_memory(models, HashEmbedder(), settings=Settings(_env_file=None, recover_max_age_hours=24))
+    from incident_agent.simulation.environment import load_scenario
+    old = await svc.create_incident(load_scenario("disk_full-00")["alert"], "disk_full-00")
+    rec = svc.repo.incidents[str(old["id"])]
+    rec["created_at"] = rec["created_at"] - timedelta(hours=48)
+    assert await svc.recover() == []
+    assert not svc.is_running(str(old["id"]))
+
+
+async def test_incident_runs_are_bounded_by_the_run_slots():
+    import asyncio
+
+    from incident_agent.config import Settings
+    from incident_agent.service import IncidentService
+    from tests.fakes import oracle_models
+
+    models, _ = oracle_models("disk_full-00")
+    svc = IncidentService.in_memory(models, HashEmbedder(), settings=Settings(_env_file=None, max_concurrent_runs=2))
+    live, peak = 0, 0
+
+    async def work():
+        nonlocal live, peak
+        live += 1
+        peak = max(peak, live)
+        await asyncio.sleep(0.02)
+        live -= 1
+
+    for i in range(5):
+        svc.spawn(f"inc-{i}", work())
+    assert all(svc.is_running(f"inc-{i}") for i in range(5))  # queued runs still count as running
+    while any(svc.is_running(f"inc-{i}") for i in range(5)):
+        await asyncio.sleep(0.01)
+    assert peak == 2

@@ -9,6 +9,7 @@ import logging
 import sys
 import uuid
 from contextlib import AsyncExitStack
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from langgraph.checkpoint.memory import InMemorySaver
@@ -45,6 +46,7 @@ class IncidentService:
         self.remediation = RemediationExecutor(repo, settings)
         self.graph = compile_graph(checkpointer)
         self._tasks: dict[str, asyncio.Task] = {}
+        self._run_slots = asyncio.Semaphore(max(1, settings.max_concurrent_runs))
         self._stack: AsyncExitStack | None = None
         self._langfuse = None
         if settings.langfuse_enabled:
@@ -177,7 +179,8 @@ class IncidentService:
     def spawn(self, incident_id: str, coro) -> None:
         async def _wrapped():
             try:
-                await coro
+                async with self._run_slots:  # queued runs wait here; is_running() is already true
+                    await coro
             except Exception:  # noqa: BLE001 - already recorded on the incident
                 pass
             finally:
@@ -191,10 +194,20 @@ class IncidentService:
         return incident_id in self._tasks
 
     async def recover(self) -> list[str]:
-        """Resume incidents interrupted by a crash/restart from their last checkpoint."""
+        """Resume incidents interrupted by a crash/restart from their last checkpoint.
+
+        Only incidents created within ``recover_max_age_hours`` are resumed, and resumed runs share
+        the ``max_concurrent_runs`` slots, so a restart never floods the model server with old work."""
         resumed = []
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=self.settings.recover_max_age_hours)
+        skipped = 0
         for row in await self.repo.list_incidents(limit=200):
             if row["status"] not in ACTIVE_STATUSES:
+                continue
+            created = row.get("created_at")
+            if isinstance(created, datetime) and (created if created.tzinfo else
+                                                  created.replace(tzinfo=timezone.utc)) < cutoff:
+                skipped += 1
                 continue
             iid = str(row["id"])
             snap = await self.snapshot(iid)
@@ -207,6 +220,8 @@ class IncidentService:
             elif row["status"] == "open":
                 self.spawn(iid, self.start(iid))
                 resumed.append(iid)
+        if skipped:
+            log.info("not resuming %d incident(s) older than %.0f h", skipped, self.settings.recover_max_age_hours)
         return resumed
 
     # ------------------------------------------------------------------ observability

@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     # An execution still 'started' within this window is in progress, not abandoned.
     execution_lease_s: float = 120.0
     llm_seed: int | None = None
+    # Incident runs in flight at once (one local GPU); further runs queue instead of flooding Ollama.
+    max_concurrent_runs: int = 2
+    # On startup, only incidents created within this window are resumed; older ones are left alone.
+    recover_max_age_hours: float = 24.0
 
     cost_per_1k_input_tokens: float = 0.0
     cost_per_1k_output_tokens: float = 0.0

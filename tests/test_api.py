@@ -93,6 +93,10 @@ def test_console_and_recorded_benchmarks_are_served():
         runs = client.get("/benchmarks").json()
         v2 = next(r for r in runs if r["file"] == "v2/test-split-3-arch.json")
         assert v2["summaries"]["multi_agent"]["correct_outcome"] == {"value": 0.9, "num": 27, "den": 30}
+        files = [r["file"] for r in runs]
+        assert files.index("v3/test-v3-5-arch-2-repeats-merged.json") < files.index("v2/test-split-3-arch.json")
+        assert "v3/test-v3-5-arch-2-repeats.json" not in files            # superseded by the merged result
+        assert "v3/rerun-sleep-interrupted-single_agent.json" not in files  # supporting file, not a result
 
 
 def test_console_keeps_polling_after_an_approval_decision():

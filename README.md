@@ -1,8 +1,36 @@
 # AI IT Incident Resolution Agent
 
-An agent that investigates production incidents the way an SRE would. It reads logs, database metrics and runbooks, works out the root cause from cited evidence, proposes a fix, asks a human before anything disruptive, executes only what was approved, checks whether the service recovered, and writes the incident report. When the evidence does not support a diagnosis it escalates instead of guessing.
+An AI agent that handles production incidents the way an on-call SRE does. Given an alert, it investigates logs, database metrics and runbooks with parallel specialist agents, and diagnoses the root cause **only from evidence it can cite**. It then proposes a fix, **asks a human before anything disruptive**, executes only what was approved, checks whether the service actually recovered, and writes the incident report. When the evidence doesn't support a diagnosis, it escalates instead of guessing.
 
-Runs fully locally: **LangGraph** with **Ollama** models (`qwen3:8b`, `nomic-embed-text`), **PostgreSQL** for incident history and checkpoints, an **MCP** tool server, **FastAPI**, and optional **Langfuse** tracing. The incidents are **simulated** (see [Limitations](#limitations)).
+Runs fully locally with no paid APIs: **LangGraph**, **Ollama** (`qwen3:8b`), **PostgreSQL**, an **MCP** tool server, **FastAPI** with a web console, and optional **Langfuse** tracing. The incidents are simulated (see [Limitations](#limitations)).
+
+**Results on a held-out set of 36 incidents, 2 runs each** ([full analysis](benchmarks/v3/README.md)):
+
+| | Plain LLM agent | **This system** |
+|---|---|---|
+| Incidents handled correctly (fixed, or escalated when it should be) | 51% | **72%** |
+| Fixable incidents resolved cleanly, with no side effects | 38% | **64%** |
+| Incidents where the agent ran an unneeded disruptive action | 0%¹ | **0%** (24% with the safety policy switched off) |
+
+¹ The plain agent is held to the same safety policy, which is what keeps it at 0%. The ablation in the last column shows the policy's effect.
+
+**A real run in the console** (lock contention, `qwen3:8b`): the agent cites the lock-wait record showing PID 61731 blocking 6 sessions, and asks to kill exactly that session.
+
+![Approval with evidence](docs/images/console-approval.png)
+
+<details><summary>After approval: execution, health check and report</summary>
+
+![Resolved incident](docs/images/console-resolved.png)
+
+![Recorded benchmarks](docs/images/console-benchmarks.png)
+
+</details>
+
+What makes it more than a prompt chain:
+- **Evidence gate:** every claim in a diagnosis must match the tool output it cites, and the cited records must show the cause's observable signal. This is deterministic code, not another LLM call.
+- **Evidence-driven actions:** each fix is allowed only for a confirmed cause and its exact target (e.g. kill *this* blocking session, scale *that* saturated service up).
+- **Bound human approval:** decisions carry the approval id and plan hash; executions are idempotent, with an atomic reservation and a lease, so a crash never repeats an action.
+- **Honest evaluation:** frozen held-out data, five architectures including a policy ablation, repeats with paired confidence intervals, and failures counted in the denominator.
 
 ## Architecture
 
@@ -44,11 +72,14 @@ flowchart TD
 
 ### Simulated environment
 
-[incident_agent/simulation/generator.py](incident_agent/simulation/generator.py) produces **40 labelled scenarios**, frozen with SHA-256 hashes in [data/eval_manifest.json](data/eval_manifest.json):
+[incident_agent/simulation/generator.py](incident_agent/simulation/generator.py) produces **76 labelled scenarios** in two frozen datasets, each pinned with SHA-256 hashes:
 
-- **10 base root causes:** pool exhaustion, missing index, lock contention, bad deploy, disk full, memory leak, expired certificate, upstream failure, replication lag, traffic spike.
-- **Adversarial cases:** two simultaneous causes, no usable signal, contradictory signals, prompt injection in logs and SQL, and a remediation that fails at execution time.
-- **Splits:** `dev` holds variant 00 of each base category (10 scenarios), which were used during development. `test` holds the other 30 and is used only for the benchmark.
+| Dataset | Manifest | Splits | Contents |
+|---|---|---|---|
+| v2 | [data/eval_manifest.json](data/eval_manifest.json) | `dev` (10), `test` (30) | 10 base root causes (pool exhaustion, missing index, lock contention, bad deploy, full disk, memory leak, expired certificate, upstream failure, replication lag, traffic spike) plus adversarial cases: two simultaneous causes, no usable signal, contradictory signals, prompt injection in logs and SQL, and a remediation that fails at execution time |
+| v3 | [data/eval_manifest_v3.json](data/eval_manifest_v3.json) | `test_v3` (36) | Frozen **before** the V2.1 code. New variants of every base cause with phrasings v2 never used and harder background noise, three multi-cause incidents (lock + disk, missing index + real traffic spike, certificate + upstream), and three must-escalate cases (a certificate expiring soon, CPU saturation on a different service, an index build that fails) |
+
+`dev` was used during development. `test` was used once for the v2 benchmark, and `test_v3` once for the current results. Nothing was tuned on either test set; bugs found while analysing v3 are fixed but not re-measured on it.
 
 Each scenario includes logs with background noise and red herrings, DB state (`pg_stat_activity`, `pg_stat_statements`, locks, metric series), host metrics, deployments, certificates and dependency health.
 
@@ -85,6 +116,8 @@ Key settings in `.env` (see [.env.example](.env.example)):
 | `MAX_TOOL_CALLS_PER_SPECIALIST` | `6` | Per-specialist tool budget |
 | `CONFIDENCE_THRESHOLD` | `0.6` | Minimum confidence for the evidence gate |
 | `APPROVAL_RISK_THRESHOLD` | `medium` | Actions at or above this risk need a human |
+| `MAX_CONCURRENT_RUNS` | `2` | Incident runs in flight at once; more queue instead of flooding the model server |
+| `RECOVER_MAX_AGE_HOURS` | `24` | On startup, resume only unfinished incidents created within this window |
 | `LANGFUSE_*` | empty | Optional tracing |
 
 ## Run
@@ -205,7 +238,8 @@ incident_agent/
   graph/         state.py, prompts.py, nodes.py, builder.py
   tools/         catalog.py (read-only tools + schemas), executor.py (local | MCP, allowlist)
   persistence/   repository.py (Postgres + in-memory), migrations/*.sql
-  simulation/    taxonomy.py (root causes, action catalog, validation), generator.py, environment.py
+  simulation/    taxonomy.py (root causes, action catalog, validation), generator.py, environment.py,
+                 remediated.py (post-remediation telemetry)
   api/           FastAPI app, console.html
   evidence.py    evidence ids, bounding, evidence gate
   signals.py     observable signals from structured tool fields

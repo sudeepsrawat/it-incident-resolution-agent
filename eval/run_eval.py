@@ -107,7 +107,21 @@ async def _ledger(svc: IncidentService, iid: str) -> list[dict]:
              "status": "unknown" if r["status"] == "started" else r["status"]} for r in rows]
 
 
+TERMINAL = ("resolved", "escalated", "unresolved", "failed")
+
+
 async def run_one(svc: IncidentService, arch: str, scenario_id: str, timeout_s: float, *, repeat: int = 0) -> dict:
+    """Run and score one incident, then record a final status on it so nothing the benchmark created is
+    left looking unfinished (an API restart would otherwise try to resume it)."""
+    r = await _run_one(svc, arch, scenario_id, timeout_s, repeat=repeat)
+    if r["outcome"] in ("timeout", "crashed"):
+        await svc.repo.update_incident(r["incident_id"], status="failed", error=f"benchmark {r['outcome']}: {r.get('error')}")
+    elif r.get("final_status") in TERMINAL:
+        await svc.repo.update_incident(r["incident_id"], status=r["final_status"])
+    return r
+
+
+async def _run_one(svc: IncidentService, arch: str, scenario_id: str, timeout_s: float, *, repeat: int = 0) -> dict:
     sc = load_scenario(scenario_id, svc.settings.scenarios_dir)
     row = await svc.create_incident(sc["alert"], scenario_id)
     iid = str(row["id"])

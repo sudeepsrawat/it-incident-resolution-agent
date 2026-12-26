@@ -66,8 +66,26 @@ _NUMBER = re.compile(r"(?<![\w.\-])-\d+(?:\.\d+)?|\d+(?:\.\d+)?")
 _SIGN_IN_WORDS = re.compile(r"\b(ago|expired|overdue|past|behind|negative|below zero|elapsed)\b", re.I)
 
 
+def _blank(m: re.Match) -> str:
+    return " " * len(m.group(0))
+
+
+def _number_spans(text: str) -> list[tuple[str, int, int]]:
+    """Numeric tokens with their positions in ``text`` (ids, versions and non-values masked out)."""
+    masked = _NON_VALUES.sub(_blank, _VERSION.sub(_blank, _EVIDENCE_REF.sub(_blank, text)))
+    return [(m.group(0), m.start(), m.end()) for m in _NUMBER.finditer(masked)]
+
+
 def _numbers(text: str) -> list[str]:
-    return _NUMBER.findall(_NON_VALUES.sub(" ", _VERSION.sub(" ", _EVIDENCE_REF.sub(" ", text))))
+    return [n for n, _, _ in _number_spans(text)]
+
+
+SIGN_WINDOW = 24  # characters: the sign-carrying word must sit next to the number it qualifies
+
+
+def _sign_in_words_near(text: str, start: int, end: int) -> bool:
+    """'expired 0.02 days ago' qualifies 0.02; a distant 'expired' elsewhere in the sentence does not."""
+    return bool(_SIGN_IN_WORDS.search(text[max(0, start - SIGN_WINDOW):end + SIGN_WINDOW]))
 
 
 def _result_values(obj: Any) -> tuple[set[float], str]:
@@ -142,9 +160,8 @@ def check_claim(item: dict, record: dict) -> list[str]:
     for v in _VERSION.findall(text):
         if v.lower() not in blob:
             problems.append(f"version {v!r} not in {rid}")
-    sign_in_words = bool(_SIGN_IN_WORDS.search(text))
-    for n in _numbers(text):
-        if not _number_matches(n, observed, sign_in_words=sign_in_words):
+    for n, start, end in _number_spans(text):
+        if not _number_matches(n, observed, sign_in_words=_sign_in_words_near(text, start, end)):
             problems.append(f"value {n} not in {rid}")
     if item.get("field"):
         found, val = resolve_path(result, item["field"])

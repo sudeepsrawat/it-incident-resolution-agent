@@ -14,8 +14,8 @@
   header .note { color:var(--muted); font-size:12px; }
   nav button { background:none; border:0; padding:6px 10px; border-radius:6px; cursor:pointer; color:var(--muted); font:inherit; }
   nav button.on { background:var(--chip); color:var(--ink); }
-  main { display:grid; grid-template-columns: 300px 1fr; gap:16px; padding:16px 20px; }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  main { display:grid; grid-template-columns: 300px minmax(0, 1fr); gap:16px; padding:16px 20px; }
+  .panel { min-width:0; overflow-wrap:anywhere; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; }
   .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 10px; font-weight:600; }
   select, input[type=text] { width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
   button.primary { background:var(--accent); color:#fff; border:0; padding:8px 12px; border-radius:6px; cursor:pointer; font:inherit; }
@@ -28,16 +28,17 @@
   .status { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:var(--chip); }
   .status.resolved { background:#e3f2ea; color:var(--ok); } .status.escalated, .status.unresolved { background:#fbefd9; color:var(--warn); }
   .status.failed { background:#f9e1df; color:var(--bad); } .status.awaiting_approval { background:#e4ebfa; color:var(--accent); }
-  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  .grid2 { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:16px; }
   .stack > * + * { margin-top:16px; }
   table { border-collapse:collapse; width:100%; font-size:13px; }
   th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
   code, .mono { font-family: ui-monospace, Consolas, monospace; font-size:12px; }
   .timeline { max-height:420px; overflow:auto; }
-  .ev { display:grid; grid-template-columns: 70px 150px 1fr; gap:8px; padding:4px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+  .ev { display:grid; grid-template-columns: 70px 150px minmax(0, 1fr); overflow-wrap:anywhere; gap:8px; padding:4px 0; border-bottom:1px dashed var(--line); font-size:12px; }
   .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
-  .report { white-space:pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size:12px; max-height:520px; overflow:auto; }
+  td.mono:first-child { white-space:nowrap; overflow-wrap:normal; }
+  .report { white-space:pre-wrap; overflow-wrap:anywhere; font-family: ui-monospace, Consolas, monospace; font-size:12px; max-height:520px; overflow:auto; }
   .empty { color:var(--muted); padding:20px 0; text-align:center; }
   .hidden { display:none; }
 </style>
@@ -109,7 +110,8 @@ function evLine(e) {
   else if (e.event_type === "policy_rejected") txt = (p.rejected || []).map(r => `<span class=warn>refused</span> <code>${esc(r.action)}</code>: ${esc(r.reason)}`).join("<br>");
   else if (e.node === "verify") txt = `health: <b>${esc(p.state || (p.healthy ? "healthy" : "not healthy"))}</b> ${esc(p.note || "")} -> ${esc(p.next || "")}`;
   else if (e.node === "execute_remediation") txt = `<code>${esc(p.action)}</code> ${esc(JSON.stringify(p.params || {}))} -> <b>${esc(p.status)}</b>`;
-  else if (e.node === "execution_policy") txt = `<span class=bad>execution refused</span>: ${esc(p.reason)}`;
+  else if (e.node === "execution_policy" && e.event_type === "rejected") txt = `<span class=bad>execution refused</span>: ${esc(p.reason)}`;
+  else if (e.node === "execution_policy") txt = `<code>${esc(p.action)}</code> ${esc(JSON.stringify(p.params || {}))} -> <b>${esc(p.status)}</b> <span class="muted mono">${esc(String(p.execution_id || "").slice(0, 12))}</span>`;
   else txt = esc(Object.keys(p).length ? JSON.stringify(p).slice(0, 180) : "");
   const t = new Date(e.ts).toLocaleTimeString();
   return `<div class="ev"><span class="muted">${esc(t)}</span><span><b>${esc(e.node)}</b> <span class="muted">${esc(e.event_type)}</span></span><span>${txt}</span></div>`;
@@ -166,7 +168,7 @@ async function refresh() {
       <p class="muted mono">${esc(id)} - ${esc(inc.environment_id)}</p></div>
     ${req ? approvalPanel(req) : ""}
     <div class="grid2">
-      <div class="panel"><h2>Timeline (${events.length} events)</h2><div class="timeline">${events.map(evLine).join("") || '<div class="empty">waiting...</div>'}</div></div>
+      <div class="panel"><h2>Timeline (${events.length} events, newest first)</h2><div class="timeline">${[...events].reverse().map(evLine).join("") || '<div class="empty">waiting...</div>'}</div></div>
       <div class="stack">
         <div class="panel"><h2>Cited evidence</h2>${cites ? `<table><tr><th>Id</th><th>Observation</th></tr>${cites}</table>` : '<div class="muted">no diagnosis yet</div>'}
           ${diag?.assessment ? `<p class="muted">Citation validity ${Math.round((diag.assessment.groundedness || 0) * 100)}% (consistency with cited results, not proof of truth).</p>
@@ -190,6 +192,10 @@ async function loadBench() {
 }
 
 loadScenarios(); loadIncidents();
+// Deep links: ?incident=<id> opens an incident, ?tab=bench opens the recorded benchmarks.
+const params = new URLSearchParams(location.search);
+if (params.get("tab") === "bench") $("tab-bench").onclick();
+else if (params.get("incident")) open(params.get("incident"));
 </script>
 </body>
 </html>

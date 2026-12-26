@@ -155,6 +155,37 @@ async def test_partial_recovery_reinvestigates_with_fresh_approval_then_resolves
     assert [a["status"] for a in appr] == ["consumed", "consumed"] and appr[0]["plan_hash"] != appr[1]["plan_hash"]
     assert [a["action"] for a in svc.repo.actions] == ["rollback_deployment", "cleanup_disk"]
     assert [p["action"] for p in vals["plan_history"]] == ["rollback_deployment", "cleanup_disk"]
+    # the recovery cycle re-investigated post-rollback telemetry, where the remaining fault is still visible
+    recovery_host = [e["result"] for e in vals["evidence"]
+                     if e["tool"] == "get_host_metrics" and e.get("ok") and e["round"] == 1]
+    assert recovery_host and recovery_host[0]["disk_pct"]["last"] >= 95
+
+
+def _host_evidence(vals, rnd):
+    return [e["result"] for e in vals["evidence"] if e["tool"] == "get_host_metrics" and e.get("ok")
+            and e["round"] == rnd]
+
+
+async def test_recovery_sees_the_cleared_fault_as_fixed_and_the_remaining_one_as_active():
+    """Reverse order on multi_cause-00: clean the disk first. The recovery cycle must see a normal disk
+    (post-remediation telemetry) while the bad deploy keeps the errors up, then roll back and resolve."""
+    sid = "multi_cause-00"
+    svc_name = load_scenario(sid)["alert"]["service"]
+    plans = [[{"action": "cleanup_disk", "params": {"service": svc_name}, "rationale": "disk full"}],
+             [{"action": "rollback_deployment", "params": {"service": svc_name}, "rationale": "bad deploy"}]]
+    svc, _ = await make_service(sid, diagnosis_sequence=["disk_full", "bad_deployment"], plan_sequence=plans)
+    iid = await new_incident(svc, sid)
+    out = await svc.start(iid)
+    if out["status"] == "awaiting_approval":
+        out = await svc.decide(iid, "approve", approver="alice")
+    if out["status"] == "awaiting_approval":
+        out = await svc.decide(iid, "approve", approver="alice")
+    vals = (await svc.snapshot(iid))["values"]
+    before, during = _host_evidence(vals, 0)[0], _host_evidence(vals, 1)[0]
+    assert before["disk_pct"]["last"] >= 95 and during["disk_pct"]["last"] < 85      # cleared fault looks fixed
+    assert during["error_rate_pct"]["last"] == before["error_rate_pct"]["last"]      # remaining fault still active
+    assert out["status"] == "resolved", vals.get("assessment", {}).get("reasons")
+    assert [a["action"] for a in svc.repo.actions] == ["cleanup_disk", "rollback_deployment"]
 
 
 async def test_recovery_is_bounded_and_escalates_when_nothing_new_is_eligible():

@@ -90,9 +90,15 @@ def create_app(service: IncidentService | None = None) -> FastAPI:
 
     @app.get("/benchmarks")
     async def benchmarks():
-        """Recorded benchmark runs only (as committed under benchmarks/); nothing is computed here."""
+        """Recorded benchmark runs only (as committed under benchmarks/); nothing is computed here.
+
+        Newest dataset first. A raw run that has a ``-merged`` counterpart, and single-scenario re-runs
+        (split ``custom``), are supporting files rather than results, so they are not listed."""
         out = []
-        for f in sorted((ROOT_DIR / "benchmarks").glob("*/*.json")):
+        files = sorted((ROOT_DIR / "benchmarks").glob("*/*.json"), key=lambda f: (f.parent.name, f.name), reverse=True)
+        for f in files:
+            if f.with_name(f.stem + "-merged.json").exists():
+                continue
             try:
                 d = json.loads(f.read_text(encoding="utf-8"))
             except (OSError, ValueError):
@@ -100,6 +106,8 @@ def create_app(service: IncidentService | None = None) -> FastAPI:
             if "summaries" not in d:
                 continue
             c = d.get("config", {})
+            if c.get("split") == "custom":
+                continue
             out.append({"file": f"{f.parent.name}/{f.name}", "dataset": c.get("dataset_version"),
                         "split": c.get("split"), "scenarios": len(c.get("scenarios", [])),
                         "repeats": c.get("repeats", 1), "git_commit": c.get("git_commit"),

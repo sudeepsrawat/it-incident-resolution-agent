@@ -15,6 +15,7 @@ const req = { approval_id: 7, plan_hash: "a".repeat(64), diagnosis: { root_cause
               assessment: { sufficient: true }, plan: [{ action: "kill_db_session", params: { pid: "1" }, risk: "medium", requires_approval: true }] };
 const events = () => {
   const ev = [{ ts: "2026-12-26T10:00:00Z", node: "approval_gate", event_type: "interrupt", payload: {} }];
+  if (stage !== "awaiting") ev.push({ ts: "2026-12-26T10:00:04Z", node: "execution_policy", event_type: "executed", payload: { action: "kill_db_session", params: { pid: "1" }, status: "succeeded", execution_id: "x1" } });
   if (stage !== "awaiting") ev.push({ ts: "2026-12-26T10:00:05Z", node: "execute_remediation", event_type: "executed", payload: { action: "kill_db_session", status: "succeeded" } });
   if (stage === "resolved") ev.push({ ts: "2026-12-26T10:00:09Z", node: "verify", event_type: "verified", payload: { state: "recovered", healthy: true, next: "report" } });
   return ev;
@@ -49,7 +50,7 @@ const document = {
 const intervals = new Map(); let nextId = 1;
 const ctx = vm.createContext({ document, fetch, alert: (m) => { throw new Error("alert: " + m); }, console,
   setInterval: (fn) => { intervals.set(nextId, fn); return nextId++; }, clearInterval: (id) => intervals.delete(id),
-  Date, JSON, Promise, Object, String, Math, Error });
+  Date, JSON, Promise, Object, String, Math, Error, URLSearchParams, location: { search: "" } });
 vm.runInContext(script, ctx);
 const flush = () => new Promise((r) => setImmediate(r));
 const tick = async () => { for (const fn of [...intervals.values()]) await fn(); for (let i = 0; i < 5; i++) await flush(); };
@@ -70,4 +71,5 @@ for (let i = 0; i < 6 && intervals.size; i++) await tick();
 assert.match(el("detail").innerHTML, /REPORT-DONE/, "the report appears without a manual refresh");
 assert.match(el("detail").innerHTML, /recovered/, "the verification step appears without a manual refresh");
 assert.equal(intervals.size, 0, "polling stops once the incident is terminal");
+assert.doesNotMatch(el("detail").innerHTML, /execution refused/, "a successful execution is not shown as refused");
 console.log("console polling ok");
