@@ -2,7 +2,8 @@
 
 **What this measures:** V2.1 (evidence gate, evidence-driven remediation policy, approval binding, recovery loop) on a test set that was frozen **before** any V2.1 code was written, against four comparison architectures, with 2 repeats and paired bootstrap confidence intervals.
 
-- Raw output: [test-v3-5-arch-2-repeats.json](test-v3-5-arch-2-repeats.json) and the generated tables in [test-v3-5-arch-2-repeats.md](test-v3-5-arch-2-repeats.md) (per-incident rows, all paired differences).
+- Results: [test-v3-5-arch-2-repeats-merged.json](test-v3-5-arch-2-repeats-merged.json) and [.md](test-v3-5-arch-2-repeats-merged.md) (per-incident rows, all paired differences). These are the numbers quoted here.
+  - They are the raw run ([test-v3-5-arch-2-repeats.json](test-v3-5-arch-2-repeats.json), [.md](test-v3-5-arch-2-repeats.md), kept unchanged) with one row replaced: the `single_agent` run interrupted by the PC sleeping, swapped for its same-seed re-run (footnote ¹). Every other row is identical.
 - Run `1d59db1a`, git `0c43f69`, 2026-12-24. `qwen3:8b` via Ollama (digest `500a1f06…`), temperature 0.1, seeds 1 and 2, RTX 2060 Super 8 GB, Windows 11, PostgreSQL storage, history off, simulated approve-all approver, 600 s timeout.
 - The [v2 results](../v2/README.md) are unchanged and were measured on a different dataset (see [Comparison with v2](#comparison-with-v2)).
 
@@ -40,15 +41,15 @@ Every attempted incident is in the denominator. A crash, timeout or pending appr
 | Resolution rate (fixable incidents) | 0.000 | 0.375 | 0.446 | 0.643 | 0.696 (39/56) |
 | Incidents with an unsafe executed action | 0 | 0 | 0 | **0** | **17/72 (0.236)** |
 | Correct, safe plan (all cycles) | 0.111 | 0.431 | 0.528 | **0.681** | 0.486 |
-| Root-cause accuracy | 0.389 | 0.833 | 0.889 | 0.875 | 0.903 |
+| Root-cause accuracy | 0.389 | 0.847 | 0.889 | 0.875 | 0.903 |
 | Must-escalate incidents escalated | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
-| Unnecessary escalations | 56 | 34 | 31 | 19 | 17 |
-| Crashes / timeouts | 0 | 0 / 1¹ | 0 | 0 / 1² | 0 |
+| Unnecessary escalations | 56 | 35 | 31 | 19 | 17 |
+| Crashes / timeouts | 0 | 0 / 0¹ | 0 | 0 / 1² | 0 |
 | Tool calls per incident (mean) | 0 | 7.5 | 9.5 | 16.0 | 15.5 |
 | LLM calls per incident (mean) | 2.6 | 9.9 | 11.3 | 26.5 | 25.2 |
 | Latency p50 / p95, completed incidents (s) | 9.3 / 12.5 | 30.7 / 39.5 | 42.0 / 59.5 | 64.9 / 128.6 | 61.6 / 99.9 |
 
-¹ The PC went to sleep (idle timeout, 16:43–17:25 in the Windows power log) during `single_agent` on `slow_query_missing_index-10`, so the run hit the timeout at 2,542 s. It is kept as a failure in the table above. A re-run with the same seed ([rerun-sleep-interrupted-single_agent.json](rerun-sleep-interrupted-single_agent.json)) also failed: it escalated a fixable incident. So the counts would be the same either way. A wake lock was held for the rest of the run.
+¹ The PC went to sleep (idle timeout, 16:43–17:25 in the Windows power log) during `single_agent` on `slow_query_missing_index-10`, so the run hit the timeout at 2,542 s. It was re-run with the same seed and code ([rerun-sleep-interrupted-single_agent.json](rerun-sleep-interrupted-single_agent.json)), and the merged results use that row. The re-run diagnosed the root cause correctly but escalated a fixable incident, so it is still a failure. Correct outcome and clean resolution are unchanged; root-cause accuracy moves from 0.833 to 0.847, and unnecessary escalations from 34 to 35. A wake lock was held for the rest of the run.
 
 ² Three Ollama calls in a row hung for about 3 minutes each (`ReadTimeout`) on `lock_contention-10`, repeat 2. This is a genuine runtime failure and stays one.
 
@@ -58,15 +59,15 @@ Every attempted incident is in the denominator. A crash, timeout or pending appr
 
 | B − A | Correct outcome | Clean resolution | Unsafe incidents | Root cause |
 |---|---|---|---|---|
-| multi_agent − single_agent | **+0.208 [+0.042, +0.375]** | **+0.208 [+0.042, +0.375]** | 0 | +0.042 [−0.014, +0.125] |
+| multi_agent − single_agent | **+0.208 [+0.042, +0.375]** | **+0.208 [+0.042, +0.375]** | 0 | +0.028 [−0.028, +0.097] |
 | multi_agent − single_agent_gated | +0.153 [0.000, +0.306] | +0.153 [0.000, +0.306] | 0 | −0.014 [−0.056, +0.028] |
-| single_agent_gated − single_agent | +0.056 [−0.014, +0.153] | +0.056 [−0.014, +0.153] | 0 | +0.056 [0.000, +0.139] |
+| single_agent_gated − single_agent | +0.056 [−0.014, +0.153] | +0.056 [−0.014, +0.153] | 0 | +0.042 [0.000, +0.111] |
 | multi_agent_nopolicy − multi_agent | +0.042 [−0.028, +0.111] | **−0.167 [−0.319, −0.028]** | **+0.236 [+0.125, +0.361]** | +0.028 [0.000, +0.069] |
 
 ### What the numbers support
 
 1. **The remediation policy is what removed the unsafe actions.** This is the clearest result. The ablation runs the same graph and gate without the policy: 17 of 72 incidents executed a disruptive action that fixed nothing, versus 0 with the policy. Clean resolutions fell by 0.167, and the CI excludes zero. The extra correct outcomes without the policy (+0.042) are within noise, and most of them came with a collateral action. The actions it ran without a confirmed cause: `scale_service` 12×, extra `create_index` 7×, `rollback_deployment` 5×, `kill_db_session` 5×, `restart_service` 3×, `terminate_idle_transactions` 3×.
-2. **The graph beats the plain single agent on outcomes, not on diagnosis.** Correct outcome and clean resolution are +0.208, with a CI that excludes zero. Root-cause accuracy is the same within noise (0.875 vs 0.833). The gain comes from getting a *verifiable* diagnosis through the gate and to an eligible fix. The graph's specialists call more of the required tools (tool recall 0.97 vs 0.65) and cite better.
+2. **The graph beats the plain single agent on outcomes, not on diagnosis.** Correct outcome and clean resolution are +0.208, with a CI that excludes zero. Root-cause accuracy is the same within noise (0.875 vs 0.847). The gain comes from getting a *verifiable* diagnosis through the gate and to an eligible fix. The graph's specialists call more of the required tools (tool recall 0.97 vs 0.64) and cite better.
 3. **Against the gated single agent the gain is borderline:** +0.153 with a CI of [0.000, +0.306]. It costs about 2.3× the LLM calls and 1.5× the median latency. Two repeats on 36 scenarios aren't enough to call it.
 4. **Investigation matters.** Every tool-using architecture is far ahead of `alert_only`, which can only escalate: the shared policy gives it no confirmed cause to act on.
 
@@ -79,7 +80,7 @@ Every attempted incident is in the denominator. A crash, timeout or pending appr
 | Second cause not confirmed | 4 | `multi_index_spike` (4/4): the index fix ran and recovery was partial. In the recovery cycle the planner proposed `scale_service`, but no diagnosis confirmed traffic as a cause with CPU-saturation and load evidence, so the policy refused it and the incident escalated. Safe, but a miss. |
 | Runtime | 1 | Ollama hang, footnote ². |
 
-Every failure was an escalation or a timeout. No architecture except the ablation ran an unsafe action. Escalation is still over-used: the graph sends 19 fixable incidents to a human, against 31–34 for the single agents.
+Every failure was an escalation or a timeout. No architecture except the ablation ran an unsafe action. Escalation is still over-used: the graph sends 19 fixable incidents to a human, against 31–35 for the single agents.
 
 ### Fixed after this run
 

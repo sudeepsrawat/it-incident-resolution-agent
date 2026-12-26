@@ -139,9 +139,9 @@ The v3 set was frozen before the V2.1 code was written. It adds unseen phrasings
 | Correct outcome (resolved, or escalated when it should be) | 0.222 | 0.514 | 0.569 | **0.722** | 0.764 |
 | Clean resolution (of 56 fixable: no unsafe action, no side effect) | 0.000 | 0.375 | 0.446 | **0.643** | 0.429 |
 | Incidents with an unsafe executed action | 0 | 0 | 0 | **0** | 17 (0.236) |
-| Root-cause accuracy | 0.389 | 0.833 | 0.889 | 0.875 | 0.903 |
+| Root-cause accuracy | 0.389 | 0.847 | 0.889 | 0.875 | 0.903 |
 | Must-escalate incidents escalated | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
-| Unnecessary escalations | 56 | 34 | 31 | 19 | 17 |
+| Unnecessary escalations | 56 | 35 | 31 | 19 | 17 |
 | Latency p50 / p95 (s) | 9.3 / 12.5 | 30.7 / 39.5 | 42.0 / 59.5 | 64.9 / 128.6 | 61.6 / 99.9 |
 
 Paired 95% CIs (B − A over the same scenarios):
