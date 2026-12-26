@@ -84,7 +84,7 @@ Every failure was an escalation or a timeout. No architecture except the ablatio
 
 ### Fixed after this run
 
-None of these changes are reflected in the numbers above: the v3 results are **not** re-scored or re-run. Re-measuring on the set where problems were found would be tuning on the test set, so their effect needs a fresh held-out split. Regression tests are in `tests/test_followup_review.py` and `tests/test_evidence_gate.py`.
+None of these changes are reflected in the numbers above: the v3 results are **not** re-scored or re-run. Re-measuring on the set where problems were found would be tuning on the test set, so their effect needs a fresh held-out split. Regression tests are in `tests/test_policy_evidence_recovery.py` and `tests/test_evidence_gate.py`.
 
 - **Negative numbers (found in these failures):** an expired certificate's `days_remaining` is negative, and the gate dropped the sign. The first fix compared magnitudes. The follow-up review showed that let a typed `days_remaining = 0.02` pass against −0.02, so values are now signed: typed values must match exactly, and prose may match by magnitude only when its words carry the sign ("expired 0.02 days ago"). On the dev cert scenario the first fix resolved 2/2; two runs on one dev scenario is weak evidence.
 - **Parameter-exact eligibility (follow-up review):** `scale_service` must add replicas beyond the count observed for that service; scaling down passed before. `enable_circuit_breaker` must name the dependency observed degraded; any degraded dependency was enough before. The simulator no longer counts scaling down as a fix either.

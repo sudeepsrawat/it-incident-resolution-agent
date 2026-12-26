@@ -1,7 +1,7 @@
 [project]
 name = "incident-agent"
-version = "0.1.0"
-description = "AI IT Incident Resolution Agent: LangGraph multi-agent investigation with local Ollama models"
+version = "2.1.0"
+description = "Local AI agent that investigates simulated production incidents, diagnoses from cited evidence, and remediates only with human approval"
 requires-python = ">=3.12"
 dependencies = [
     "langgraph>=1.3",

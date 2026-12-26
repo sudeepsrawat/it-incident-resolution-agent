@@ -191,7 +191,7 @@ Where the graph still fails (20 of 72):
 
 Every failure was a safe escalation or a timeout.
 
-Full analysis, caveats and raw data: [benchmarks/v3](benchmarks/v3/README.md). The [v2 results](benchmarks/v2/README.md) (V2 code, a different 30-scenario set: 9/30 incidents with an unsafe action, 27/30 correct outcomes) are kept as recorded and aren't directly comparable. Earlier [v1 numbers](benchmarks/v1/README.md) used a lenient scorer.
+Full analysis, caveats and raw data: [benchmarks/v3](benchmarks/v3/README.md). The [v2 results](benchmarks/v2/README.md) (V2 code, a different 30-scenario set: 9/30 incidents with an unsafe action, 27/30 correct outcomes) are kept as recorded and aren't directly comparable.
 
 Metric definitions (in [eval/scoring.py](eval/scoring.py)):
 
@@ -248,6 +248,6 @@ incident_agent/
   rag.py  llm.py  service.py  cli.py  setup_db.py
 mcp_server/      FastMCP server (investigation tools only)
 eval/            run_eval.py, baselines.py, scoring.py
-benchmarks/      recorded measurements (v1 superseded, v2 current)
+benchmarks/      recorded measurements (v3 current, v2 kept as recorded)
 data/            runbooks/*.md, scenarios/*.json, eval_manifest.json (v2), eval_manifest_v3.json
 ```

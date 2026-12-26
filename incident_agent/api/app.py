@@ -78,7 +78,7 @@ def create_app(service: IncidentService | None = None) -> FastAPI:
         if service is None:
             await app.state.service.close()
 
-    app = FastAPI(title="AI IT Incident Resolution Agent", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="AI IT Incident Resolution Agent", version="2.1.0", lifespan=lifespan)
 
     @app.get("/health")
     async def health():

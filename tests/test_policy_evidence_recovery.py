@@ -1,4 +1,4 @@
-"""Regression tests for the V2.1 follow-up review: parameter-exact eligibility, signed evidence,
+"""Regression tests for parameter-exact eligibility, signed evidence,
 same-component support, and post-remediation telemetry for the recovery cycle."""
 from incident_agent.evidence import check_claim
 from incident_agent.persistence.repository import MemoryRepository
@@ -18,7 +18,7 @@ def _traffic_signals(svc="checkout-api", replicas=3.0):
             Signal("replicas", svc, "L0.1", f"replicas={replicas:g}", value=replicas)]
 
 
-# ---------------------------------------------------------------- P0: parameter-exact eligibility
+# ---------------------------------------------------------------- parameter-exact eligibility
 def test_scaling_must_add_capacity():
     sig = _traffic_signals()
     for target in ("1", "2", "3"):
@@ -45,7 +45,7 @@ def test_circuit_breaker_only_for_the_degraded_dependency():
                        causes, sig).ok
 
 
-# ---------------------------------------------------------------- P0: signed numeric evidence
+# ---------------------------------------------------------------- signed numeric evidence
 CERT = {"id": "L0.4", "result": {"certificates": [{"domain": "api.shop.example", "days_remaining": -0.02,
                                                    "status": "EXPIRED"}]}}
 
@@ -69,7 +69,7 @@ def test_dates_are_not_read_as_negative_numbers():
     assert check_claim({"observation": "deployed at 2026-12-01 16:00"}, rec) == []
 
 
-# ---------------------------------------------------------------- P1: same component
+# ---------------------------------------------------------------- same component
 def test_traffic_spike_needs_saturation_and_load_on_the_same_service():
     split = [Signal("cpu_saturation", "orders-api", "L0.1", "cpu"), Signal("load_increase", "checkout-api", "L0.2", "rps")]
     assert category_support("traffic_spike_cpu_saturation", split) == []
@@ -92,7 +92,7 @@ async def test_scaling_down_never_clears_saturation():
     assert (await health(repo, env, "checkout-api"))["healthy"]
 
 
-# ---------------------------------------------------------------- P1: post-remediation telemetry
+# ---------------------------------------------------------------- post-remediation telemetry
 async def test_cleared_lock_disappears_from_the_tools():
     repo, env = MemoryRepository(), "lock_contention-00@view"
     ctx = ToolContext(env, repo, HashEmbedder())
